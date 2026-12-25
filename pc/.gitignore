@@ -1,0 +1,6 @@
+bin/
+obj/
+out/
+x64/
+*.user
+.vs/

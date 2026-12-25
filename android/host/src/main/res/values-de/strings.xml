@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">Lass dieses Handy zu Hause, am Ladegerät und im WLAN. Es schaltet deinen Computer ein und gibt dein Entsperren an ihn weiter, egal wo du bist.</string>
+
+    <string name="host_off">Aus</string>
+    <string name="host_on">An</string>
+    <string name="host_port_taken">Eine andere App auf diesem Handy nutzt Port 47830. Neuer Versuch…</string>
+    <string name="no_permission">Zoba Host darf das Heimnetz nicht nutzen und kann deinen Computer deshalb nicht erreichen. Erlaube „Geräte in der Nähe“ in den Berechtigungen der App.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+
+    <string name="ways">Wo dein Handy es findet</string>
+    <string name="way_home">Heimnetz</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">Dieses Handy ist nicht im WLAN zu Hause und kann deinen Computer deshalb nicht erreichen.</string>
+    <string name="no_vpn">Damit du es von unterwegs erreichst, installiere Tailscale auf diesem und auf deinem eigenen Handy und melde dich mit demselben Konto an. Jedes andere VPN geht auch.</string>
+
+    <string name="pair">Handy koppeln</string>
+    <string name="scan_this">Öffne in Zoba Remote auf deinem eigenen Handy die Einstellungen, dann „Host-Handy“, und scanne diesen Code. Er funktioniert einmal und 3 Minuten lang.</string>
+    <string name="code">Kopplungscode</string>
+    <string name="close_code">Code schließen</string>
+
+    <string name="may_sleep">Android kann Zoba Host anhalten, um Strom zu sparen. Dann erreicht dein Handy es nicht mehr.</string>
+    <string name="stay_awake">Immer laufen lassen</string>
+
+    <string name="phones">Gekoppelte Handys</string>
+    <string name="last_used">Zuletzt benutzt: %1$s</string>
+    <string name="remove">Entfernen</string>
+    <string name="remove_title">%1$s entfernen?</string>
+    <string name="remove_text">Es kann diesen Host dann nicht mehr nutzen. Um es zurückzuholen, kopple es neu.</string>
+    <string name="cancel">Abbrechen</string>
+
+    <string name="notification_channel">Host läuft</string>
+    <string name="notification_title">Zoba Host ist an</string>
+    <string name="notification_text">Dein Handy erreicht deinen Computer über dieses hier</string>
+</resources>

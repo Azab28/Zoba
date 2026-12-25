@@ -1,0 +1,37 @@
+# Zoba Remote, Zoba Host and Zoba PC open this form and fill in "version" and "system" by these ids.
+name: Report a bug
+description: Something in Zoba does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everybody can read this report. Please leave out passwords, pairing codes and network addresses.
+        You can write in any language.
+  - type: input
+    id: version
+    attributes:
+      label: Which Zoba?
+      description: The app and its version. The button in the app fills this in.
+      placeholder: Zoba Remote 0.5.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Which phone or which Windows?
+      placeholder: Android 16, Samsung Galaxy A35
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what should have happened, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: What does the log say?
+      description: |
+        Only if the computer is part of the problem. In the Event Viewer of Windows, open "Windows Logs", then
+        "Application", and copy the newest entries from ZobaPc.

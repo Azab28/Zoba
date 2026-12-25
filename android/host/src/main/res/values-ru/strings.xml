@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">Оставьте этот телефон дома, на зарядке и в домашней сети Wi-Fi. Он включает ваш компьютер и передаёт ему вашу разблокировку, где бы вы ни были.</string>
+
+    <string name="host_off">Выключен</string>
+    <string name="host_on">Включён</string>
+    <string name="host_port_taken">Порт 47830 занят другим приложением на этом телефоне. Новая попытка…</string>
+    <string name="no_permission">У Zoba Host нет разрешения на доступ к домашней сети, поэтому он не может связаться с вашим компьютером. Разрешите «Устройства поблизости» в разрешениях приложения.</string>
+    <string name="open_settings">Открыть настройки</string>
+
+    <string name="ways">Где его находит ваш телефон</string>
+    <string name="way_home">Домашняя сеть</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">Этот телефон не в домашней сети Wi-Fi, поэтому он не может связаться с вашим компьютером.</string>
+    <string name="no_vpn">Чтобы связаться с ним вне дома, установите Tailscale на этот телефон и на свой и войдите в один и тот же аккаунт. Подойдёт и любой другой VPN.</string>
+
+    <string name="pair">Привязать телефон</string>
+    <string name="scan_this">В Zoba Remote на своём телефоне откройте Настройки, затем «Телефон-хост», и отсканируйте этот код. Он действует один раз, в течение 3 минут.</string>
+    <string name="code">Код привязки</string>
+    <string name="close_code">Закрыть код</string>
+
+    <string name="may_sleep">Android может усыпить Zoba Host, чтобы сэкономить заряд, и тогда ваш телефон не сможет с ним связаться.</string>
+    <string name="stay_awake">Разрешить работать постоянно</string>
+
+    <string name="phones">Привязанные телефоны</string>
+    <string name="last_used">Последнее использование: %1$s</string>
+    <string name="remove">Удалить</string>
+    <string name="remove_title">Удалить %1$s?</string>
+    <string name="remove_text">Он больше не сможет пользоваться этим хостом. Чтобы вернуть его, привяжите заново.</string>
+    <string name="cancel">Отмена</string>
+
+    <string name="notification_channel">Хост работает</string>
+    <string name="notification_title">Zoba Host включён</string>
+    <string name="notification_text">Ваш телефон может связаться с компьютером через этот</string>
+</resources>

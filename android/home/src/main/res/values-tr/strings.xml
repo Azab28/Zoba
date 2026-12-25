@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Geri</string>
+    <string name="language">Uygulama dili</string>
+
+    <string name="look">Görünüm</string>
+    <string name="look_hint">Koyu mod ve renkler</string>
+    <string name="brightness">Açık veya koyu</string>
+    <string name="brightness_phone">Telefon gibi</string>
+    <string name="brightness_light">Açık</string>
+    <string name="brightness_dark">Koyu</string>
+    <string name="brightness_black">Siyah</string>
+    <string name="color">Renk</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_blue">Mavi</string>
+    <string name="color_violet">Mor</string>
+    <string name="color_rose">Gül</string>
+    <string name="color_orange">Turuncu</string>
+    <string name="color_graphite">Grafit</string>
+    <string name="color_wallpaper">Duvar kâğıdı gibi</string>
+
+    <string name="about">Hakkında ve güncellemeler</string>
+    <string name="version">Sürüm %1$s</string>
+    <string name="designed_by">Tasarlayan: %1$s</string>
+    <string name="project">GitHub’daki proje</string>
+    <string name="all_versions">Tüm sürümler ve yenilikleri</string>
+
+    <string name="report">Hata bildir</string>
+    <string name="report_hint">GitHub’da bir form açar. Orada ücretsiz bir hesap gerekir</string>
+
+    <string name="update_channel">Yeni sürümler</string>
+    <string name="update_ready">Zoba %1$s çıktı</string>
+    <string name="update_everywhere">Zoba Remote, Zoba Host ve Zoba PC’yi kullandığınız her yerde güncelleyin.</string>
+    <string name="update_download">İndir</string>
+    <string name="update_new">Yenilikler</string>
+    <string name="update_check">Güncellemeleri denetle</string>
+    <string name="update_checking">Denetleniyor…</string>
+    <string name="update_none">En yeni sürümü kullanıyorsunuz</string>
+    <string name="update_failed">GitHub’a ulaşılamadı. Telefonun internete bağlı olduğundan emin olup tekrar deneyin</string>
+    <string name="update_tell">Yeni sürümleri bana bildir</string>
+    <string name="update_tell_detail">Uygulama günde bir kez GitHub’a en yeni sürümün numarasını sorar. Siz veya bilgisayarlarınız hakkında hiçbir şey gönderilmez.</string>
+</resources>

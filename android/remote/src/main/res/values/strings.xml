@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English is what the app speaks when it has no words for the phone's own language. To add a
+     language, translate this file into values-xx/strings.xml. Nothing else has to change. -->
+<resources>
+    <string name="app_name" translatable="false">Zoba Remote</string>
+    <string name="release_file" translatable="false">ZobaRemote</string>
+
+    <string name="wake">Turn on</string>
+    <string name="unlock">Unlock</string>
+    <string name="wake_and_unlock">Turn on and unlock</string>
+    <string name="pc_fallback_name">The computer</string>
+    <string name="edit_pc">Edit this computer</string>
+    <string name="status_idle">Tap to turn on the computer</string>
+    <string name="status_ready">Tap to turn on the computer and unlock it</string>
+    <string name="open_settings">Open settings</string>
+    <string name="add_widget">Add a widget for this computer</string>
+    <string name="try_again">Try again</string>
+    <string name="close">Close</string>
+
+    <string name="pc_looking">Looking for the computer…</string>
+    <string name="pc_locked">On and locked</string>
+    <string name="pc_open">On and unlocked</string>
+    <string name="pc_offline">Not connected</string>
+    <string name="pc_through_host">, through the host</string>
+
+    <string name="step_waking">Sending the wake signal…</string>
+    <string name="step_connecting">Connecting to the computer…</string>
+    <string name="step_searching">Searching the network…</string>
+    <string name="step_waiting_for_pc">Waiting for the computer to start…</string>
+    <string name="step_waiting_for_finger">Waiting for your fingerprint…</string>
+    <string name="step_unlocking">Unlocking…</string>
+    <string name="step_downloading_scanner">Downloading the code scanner from Google. This happens only once…</string>
+    <string name="step_scanning">Reading the code…</string>
+    <string name="step_pairing">Pairing with the computer…</string>
+    <string name="step_reaching_host">Looking for the host…</string>
+
+    <string name="use_finger">Unlock with a fingerprint</string>
+    <string name="use_finger_on">The app and the widgets ask for your fingerprint before they unlock</string>
+    <string name="use_finger_off">Unlocks with a tap, without a fingerprint</string>
+    <string name="use_finger_impossible">Add a fingerprint in the phone\'s settings, then pair with the computer again</string>
+    <string name="finger_title_unlock">Unlock %1$s with your fingerprint</string>
+    <string name="finger_title_turn_off">Use your fingerprint to confirm that the app should stop asking for it</string>
+
+    <string name="pair">Pair with the computer</string>
+    <string name="pair_hint">To unlock the computer from this phone, open Zoba on the computer, click “Pair a phone”, and scan the code from here.</string>
+    <string name="unpair">Forget the pairing on this phone</string>
+    <string name="add_pc">Add a computer</string>
+    <string name="add_pc_hint">Every computer has its own name and its own widgets</string>
+    <string name="search">Search the network</string>
+    <string name="search_hint">Finds the computers that are on. Until you pair with one, the phone can only turn it on.</string>
+    <string name="found_with_zoba">has Zoba</string>
+    <string name="found_known">already on this phone</string>
+    <string name="remove_pc">Remove this computer from the phone</string>
+    <string name="remove_pc_question">Remove %1$s from the phone?</string>
+    <string name="remove_pc_detail">You will not be able to turn it on or unlock it from here until you pair again, and its widgets will stop working.</string>
+    <string name="remove">Remove</string>
+
+    <string name="settings">Settings</string>
+    <string name="host">Host phone</string>
+    <string name="host_hint">Turn on and unlock from outside your home</string>
+    <string name="host_what">A second phone that stays at home can turn the computer on and pass your unlock on to it, wherever you are.</string>
+    <string name="host_install">Install Zoba Host on that phone, tap “Pair a phone” there, and scan its code from here.</string>
+    <string name="host_vpn">To reach it from outside, install Tailscale on both phones and sign in to the same account. Any other VPN works too.</string>
+    <string name="host_pair">Scan the host’s code</string>
+    <string name="host_pair_again">Pair with the host again</string>
+    <string name="host_remove">Forget the host</string>
+    <string name="host_addresses">Where it can be reached</string>
+    <string name="host_typed">One more address</string>
+    <string name="host_typed_hint">Optional. For example a name that leads to your router, with the port it passes on: home.example.com:47830</string>
+    <string name="host_typed_invalid">This is not an address. It has to look like home.example.com:47830 or 100.64.0.7</string>
+    <string name="host_try">Check the connection</string>
+    <string name="host_finger">From outside your home, unlocking always asks for your fingerprint.</string>
+
+    <string name="wake_help">Help with turning on</string>
+    <string name="wake_help_detail">What Windows and the BIOS need, for each motherboard</string>
+    <string name="wake_help_computer">In Windows</string>
+    <string name="wake_help_cable">Connect the computer to the router with a cable, and leave its power switch on.</string>
+    <string name="wake_help_fast_startup">Open Zoba on it. If it says that Fast Startup is on, turn it off there.</string>
+    <string name="wake_help_card">In Device Manager, open the network card. Under Power Management, tick “Allow this device to wake the computer”.</string>
+    <string name="wake_help_bios">In the BIOS</string>
+    <string name="wake_help_maker">Who made the motherboard? Zoba on the computer shows its name.</string>
+    <string name="wake_help_other_maker">Another maker</string>
+    <string name="wake_help_key">Restart the computer, and keep pressing %1$s until the BIOS opens. Then set:</string>
+    <string name="wake_help_names">Save the changes before you leave. The names can be a little different on your model.</string>
+    <string name="wake_help_try">Then try it</string>
+    <string name="wake_help_light">Shut the computer down and wait half a minute. A light at its network port means that it is still listening. Then tap “Turn on”.</string>
+
+    <string name="outcome_wake_sent">The signal was sent. The computer should start now</string>
+    <string name="outcome_wake_sent_here">The signal was sent on this Wi-Fi only, because the host does not answer</string>
+    <string name="outcome_wake_failed">The signal was not sent. Check the Wi-Fi and try again</string>
+    <string name="outcome_did_not_wake">The signal was sent, but the computer has not answered yet</string>
+    <string name="outcome_unlocked">Unlocked</string>
+    <string name="outcome_not_locked">The computer is not locked</string>
+    <string name="outcome_no_password">The Windows password is not saved. Save it in Zoba on the computer</string>
+    <string name="outcome_password_refused">Windows refused the saved password. Save the new one in Zoba on the computer</string>
+    <string name="outcome_windows_refused">Windows refused the sign-in. Unlock the computer by hand this time</string>
+    <string name="outcome_timed_out">The lock screen did not answer. Try again</string>
+    <string name="outcome_paired">The phone is paired with the computer</string>
+    <string name="outcome_paired_without_finger">The phone is paired, but it will unlock without a fingerprint because none is enrolled on it</string>
+    <string name="outcome_not_a_code">This code is not from Zoba</string>
+    <string name="outcome_scanner_failed">The code scanner did not start. Update Google Play services and try again</string>
+    <string name="outcome_scanner_not_downloaded">The code scanner was not downloaded. Check that the phone is online and try again</string>
+    <string name="outcome_code_expired">This code has expired. Make a new one on the computer and scan it</string>
+    <string name="outcome_pair_again">This phone is not paired with the computer. Pair it again</string>
+    <string name="outcome_host_paired">The phone is paired with the host</string>
+    <string name="outcome_host_answers">The host answers</string>
+    <string name="outcome_host_unreachable">The host does not answer. Check that it is on, and that both phones have their VPN on</string>
+    <string name="outcome_host_pair_again">This phone is not paired with the host. Pair it again</string>
+    <string name="outcome_finger_needed">From outside your home, unlocking needs a fingerprint. Add one to the phone, and pair with the computer again when you are home</string>
+    <string name="outcome_found">Tap the computer that you want to add</string>
+    <string name="outcome_nothing_found">No computer answered. Check that it is on and on this network, or pair with its code</string>
+    <string name="outcome_fingers_changed">The fingerprints on this phone have changed. For your safety, pair it with the computer again</string>
+    <string name="outcome_cancelled">Cancelled</string>
+    <string name="outcome_finger_locked_out">Too many attempts. Lock the phone, unlock it with its PIN, and try again</string>
+    <string name="outcome_finger_failed">The fingerprint reader did not work. Try again</string>
+    <string name="outcome_phone_locked">Unlock the phone first and try again</string>
+    <string name="outcome_keys_failed">The phone could not use the unlock key. If this happens again, pair it with the computer again</string>
+    <string name="outcome_no_permission">The app needs the local network permission to reach the computer</string>
+    <string name="outcome_no_home_network">You are not on your home Wi-Fi. Connect the phone to it and try again</string>
+    <string name="outcome_unreachable">The computer does not answer. It may be off or asleep</string>
+    <string name="outcome_connection_lost">The connection to the computer was lost. Try again</string>
+
+    <string name="setup_title">Computer details</string>
+    <string name="by_hand">Or type the details yourself, for turning it on only</string>
+    <string name="pc_name">Computer name</string>
+    <string name="mac_address">MAC address</string>
+    <string name="mac_hint">The address of the computer\'s wired network card</string>
+    <string name="mac_invalid">This address is not valid. It has to look like 00:1A:2B:3C:4D:5E</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="widget">Widget</string>
+    <string name="widget_kind">What it does</string>
+    <string name="widget_size">Size</string>
+    <string name="widget_cells" translatable="false">%1$d × %2$d</string>
+    <string name="widget_size_hint">To change it later, press and hold the widget on the home screen, then pull its edges.</string>
+    <string name="widget_shape">Shape</string>
+    <string name="shape_rounded">Rounded</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_squircle">Soft square</string>
+    <string name="shape_square">Square</string>
+    <string name="shape_leaf">Leaf</string>
+    <string name="shape_drop">Drop</string>
+    <string name="widget_style">Style</string>
+    <string name="style_filled">Filled</string>
+    <string name="style_soft">Soft</string>
+    <string name="style_outline">Outline</string>
+    <string name="style_glass">Glass</string>
+    <string name="widget_show_name">Show the computer\'s name</string>
+    <string name="widget_add">Add to the home screen</string>
+    <string name="widget_open">Turn on and unlock</string>
+    <string name="widget_open_description">Turns the computer on if it is off, and unlocks it</string>
+    <string name="widget_wake">Turn on</string>
+    <string name="widget_wake_description">Turns the computer on</string>
+    <string name="widget_unlock">Unlock</string>
+    <string name="widget_unlock_description">Unlocks the computer when it is on</string>
+    <string name="widget_which_pc">Which computer is this widget for?</string>
+    <string name="widget_choose">Choose a computer</string>
+    <string name="widget_pair_first">Pair the computer first</string>
+    <string name="widget_sending">Sending…</string>
+    <string name="widget_sent">Signal sent</string>
+    <string name="widget_no_network">Not on home Wi-Fi</string>
+    <string name="widget_failed">Not sent</string>
+    <string name="widget_open_app">Open the app</string>
+</resources>

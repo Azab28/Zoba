@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>ZobaSettings</AssemblyName>
+    <!-- What Windows calls it in its messages. -->
+    <AssemblyTitle>Zoba PC</AssemblyTitle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>zoba.ico</ApplicationIcon>
+    <UseWPF>true</UseWPF>
+    <!-- WPF needs real culture data to start. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Following the light or dark Windows theme is still marked experimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../shared/wake-on-lan.txt" LogicalName="wake-on-lan.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Zoba.Core/Zoba.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zoba.Windows.Tests" />
+  </ItemGroup>
+</Project>

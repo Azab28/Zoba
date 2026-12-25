@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">Laissez ce téléphone chez vous, sur son chargeur et sur le Wi-Fi de la maison. Il allume votre ordinateur et lui transmet votre déverrouillage, où que vous soyez.</string>
+
+    <string name="host_off">Désactivé</string>
+    <string name="host_on">Activé</string>
+    <string name="host_port_taken">Une autre appli de ce téléphone utilise le port 47830. Nouvelle tentative…</string>
+    <string name="no_permission">Zoba Host n’est pas autorisé à utiliser le réseau de la maison et ne peut donc pas joindre votre ordinateur. Autorisez «\u00A0Appareils à proximité\u00A0» dans les autorisations de l’appli.</string>
+    <string name="open_settings">Ouvrir les paramètres</string>
+
+    <string name="ways">Où votre téléphone le trouve</string>
+    <string name="way_home">Réseau de la maison</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">Ce téléphone n’est pas sur le Wi-Fi de la maison et ne peut donc pas joindre votre ordinateur.</string>
+    <string name="no_vpn">Pour le joindre de l’extérieur, installez Tailscale sur ce téléphone et sur le vôtre, et connectez-vous au même compte. Tout autre VPN convient aussi.</string>
+
+    <string name="pair">Associer un téléphone</string>
+    <string name="scan_this">Dans Zoba Remote sur votre propre téléphone, ouvrez Paramètres, puis «\u00A0Téléphone hôte\u00A0», et scannez ce code. Il fonctionne une seule fois, pendant 3 minutes.</string>
+    <string name="code">Code d’association</string>
+    <string name="close_code">Fermer le code</string>
+
+    <string name="may_sleep">Android peut mettre Zoba Host en veille pour économiser la batterie, et votre téléphone ne peut alors plus le joindre.</string>
+    <string name="stay_awake">Le laisser fonctionner en permanence</string>
+
+    <string name="phones">Téléphones associés</string>
+    <string name="last_used">Dernière utilisation\u00A0: %1$s</string>
+    <string name="remove">Retirer</string>
+    <string name="remove_title">Retirer %1$s\u00A0?</string>
+    <string name="remove_text">Il ne pourra plus utiliser cet hôte. Pour le rétablir, associez-le de nouveau.</string>
+    <string name="cancel">Annuler</string>
+
+    <string name="notification_channel">Hôte actif</string>
+    <string name="notification_title">Zoba Host est activé</string>
+    <string name="notification_text">Votre téléphone peut joindre votre ordinateur grâce à celui-ci</string>
+</resources>

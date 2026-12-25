@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Between a circle and a square, without a straight edge. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,0 C95,0 100,5 100,50 C100,95 95,100 50,100 C5,100 0,95 0,50 C0,5 5,0 50,0 Z" />
+</vector>

@@ -1,0 +1,32 @@
+# What the BIOS of each maker needs before the network can turn the computer on.
+# Zoba PC and Zoba Remote both show it. The names are those of the BIOS, so nobody translates them.
+#
+# maker | key that opens the BIOS | page | setting | value
+#
+# Looked up in December 2026. Only the ASUS pages could be read in full. The other makers' sites turn
+# programs away, so their names come from the excerpts of these pages and manuals in search results.
+# Compare them with a real BIOS when one is at hand:
+#   ASUS      asus.com/support/faq/1045950 and 1048459, and its motherboard manuals for ErP Ready
+#   MSI       msi.com/support/technical_details/MB_Wake_On_LAN and us.msi.com/faq/motherboard-503
+#   GIGABYTE  gigabyte.com/Support/FAQ/2659, and the manual of the B550 AORUS ELITE AX
+#   ASRock    asrock.com/support/faq.asp?k=wake+on+lan, and its motherboard manuals
+#   Dell      dell.com/support/kbdoc/000175283
+#   HP        its Computer Setup (F10) guides
+#   Lenovo    its ThinkCentre user guides
+
+ASUS | Del | Advanced > APM Configuration | Power On By PCI-E | Enabled
+ASUS | Del | Advanced > APM Configuration | ErP Ready | Disabled
+MSI | Del | Settings > Advanced > Wake Up Event Setup | Resume By PCI-E/Networking Device | Enabled
+MSI | Del | Settings > Advanced > Power Management Setup | ErP Ready | Disabled
+GIGABYTE | Del | Settings > Platform Power | Wake on LAN | Enabled
+GIGABYTE | Del | Settings > Platform Power | ErP | Disabled
+ASRock | F2 | Advanced > ACPI Configuration | PCIE Devices Power On | Enabled
+ASRock | F2 | Advanced > Chipset Configuration | Deep Sleep | Disabled
+Dell | F2 | Power Management | Wake on LAN/WLAN | LAN Only
+Dell | F2 | Power Management | Deep Sleep Control | Disabled
+HP | F10 | Advanced > Device Options | S5 Wake on LAN | Enable
+HP | F10 | Power > Hardware Power Management | S5 Maximum Power Savings | Disable
+Lenovo | F1 | Power > Automatic Power On | Wake on LAN | Automatic
+Lenovo | F1 | Power | Enhanced Power Saving Mode | Disabled
+Other | Del | Power | Wake on LAN / Power On By PCI-E | Enabled
+Other | Del | Power | ErP / EuP / Deep Sleep | Disabled

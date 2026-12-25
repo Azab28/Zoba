@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">سيب التلفون ده في البيت، على الشاحن وعلى الـ Wi-Fi. بيشغّل الكمبيوتر ويوصّله طلب الفتح بتاعك وانت في أي مكان.</string>
+
+    <string name="host_off">مقفول</string>
+    <string name="host_on">شغال</string>
+    <string name="host_port_taken">فيه برنامج تاني على التلفون ده بيستخدم البورت 47830. بيحاول تاني…</string>
+    <string name="no_permission">Zoba Host مش مسموح له يستخدم شبكة البيت، فمش هيقدر يوصل للكمبيوتر. اسمح بـ «الأجهزة القريبة» من أذونات الابلكيشن.</string>
+    <string name="open_settings">افتح الإعدادات</string>
+
+    <string name="ways">تلفونك هيلاقيه فين</string>
+    <string name="way_home">شبكة البيت</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">التلفون ده مش على Wi-Fi البيت، فمش هيقدر يوصل للكمبيوتر.</string>
+    <string name="no_vpn">عشان توصله من بره، ثبّت Tailscale على التلفون ده وعلى تلفونك، وادخل بنفس الحساب. وأي VPN تاني ينفع برضه.</string>
+
+    <string name="pair">اربط تلفون</string>
+    <string name="scan_this">في Zoba Remote على تلفونك، افتح الإعدادات وبعدها «تلفون الهوست»، وصوّر الكود ده. بيشتغل مرة واحدة، ولمدة 3 دقايق.</string>
+    <string name="code">كود الربط</string>
+    <string name="close_code">اقفل الكود</string>
+
+    <string name="may_sleep">أندرويد ممكن ينيّم Zoba Host عشان يوفّر الشحن، وساعتها تلفونك مش هيقدر يوصله.</string>
+    <string name="stay_awake">خليه شغال على طول</string>
+
+    <string name="phones">التلفونات المربوطة</string>
+    <string name="last_used">آخر استخدام: %1$s</string>
+    <string name="remove">شيله</string>
+    <string name="remove_title">تشيل %1$s؟</string>
+    <string name="remove_text">مش هيقدر يستخدم الهوست ده تاني. عشان ترجّعه، اربطه من الأول.</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="notification_channel">الهوست شغال</string>
+    <string name="notification_title">Zoba Host شغال</string>
+    <string name="notification_text">تلفونك يقدر يوصل للكمبيوتر عن طريق التلفون ده</string>
+</resources>

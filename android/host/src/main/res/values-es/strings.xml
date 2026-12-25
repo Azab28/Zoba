@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">Deja este teléfono en casa, en su cargador y en el Wi-Fi de casa. Enciende tu equipo y le pasa tu desbloqueo, estés donde estés.</string>
+
+    <string name="host_off">Desactivado</string>
+    <string name="host_on">Activado</string>
+    <string name="host_port_taken">Otra app de este teléfono usa el puerto 47830. Reintentando…</string>
+    <string name="no_permission">Zoba Host no tiene permiso para usar la red de casa, así que no puede llegar a tu equipo. Permite «Dispositivos cercanos» en los permisos de la app.</string>
+    <string name="open_settings">Abrir los ajustes</string>
+
+    <string name="ways">Dónde lo encuentra tu teléfono</string>
+    <string name="way_home">Red de casa</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">Este teléfono no está en el Wi-Fi de casa, así que no puede llegar a tu equipo.</string>
+    <string name="no_vpn">Para llegar a él desde fuera, instala Tailscale en este teléfono y en el tuyo, e inicia sesión con la misma cuenta. También sirve cualquier otra VPN.</string>
+
+    <string name="pair">Vincular un teléfono</string>
+    <string name="scan_this">En Zoba Remote, en tu propio teléfono, abre Ajustes, luego «Teléfono host», y escanea este código. Sirve una sola vez y durante 3 minutos.</string>
+    <string name="code">Código de vinculación</string>
+    <string name="close_code">Cerrar el código</string>
+
+    <string name="may_sleep">Android puede dormir a Zoba Host para ahorrar batería, y entonces tu teléfono no podrá llegar a él.</string>
+    <string name="stay_awake">Permitir que funcione siempre</string>
+
+    <string name="phones">Teléfonos vinculados</string>
+    <string name="last_used">Último uso: %1$s</string>
+    <string name="remove">Quitar</string>
+    <string name="remove_title">¿Quitar %1$s?</string>
+    <string name="remove_text">Ya no podrá usar este host. Para recuperarlo, vuelve a vincularlo.</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="notification_channel">Host en marcha</string>
+    <string name="notification_title">Zoba Host está activado</string>
+    <string name="notification_text">Tu teléfono puede llegar a tu equipo a través de este</string>
+</resources>

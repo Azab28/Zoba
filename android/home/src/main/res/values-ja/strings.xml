@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">戻る</string>
+    <string name="language">アプリの言語</string>
+
+    <string name="look">外観</string>
+    <string name="look_hint">ダークモードと色</string>
+    <string name="brightness">ライトまたはダーク</string>
+    <string name="brightness_phone">スマホに合わせる</string>
+    <string name="brightness_light">ライト</string>
+    <string name="brightness_dark">ダーク</string>
+    <string name="brightness_black">ブラック</string>
+    <string name="color">色</string>
+    <string name="color_green">グリーン</string>
+    <string name="color_blue">ブルー</string>
+    <string name="color_violet">バイオレット</string>
+    <string name="color_rose">ローズ</string>
+    <string name="color_orange">オレンジ</string>
+    <string name="color_graphite">グラファイト</string>
+    <string name="color_wallpaper">壁紙に合わせる</string>
+
+    <string name="about">アプリ情報と更新</string>
+    <string name="version">バージョン %1$s</string>
+    <string name="designed_by">デザイン: %1$s</string>
+    <string name="project">GitHub のプロジェクト</string>
+    <string name="all_versions">すべてのバージョンと変更点</string>
+
+    <string name="report">不具合を報告</string>
+    <string name="report_hint">GitHub のフォームが開きます。無料のアカウントが必要です</string>
+
+    <string name="update_channel">新しいバージョン</string>
+    <string name="update_ready">Zoba %1$s が公開されました</string>
+    <string name="update_everywhere">Zoba Remote、Zoba Host、Zoba PC を、使っているすべての端末で更新してください。</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="update_new">変更点</string>
+    <string name="update_check">更新を確認</string>
+    <string name="update_checking">確認しています…</string>
+    <string name="update_none">最新のバージョンです</string>
+    <string name="update_failed">GitHub に接続できませんでした。スマホがインターネットにつながっているか確認して、もう一度お試しください</string>
+    <string name="update_tell">新しいバージョンを通知する</string>
+    <string name="update_tell_detail">アプリは 1 日 1 回、最新バージョンの番号を GitHub に問い合わせます。あなたやパソコンに関する情報は送信されません。</string>
+</resources>

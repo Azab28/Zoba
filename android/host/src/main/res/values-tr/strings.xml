@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">Bu telefonu evde, şarjda ve evdeki Wi-Fi’a bağlı bırakın. Nerede olursanız olun bilgisayarınızı başlatır ve kilit açma isteğinizi ona iletir.</string>
+
+    <string name="host_off">Kapalı</string>
+    <string name="host_on">Açık</string>
+    <string name="host_port_taken">Bu telefondaki başka bir uygulama 47830 numaralı bağlantı noktasını kullanıyor. Tekrar deneniyor…</string>
+    <string name="no_permission">Zoba Host’un ev ağını kullanma izni yok, bu yüzden bilgisayarınıza ulaşamıyor. Uygulama izinlerinde “Yakındaki cihazlar” iznini verin.</string>
+    <string name="open_settings">Ayarları aç</string>
+
+    <string name="ways">Telefonunuz onu nerede bulur</string>
+    <string name="way_home">Ev ağı</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">Bu telefon evdeki Wi-Fi’a bağlı değil, bu yüzden bilgisayarınıza ulaşamıyor.</string>
+    <string name="no_vpn">Ona dışarıdan ulaşmak için bu telefona ve kendi telefonunuza Tailscale kurun ve aynı hesapla giriş yapın. Başka bir VPN de olur.</string>
+
+    <string name="pair">Telefon eşle</string>
+    <string name="scan_this">Kendi telefonunuzdaki Zoba Remote’ta Ayarlar’ı, sonra “Host telefonu” bölümünü açın ve bu kodu tarayın. Kod bir kez ve 3 dakika boyunca çalışır.</string>
+    <string name="code">Eşleme kodu</string>
+    <string name="close_code">Kodu kapat</string>
+
+    <string name="may_sleep">Android, pil tasarrufu için Zoba Host’u uyutabilir ve o zaman telefonunuz ona ulaşamaz.</string>
+    <string name="stay_awake">Sürekli çalışmasına izin ver</string>
+
+    <string name="phones">Eşlenen telefonlar</string>
+    <string name="last_used">Son kullanım: %1$s</string>
+    <string name="remove">Kaldır</string>
+    <string name="remove_title">%1$s kaldırılsın mı?</string>
+    <string name="remove_text">Artık bu host’u kullanamaz. Geri getirmek için yeniden eşleyin.</string>
+    <string name="cancel">İptal</string>
+
+    <string name="notification_channel">Host çalışıyor</string>
+    <string name="notification_title">Zoba Host açık</string>
+    <string name="notification_text">Telefonunuz bilgisayarınıza bu telefon üzerinden ulaşabilir</string>
+</resources>

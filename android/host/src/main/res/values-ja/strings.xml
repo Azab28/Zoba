@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">このスマホは充電器につなぎ、家の Wi-Fi に接続したまま家に置いてください。どこにいてもパソコンの電源を入れ、ロック解除の要求をパソコンに届けます。</string>
+
+    <string name="host_off">オフ</string>
+    <string name="host_on">オン</string>
+    <string name="host_port_taken">このスマホの別のアプリがポート 47830 を使っています。再試行しています…</string>
+    <string name="no_permission">Zoba Host に家のネットワークを使う権限がないため、パソコンに接続できません。アプリの権限で「付近のデバイス」を許可してください。</string>
+    <string name="open_settings">設定を開く</string>
+
+    <string name="ways">スマホからの接続先</string>
+    <string name="way_home">家のネットワーク</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">このスマホは家の Wi-Fi に接続していないため、パソコンに接続できません。</string>
+    <string name="no_vpn">外出先から接続するには、このスマホと自分のスマホに Tailscale をインストールして同じアカウントでログインしてください。ほかの VPN も使えます。</string>
+
+    <string name="pair">スマホをペア設定</string>
+    <string name="scan_this">自分のスマホの Zoba Remote で設定、「ホスト端末」の順に開き、このコードをスキャンしてください。コードは 1 回だけ、3 分間使えます。</string>
+    <string name="code">ペア設定コード</string>
+    <string name="close_code">コードを閉じる</string>
+
+    <string name="may_sleep">Android は節電のために Zoba Host を休止させることがあり、そうなるとスマホから接続できなくなります。</string>
+    <string name="stay_awake">常に動作させる</string>
+
+    <string name="phones">ペア設定済みのスマホ</string>
+    <string name="last_used">最終使用: %1$s</string>
+    <string name="remove">削除</string>
+    <string name="remove_title">%1$s を削除しますか？</string>
+    <string name="remove_text">このホストを使えなくなります。元に戻すには、もう一度ペア設定してください。</string>
+    <string name="cancel">キャンセル</string>
+
+    <string name="notification_channel">ホストが動作中</string>
+    <string name="notification_title">Zoba Host はオンです</string>
+    <string name="notification_text">スマホはこの端末を通してパソコンに接続できます</string>
+</resources>

@@ -1,0 +1,17 @@
+<!-- Packs out\ZobaPC, which scripts\build.ps1 gathers. ZobaPC.Setup.wixproj builds this one too. -->
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputName>ZobaPC-$(Version)</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\out\</OutputPath>
+    <DebugType>none</DebugType>
+    <Package>$(MSBuildThisFileDirectory)..\..\out\ZobaPC</Package>
+    <DefineConstants>Version=$(Version);Package=$(Package)</DefineConstants>
+    <!-- 40: REINSTALLMODE is there on purpose. 43 and 57 take the Start menu of all users for that of one. -->
+    <SuppressIces>ICE40;ICE43;ICE57</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Firewall.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>

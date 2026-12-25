@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">Deixe este celular em casa, no carregador e no Wi-Fi de casa. Ele liga seu computador e repassa seu desbloqueio para ele, onde quer que você esteja.</string>
+
+    <string name="host_off">Desativado</string>
+    <string name="host_on">Ativado</string>
+    <string name="host_port_taken">Outro app neste celular usa a porta 47830. Tentando de novo…</string>
+    <string name="no_permission">O Zoba Host não tem permissão para usar a rede de casa, por isso não consegue acessar seu computador. Permita “Dispositivos por perto” nas permissões do app.</string>
+    <string name="open_settings">Abrir as configurações</string>
+
+    <string name="ways">Onde seu celular o encontra</string>
+    <string name="way_home">Rede de casa</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">Este celular não está no Wi-Fi de casa, por isso não consegue acessar seu computador.</string>
+    <string name="no_vpn">Para acessá-lo de fora, instale o Tailscale neste celular e no seu, e entre na mesma conta. Qualquer outra VPN também serve.</string>
+
+    <string name="pair">Parear um celular</string>
+    <string name="scan_this">No Zoba Remote do seu próprio celular, abra Configurações, depois “Celular host”, e escaneie este código. Ele funciona uma vez, por 3 minutos.</string>
+    <string name="code">Código de pareamento</string>
+    <string name="close_code">Fechar o código</string>
+
+    <string name="may_sleep">O Android pode suspender o Zoba Host para economizar bateria, e aí seu celular não consegue acessá-lo.</string>
+    <string name="stay_awake">Deixar funcionando o tempo todo</string>
+
+    <string name="phones">Celulares pareados</string>
+    <string name="last_used">Último uso: %1$s</string>
+    <string name="remove">Remover</string>
+    <string name="remove_title">Remover %1$s?</string>
+    <string name="remove_text">Ele não poderá mais usar este host. Para trazê-lo de volta, pareie-o de novo.</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="notification_channel">Host em execução</string>
+    <string name="notification_title">O Zoba Host está ativado</string>
+    <string name="notification_text">Seu celular pode acessar o computador por meio deste</string>
+</resources>

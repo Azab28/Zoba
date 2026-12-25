@@ -1,0 +1,3 @@
+# Everything comes back exactly as it was saved. Git for Windows would otherwise turn LF into CRLF,
+# and android/gradlew does not run with those.
+* -text

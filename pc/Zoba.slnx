@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="src/Zoba.Core/Zoba.Core.csproj" />
+  <Project Path="src/Zoba.Service/Zoba.Service.csproj" />
+  <Project Path="src/Zoba.Cli/Zoba.Cli.csproj" />
+  <Project Path="src/Zoba.Settings/Zoba.Settings.csproj" />
+  <Project Path="tests/Zoba.Core.Tests/Zoba.Core.Tests.csproj" />
+  <Project Path="tests/Zoba.Windows.Tests/Zoba.Windows.Tests.csproj" />
+  <Project Path="tests/Zoba.DevServer/Zoba.DevServer.csproj" />
+</Solution>

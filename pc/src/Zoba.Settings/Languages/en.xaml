@@ -1,0 +1,132 @@
+<!-- Everything the window says. To add a language, translate this file into one named after its code,
+     such as sv.xaml, and add it to the list in Texts.cs. {0} is filled in by the program. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <FlowDirection x:Key="Direction">LeftToRight</FlowDirection>
+    <s:String x:Key="LanguagePicker">Language</s:String>
+    <s:String x:Key="DemoNote">This is a preview with made-up data. It changes nothing on the computer.</s:String>
+
+    <!-- The line at the top -->
+    <s:String x:Key="Ready">Everything is ready</s:String>
+    <s:String x:Key="ReadyDetail">Your phone can unlock this computer.</s:String>
+    <s:String x:Key="PasswordMissing">The Windows password is missing</s:String>
+    <s:String x:Key="PasswordMissingDetail">Save it once, so that the computer can unlock by itself.</s:String>
+    <s:String x:Key="PhoneMissing">Your phone is not paired yet</s:String>
+    <s:String x:Key="PhoneMissingDetail">Pair it here, and scan the code with the Zoba Remote app.</s:String>
+    <s:String x:Key="PasswordRefused">The saved password does not work</s:String>
+    <s:String x:Key="PasswordRefusedDetail">Windows refused it, and it will not be tried again. Save the password once more.</s:String>
+    <s:String x:Key="ServiceMissing">Zoba cannot reach its service</s:String>
+    <s:String x:Key="ServiceMissingDetail">The Zoba service is not running. Restart the computer, and if that does not help, install Zoba again.</s:String>
+
+    <!-- The Windows password -->
+    <s:String x:Key="Password">Windows password</s:String>
+    <s:String x:Key="PasswordNotSaved">No password is saved.</s:String>
+    <s:String x:Key="PasswordSaved">Saved for {0}</s:String>
+    <s:String x:Key="PasswordSave">Save the password</s:String>
+    <s:String x:Key="PasswordChange">Change</s:String>
+    <s:String x:Key="PasswordChangeName">Change the saved password</s:String>
+    <s:String x:Key="PasswordDelete">Delete</s:String>
+    <s:String x:Key="PasswordDeleteName">Delete the saved password</s:String>
+    <s:String x:Key="PasswordHint">Type the Windows password itself, not the PIN. It is stored encrypted on this computer only, and is never sent to the phone.</s:String>
+    <s:String x:Key="PasswordEmpty">Type the password first.</s:String>
+    <s:String x:Key="Save">Save</s:String>
+    <s:String x:Key="Cancel">Cancel</s:String>
+
+    <!-- Phones and pairing -->
+    <s:String x:Key="Phones">Phones</s:String>
+    <s:String x:Key="PhonesNone">No phone is paired.</s:String>
+    <s:String x:Key="Pair">Pair a phone</s:String>
+    <s:String x:Key="PairHint">Open Zoba Remote on your phone, tap “Pair with the computer”, and point the camera at the code.</s:String>
+    <s:String x:Key="PairCode">Pairing code</s:String>
+    <s:String x:Key="PairLeft">The code works for {0}</s:String>
+    <s:String x:Key="PairClose">Close the code</s:String>
+    <s:String x:Key="PairDone">{0} is paired. You can unlock the computer with it now.</s:String>
+    <s:String x:Key="PairExpired">The code has expired. Make a new one.</s:String>
+    <s:String x:Key="PhoneUsed">Last used: {0}</s:String>
+    <s:String x:Key="PhoneNotUsed">Not used yet</s:String>
+    <s:String x:Key="PhoneWithoutFinger">{0}, no fingerprint</s:String>
+    <s:String x:Key="PhoneRemove">Remove</s:String>
+    <s:String x:Key="PhoneRemoveName">Remove {0}</s:String>
+    <s:String x:Key="PhoneRemoveWarning">It will stop working.</s:String>
+    <s:String x:Key="PhoneRemoveSure">Remove it</s:String>
+    <s:String x:Key="PhoneKeep">Keep it</s:String>
+
+    <!-- Turning the computer on from the phone. {0} is the motherboard, {1} is a key. -->
+    <s:String x:Key="Wake">Turning on from the phone</s:String>
+    <s:String x:Key="FastStartupOn">Fast Startup is on. With it, Windows shuts down without leaving the network card ready, so the phone cannot turn the computer on again.</s:String>
+    <s:String x:Key="FastStartupOff">Fast Startup is off, as it should be.</s:String>
+    <s:String x:Key="FastStartupTurnOff">Turn it off</s:String>
+    <s:String x:Key="WakeBios">The BIOS has to allow it too. For your {0}, restart the computer, keep pressing {1} until the BIOS opens, and set these. The Zoba Remote app shows them as well, in its settings.</s:String>
+
+    <!-- Trying it out -->
+    <s:String x:Key="Test">Test the unlock</s:String>
+    <s:String x:Key="TestDetail">Lock the screen and see it unlock by itself, without a phone.</s:String>
+    <s:String x:Key="TestStart">Try it</s:String>
+    <s:String x:Key="TestRunning">Press Win + L now and do not touch anything. The screen should unlock by itself after {0} seconds.</s:String>
+    <s:String x:Key="TestResult">Result of the last test: {0}.</s:String>
+
+    <!-- What happened lately. The ends of these names are those of LogAction and UnlockOutcome. -->
+    <s:String x:Key="Log">Recent requests</s:String>
+    <s:String x:Key="LogEmpty">No requests yet.</s:String>
+    <s:String x:Key="Today">Today {0}</s:String>
+    <s:String x:Key="Yesterday">Yesterday {0}</s:String>
+    <s:String x:Key="ActionUnlockWithFinger">Unlock with a fingerprint</s:String>
+    <s:String x:Key="ActionUnlockWithTap">Unlock without a fingerprint</s:String>
+    <s:String x:Key="ActionUnlockFromOutside">Unlock from outside, with a fingerprint</s:String>
+    <s:String x:Key="ActionUnlockTest">Unlock test</s:String>
+    <s:String x:Key="ActionPhonePaired">Phone paired</s:String>
+    <s:String x:Key="ActionPhoneRemoved">Phone removed</s:String>
+    <s:String x:Key="ActionPasswordSaved">Password saved</s:String>
+    <s:String x:Key="ActionPasswordDeleted">Password deleted</s:String>
+    <s:String x:Key="ActionRejected">Refused: the request was not signed by the phone</s:String>
+    <s:String x:Key="ActionRejectedStranger">Refused: the phone is not paired</s:String>
+    <s:String x:Key="OutcomeUnlocked">Unlocked</s:String>
+    <s:String x:Key="OutcomeNotLocked">The screen was not locked</s:String>
+    <s:String x:Key="OutcomeNoCredential">No password is saved</s:String>
+    <s:String x:Key="OutcomeWrongPassword">Windows refused the saved password</s:String>
+    <s:String x:Key="OutcomeRefused">Windows refused the sign-in</s:String>
+    <s:String x:Key="OutcomeTimedOut">The lock screen did not answer</s:String>
+
+    <!-- How the window looks -->
+    <s:String x:Key="Look">Look</s:String>
+    <s:String x:Key="Brightness">Light or dark</s:String>
+    <s:String x:Key="BrightnessWindows">Like Windows</s:String>
+    <s:String x:Key="BrightnessLight">Light</s:String>
+    <s:String x:Key="BrightnessDark">Dark</s:String>
+    <s:String x:Key="Color">Color</s:String>
+    <s:String x:Key="ColorWindows">Like Windows</s:String>
+    <s:String x:Key="ColorGreen">Green</s:String>
+    <s:String x:Key="ColorBlue">Blue</s:String>
+    <s:String x:Key="ColorViolet">Violet</s:String>
+    <s:String x:Key="ColorRose">Rose</s:String>
+    <s:String x:Key="ColorOrange">Orange</s:String>
+    <s:String x:Key="ColorGraphite">Graphite</s:String>
+
+    <!-- About Zoba, and newer versions of it. {0} is a number such as 0.6.0. -->
+    <s:String x:Key="About">About and updates</s:String>
+    <s:String x:Key="Version">Version {0}</s:String>
+    <s:String x:Key="DesignedBy">Designed by {0}</s:String>
+    <s:String x:Key="Project">The project on GitHub</s:String>
+    <s:String x:Key="AllVersions">All versions</s:String>
+    <s:String x:Key="Report">Report a bug</s:String>
+    <s:String x:Key="ReportHint">A bug report opens a form on GitHub, where you need a free account.</s:String>
+    <s:String x:Key="UpdateReady">Zoba {0} is available</s:String>
+    <s:String x:Key="UpdateEverywhere">Update Zoba Remote, Zoba Host and Zoba PC wherever you use them.</s:String>
+    <s:String x:Key="UpdateClick">Click here to download it.</s:String>
+    <s:String x:Key="UpdateDownload">Download</s:String>
+    <s:String x:Key="UpdateNew">What is new</s:String>
+    <s:String x:Key="UpdateCheck">Check for updates</s:String>
+    <s:String x:Key="UpdateChecking">Checking…</s:String>
+    <s:String x:Key="UpdateNone">You have the newest version.</s:String>
+    <s:String x:Key="UpdateFailed">GitHub could not be reached. Check that the computer is online and try again.</s:String>
+    <s:String x:Key="UpdateTell">Tell me about new versions</s:String>
+    <s:String x:Key="UpdateTellDetail">Once a day, Zoba asks GitHub for the number of the newest version. Nothing about you or this computer is sent.</s:String>
+
+    <!-- What the service could not do -->
+    <s:String x:Key="ErrorWrongPassword">Windows did not accept this password. Make sure it is the Windows password itself, not the PIN.</s:String>
+    <s:String x:Key="ErrorNoPassword">Save the Windows password first.</s:String>
+    <s:String x:Key="ErrorNoNetwork">The computer is not connected to the router. Connect it and try again.</s:String>
+    <s:String x:Key="ErrorUnknownPhone">This phone has been removed already.</s:String>
+    <s:String x:Key="ErrorFailed">Something went wrong. The details are in the Windows Event Viewer, under Application.</s:String>
+</ResourceDictionary>

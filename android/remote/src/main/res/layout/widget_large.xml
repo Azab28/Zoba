@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two or more rows and columns. WidgetFace fills it in. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget">
+
+    <ImageView
+        android:id="@+id/widget_edge"
+        style="@style/WidgetShape.Stretched"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/widget_ground"
+        style="@style/WidgetShape.Stretched" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp">
+
+        <ImageView
+            android:id="@+id/widget_symbol"
+            style="@style/WidgetSymbol"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/widget_action"
+            style="@style/WidgetAction"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/widget_name"
+            style="@style/WidgetName"
+            android:gravity="center"
+            android:textSize="13sp" />
+    </LinearLayout>
+</FrameLayout>

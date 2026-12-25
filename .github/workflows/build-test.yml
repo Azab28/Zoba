@@ -1,0 +1,53 @@
+# After every push: builds all three programs, runs their tests, and tries the result on machines that GitHub
+# lends for it. What it builds is thrown away. The files of a release are built at home, where the keys are.
+name: Build test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pc:
+    name: Zoba PC
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        shell: powershell
+        run: pc\scripts\build.ps1
+      - name: Install it, try it and remove it
+        shell: powershell
+        run: pc\scripts\test-installers.ps1
+
+  phone:
+    name: Zoba Remote and Zoba Host
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: microsoft
+          java-version: 17
+          cache: gradle
+      - name: Build and test
+        run: ./gradlew :core:test lint :remote:assembleRelease :host:assembleRelease :remote:assembleDebug :remote:assembleDebugAndroidTest
+      - name: Let the emulator use the processor directly
+        run: sudo chmod 666 /dev/kvm
+      - name: Try both apps on an Android phone
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          working-directory: android
+          script: sh ./try-apps.sh

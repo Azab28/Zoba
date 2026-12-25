@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+    <string name="language">Язык приложения</string>
+
+    <string name="look">Внешний вид</string>
+    <string name="look_hint">Тёмная тема и цвета</string>
+    <string name="brightness">Светлая или тёмная тема</string>
+    <string name="brightness_phone">Как на телефоне</string>
+    <string name="brightness_light">Светлая</string>
+    <string name="brightness_dark">Тёмная</string>
+    <string name="brightness_black">Чёрная</string>
+    <string name="color">Цвет</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_blue">Синий</string>
+    <string name="color_violet">Фиолетовый</string>
+    <string name="color_rose">Розовый</string>
+    <string name="color_orange">Оранжевый</string>
+    <string name="color_graphite">Графитовый</string>
+    <string name="color_wallpaper">Как обои</string>
+
+    <string name="about">О программе и обновления</string>
+    <string name="version">Версия %1$s</string>
+    <string name="designed_by">Дизайн: %1$s</string>
+    <string name="project">Проект на GitHub</string>
+    <string name="all_versions">Все версии и что в них нового</string>
+
+    <string name="report">Сообщить об ошибке</string>
+    <string name="report_hint">Откроется форма на GitHub. Там нужен бесплатный аккаунт</string>
+
+    <string name="update_channel">Новые версии</string>
+    <string name="update_ready">Доступна Zoba %1$s</string>
+    <string name="update_everywhere">Обновите Zoba Remote, Zoba Host и Zoba PC везде, где вы ими пользуетесь.</string>
+    <string name="update_download">Скачать</string>
+    <string name="update_new">Что нового</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_checking">Проверка…</string>
+    <string name="update_none">У вас самая новая версия</string>
+    <string name="update_failed">Не удалось связаться с GitHub. Проверьте, что телефон подключён к интернету, и попробуйте ещё раз</string>
+    <string name="update_tell">Сообщать о новых версиях</string>
+    <string name="update_tell_detail">Раз в день приложение спрашивает у GitHub номер самой новой версии. Никакие данные о вас и ваших компьютерах не отправляются.</string>
+</resources>

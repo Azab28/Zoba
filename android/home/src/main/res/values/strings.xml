@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Zoba Remote and Zoba Host both say. A new language needs a copy of this file and of the ones of
+     both apps in values-xx, for example values-sv. -->
+<resources>
+    <string name="back">Back</string>
+    <string name="language">App language</string>
+
+    <string name="look">Look</string>
+    <string name="look_hint">Dark mode and colors</string>
+    <string name="brightness">Light or dark</string>
+    <string name="brightness_phone">Like the phone</string>
+    <string name="brightness_light">Light</string>
+    <string name="brightness_dark">Dark</string>
+    <string name="brightness_black">Black</string>
+    <string name="color">Color</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_rose">Rose</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_graphite">Graphite</string>
+    <string name="color_wallpaper">Like the wallpaper</string>
+
+    <string name="about">About and updates</string>
+    <string name="version">Version %1$s</string>
+    <string name="designed_by">Designed by %1$s</string>
+    <string name="designer" translatable="false">Azab</string>
+    <string name="project">The project on GitHub</string>
+    <string name="all_versions">All versions, and what is new in them</string>
+
+    <string name="report">Report a bug</string>
+    <string name="report_hint">Opens a form on GitHub. You need a free account there</string>
+
+    <string name="update_channel">New versions</string>
+    <string name="update_ready">Zoba %1$s is available</string>
+    <string name="update_everywhere">Update Zoba Remote, Zoba Host and Zoba PC wherever you use them.</string>
+    <string name="update_download">Download</string>
+    <string name="update_new">What is new</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_none">You have the newest version</string>
+    <string name="update_failed">GitHub could not be reached. Check that the phone is online and try again</string>
+    <string name="update_tell">Tell me about new versions</string>
+    <string name="update_tell_detail">Once a day, the app asks GitHub for the number of the newest version. Nothing about you or your computers is sent.</string>
+
+    <!-- How the app's own file is named on GitHub. Each app says it for itself. -->
+    <string name="release_file" translatable="false" />
+</resources>

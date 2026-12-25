@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A new language needs only a copy of this file in values-xx, for example values-sv. -->
+<resources>
+    <string name="app_name" translatable="false">Zoba Host</string>
+    <string name="release_file" translatable="false">ZobaHost</string>
+    <string name="what">Leave this phone at home, on its charger and on the home Wi-Fi. It turns your computer on and passes your unlock on to it, wherever you are.</string>
+
+    <string name="host_off">Off</string>
+    <string name="host_on">On</string>
+    <string name="host_port_taken">Another app on this phone uses port 47830. Trying again…</string>
+    <string name="no_permission">Zoba Host is not allowed to use the home network, so it cannot reach your computer. Allow “Nearby devices” in the app’s permissions.</string>
+    <string name="open_settings">Open the settings</string>
+
+    <string name="ways">Where your phone finds it</string>
+    <string name="way_home">Home network</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">This phone is not on the home Wi-Fi, so it cannot reach your computer.</string>
+    <string name="no_vpn">To reach it from outside, install Tailscale on this phone and on your own, and sign in to the same account. Any other VPN works too.</string>
+
+    <string name="pair">Pair a phone</string>
+    <string name="scan_this">In Zoba Remote on your own phone, open Settings, then “Host phone”, and scan this code. It works once, and for 3 minutes.</string>
+    <string name="code">Pairing code</string>
+    <string name="close_code">Close the code</string>
+
+    <string name="may_sleep">Android may put Zoba Host to sleep to save power, and then your phone cannot reach it.</string>
+    <string name="stay_awake">Let it run all the time</string>
+
+    <string name="phones">Paired phones</string>
+    <string name="last_used">Last used: %1$s</string>
+    <string name="remove">Remove</string>
+    <string name="remove_title">Remove %1$s?</string>
+    <string name="remove_text">It can no longer use this host. To bring it back, pair it again.</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="notification_channel">Host is running</string>
+    <string name="notification_title">Zoba Host is on</string>
+    <string name="notification_text">Your phone can reach your computer through this one</string>
+</resources>

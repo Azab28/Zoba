@@ -1,0 +1,130 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <FlowDirection x:Key="Direction">LeftToRight</FlowDirection>
+    <s:String x:Key="LanguagePicker">Idioma</s:String>
+    <s:String x:Key="DemoNote">Esta é uma prévia com dados fictícios. Ela não muda nada no computador.</s:String>
+
+    <!-- The line at the top -->
+    <s:String x:Key="Ready">Está tudo pronto</s:String>
+    <s:String x:Key="ReadyDetail">Seu celular pode desbloquear este computador.</s:String>
+    <s:String x:Key="PasswordMissing">Falta a senha do Windows</s:String>
+    <s:String x:Key="PasswordMissingDetail">Salve-a uma vez para que o computador possa se desbloquear sozinho.</s:String>
+    <s:String x:Key="PhoneMissing">Seu celular ainda não está pareado</s:String>
+    <s:String x:Key="PhoneMissingDetail">Pareie-o aqui e escaneie o código com o app Zoba Remote.</s:String>
+    <s:String x:Key="PasswordRefused">A senha salva não funciona</s:String>
+    <s:String x:Key="PasswordRefusedDetail">O Windows a recusou, e ela não será tentada de novo. Salve a senha mais uma vez.</s:String>
+    <s:String x:Key="ServiceMissing">O Zoba não consegue acessar seu serviço</s:String>
+    <s:String x:Key="ServiceMissingDetail">O serviço do Zoba não está em execução. Reinicie o computador e, se isso não ajudar, instale o Zoba de novo.</s:String>
+
+    <!-- The Windows password -->
+    <s:String x:Key="Password">Senha do Windows</s:String>
+    <s:String x:Key="PasswordNotSaved">Nenhuma senha salva.</s:String>
+    <s:String x:Key="PasswordSaved">Salva para {0}</s:String>
+    <s:String x:Key="PasswordSave">Salvar a senha</s:String>
+    <s:String x:Key="PasswordChange">Alterar</s:String>
+    <s:String x:Key="PasswordChangeName">Alterar a senha salva</s:String>
+    <s:String x:Key="PasswordDelete">Excluir</s:String>
+    <s:String x:Key="PasswordDeleteName">Excluir a senha salva</s:String>
+    <s:String x:Key="PasswordHint">Digite a senha do Windows, não o PIN. Ela fica criptografada só neste computador e nunca é enviada ao celular.</s:String>
+    <s:String x:Key="PasswordEmpty">Digite a senha primeiro.</s:String>
+    <s:String x:Key="Save">Salvar</s:String>
+    <s:String x:Key="Cancel">Cancelar</s:String>
+
+    <!-- Phones and pairing -->
+    <s:String x:Key="Phones">Celulares</s:String>
+    <s:String x:Key="PhonesNone">Nenhum celular pareado.</s:String>
+    <s:String x:Key="Pair">Parear um celular</s:String>
+    <s:String x:Key="PairHint">Abra o Zoba Remote no celular, toque em “Parear com o computador” e aponte a câmera para o código.</s:String>
+    <s:String x:Key="PairCode">Código de pareamento</s:String>
+    <s:String x:Key="PairLeft">O código vale por {0}</s:String>
+    <s:String x:Key="PairClose">Fechar o código</s:String>
+    <s:String x:Key="PairDone">{0} está pareado. Agora você pode desbloquear o computador com ele.</s:String>
+    <s:String x:Key="PairExpired">O código expirou. Crie um novo.</s:String>
+    <s:String x:Key="PhoneUsed">Último uso: {0}</s:String>
+    <s:String x:Key="PhoneNotUsed">Ainda não usado</s:String>
+    <s:String x:Key="PhoneWithoutFinger">{0}, sem impressão digital</s:String>
+    <s:String x:Key="PhoneRemove">Remover</s:String>
+    <s:String x:Key="PhoneRemoveName">Remover {0}</s:String>
+    <s:String x:Key="PhoneRemoveWarning">Ele vai parar de funcionar.</s:String>
+    <s:String x:Key="PhoneRemoveSure">Remover</s:String>
+    <s:String x:Key="PhoneKeep">Manter</s:String>
+
+    <!-- Turning the computer on from the phone. {0} is the motherboard, {1} is a key. -->
+    <s:String x:Key="Wake">Ligar pelo celular</s:String>
+    <s:String x:Key="FastStartupOn">A Inicialização rápida está ativada. Com ela, o Windows desliga sem deixar a placa de rede pronta, e o celular não consegue ligar o computador de novo.</s:String>
+    <s:String x:Key="FastStartupOff">A Inicialização rápida está desativada, como deve ser.</s:String>
+    <s:String x:Key="FastStartupTurnOff">Desativar</s:String>
+    <s:String x:Key="WakeBios">A BIOS também precisa permitir. Para a sua {0}, reinicie o computador, pressione {1} várias vezes até a BIOS abrir e ajuste isto. O app Zoba Remote também mostra isso nas configurações.</s:String>
+
+    <!-- Trying it out -->
+    <s:String x:Key="Test">Testar o desbloqueio</s:String>
+    <s:String x:Key="TestDetail">Bloqueie a tela e veja-a se desbloquear sozinha, sem celular.</s:String>
+    <s:String x:Key="TestStart">Testar</s:String>
+    <s:String x:Key="TestRunning">Pressione Win + L agora e não toque em nada. A tela deve se desbloquear sozinha depois de {0} segundos.</s:String>
+    <s:String x:Key="TestResult">Resultado do último teste: {0}.</s:String>
+
+    <!-- What happened lately. The ends of these names are those of LogAction and UnlockOutcome. -->
+    <s:String x:Key="Log">Pedidos recentes</s:String>
+    <s:String x:Key="LogEmpty">Nenhum pedido ainda.</s:String>
+    <s:String x:Key="Today">Hoje {0}</s:String>
+    <s:String x:Key="Yesterday">Ontem {0}</s:String>
+    <s:String x:Key="ActionUnlockWithFinger">Desbloqueio com impressão digital</s:String>
+    <s:String x:Key="ActionUnlockWithTap">Desbloqueio sem impressão digital</s:String>
+    <s:String x:Key="ActionUnlockFromOutside">Desbloqueio de fora, com impressão digital</s:String>
+    <s:String x:Key="ActionUnlockTest">Teste de desbloqueio</s:String>
+    <s:String x:Key="ActionPhonePaired">Celular pareado</s:String>
+    <s:String x:Key="ActionPhoneRemoved">Celular removido</s:String>
+    <s:String x:Key="ActionPasswordSaved">Senha salva</s:String>
+    <s:String x:Key="ActionPasswordDeleted">Senha excluída</s:String>
+    <s:String x:Key="ActionRejected">Recusado: o pedido não foi assinado pelo celular</s:String>
+    <s:String x:Key="ActionRejectedStranger">Recusado: o celular não está pareado</s:String>
+    <s:String x:Key="OutcomeUnlocked">Desbloqueado</s:String>
+    <s:String x:Key="OutcomeNotLocked">A tela não estava bloqueada</s:String>
+    <s:String x:Key="OutcomeNoCredential">Nenhuma senha salva</s:String>
+    <s:String x:Key="OutcomeWrongPassword">O Windows recusou a senha salva</s:String>
+    <s:String x:Key="OutcomeRefused">O Windows recusou a entrada</s:String>
+    <s:String x:Key="OutcomeTimedOut">A tela de bloqueio não respondeu</s:String>
+
+    <!-- How the window looks -->
+    <s:String x:Key="Look">Aparência</s:String>
+    <s:String x:Key="Brightness">Claro ou escuro</s:String>
+    <s:String x:Key="BrightnessWindows">Como o Windows</s:String>
+    <s:String x:Key="BrightnessLight">Claro</s:String>
+    <s:String x:Key="BrightnessDark">Escuro</s:String>
+    <s:String x:Key="Color">Cor</s:String>
+    <s:String x:Key="ColorWindows">Como o Windows</s:String>
+    <s:String x:Key="ColorGreen">Verde</s:String>
+    <s:String x:Key="ColorBlue">Azul</s:String>
+    <s:String x:Key="ColorViolet">Violeta</s:String>
+    <s:String x:Key="ColorRose">Rosa</s:String>
+    <s:String x:Key="ColorOrange">Laranja</s:String>
+    <s:String x:Key="ColorGraphite">Grafite</s:String>
+
+    <!-- About Zoba, and newer versions of it. {0} is a number such as 0.6.0. -->
+    <s:String x:Key="About">Sobre e atualizações</s:String>
+    <s:String x:Key="Version">Versão {0}</s:String>
+    <s:String x:Key="DesignedBy">Projetado por {0}</s:String>
+    <s:String x:Key="Project">O projeto no GitHub</s:String>
+    <s:String x:Key="AllVersions">Todas as versões</s:String>
+    <s:String x:Key="Report">Relatar um problema</s:String>
+    <s:String x:Key="ReportHint">O relato abre um formulário no GitHub, onde é preciso ter uma conta gratuita.</s:String>
+    <s:String x:Key="UpdateReady">O Zoba {0} está disponível</s:String>
+    <s:String x:Key="UpdateEverywhere">Atualize o Zoba Remote, o Zoba Host e o Zoba PC em todos os aparelhos em que você os usa.</s:String>
+    <s:String x:Key="UpdateClick">Clique aqui para baixar.</s:String>
+    <s:String x:Key="UpdateDownload">Baixar</s:String>
+    <s:String x:Key="UpdateNew">Novidades</s:String>
+    <s:String x:Key="UpdateCheck">Buscar atualizações</s:String>
+    <s:String x:Key="UpdateChecking">Buscando…</s:String>
+    <s:String x:Key="UpdateNone">Você tem a versão mais recente.</s:String>
+    <s:String x:Key="UpdateFailed">Não foi possível acessar o GitHub. Verifique se o computador está conectado à internet e tente de novo.</s:String>
+    <s:String x:Key="UpdateTell">Avisar sobre novas versões</s:String>
+    <s:String x:Key="UpdateTellDetail">Uma vez por dia, o Zoba pergunta ao GitHub o número da versão mais recente. Nada sobre você ou este computador é enviado.</s:String>
+
+    <!-- What the service could not do -->
+    <s:String x:Key="ErrorWrongPassword">O Windows não aceitou esta senha. Confira se é a senha do Windows, não o PIN.</s:String>
+    <s:String x:Key="ErrorNoPassword">Salve a senha do Windows primeiro.</s:String>
+    <s:String x:Key="ErrorNoNetwork">O computador não está conectado ao roteador. Conecte-o e tente de novo.</s:String>
+    <s:String x:Key="ErrorUnknownPhone">Este celular já foi removido.</s:String>
+    <s:String x:Key="ErrorFailed">Algo deu errado. Os detalhes estão no Visualizador de Eventos do Windows, em Aplicativo.</s:String>
+</ResourceDictionary>

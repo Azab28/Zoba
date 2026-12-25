@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same installer in a program with a window. All the work is in ..\msi. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="Zoba PC" Manufacturer="Zoba" Version="$(Version)" UpgradeCode="47B5F2D0-08C8-4642-88B1-14C4F05A03F0"
+          IconSourceFile="..\..\src\Zoba.Settings\zoba.ico" AboutUrl="https://github.com/Azab28/Zoba">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl="" LogoFile="logo.png" SuppressOptionsUI="yes"
+                                              LaunchTarget="[ProgramFiles64Folder]Zoba\ZobaSettings.exe" />
+    </BootstrapperApplication>
+    <bal:Condition Message="Zoba PC needs 64-bit Windows 10 or 11." Condition="VersionNT64 &gt;= v10.0" />
+    <Chain>
+      <MsiPackage SourceFile="$(ZobaPC.TargetPath)" />
+    </Chain>
+  </Bundle>
+</Wix>

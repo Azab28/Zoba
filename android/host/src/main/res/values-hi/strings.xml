@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">इस फ़ोन को घर पर, चार्जर पर और घर के वाई-फ़ाई पर छोड़ दें। यह आपका कंप्यूटर चालू करता है और आपका अनलॉक उस तक पहुँचाता है, आप कहीं भी हों।</string>
+
+    <string name="host_off">बंद</string>
+    <string name="host_on">चालू</string>
+    <string name="host_port_taken">इस फ़ोन का कोई दूसरा ऐप पोर्ट 47830 इस्तेमाल कर रहा है। फिर से कोशिश हो रही है…</string>
+    <string name="no_permission">Zoba Host को घर का नेटवर्क इस्तेमाल करने की अनुमति नहीं है, इसलिए वह आपके कंप्यूटर तक नहीं पहुँच सकता। ऐप की अनुमतियों में “आस-पास मौजूद डिवाइस” की अनुमति दें।</string>
+    <string name="open_settings">सेटिंग खोलें</string>
+
+    <string name="ways">आपका फ़ोन इसे कहाँ पाता है</string>
+    <string name="way_home">घर का नेटवर्क</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">यह फ़ोन घर के वाई-फ़ाई पर नहीं है, इसलिए यह आपके कंप्यूटर तक नहीं पहुँच सकता।</string>
+    <string name="no_vpn">बाहर से इस तक पहुँचने के लिए, इस फ़ोन पर और अपने फ़ोन पर Tailscale इंस्टॉल करें और एक ही खाते से साइन इन करें। कोई दूसरा VPN भी चलेगा।</string>
+
+    <string name="pair">फ़ोन पेयर करें</string>
+    <string name="scan_this">अपने फ़ोन पर Zoba Remote में सेटिंग खोलें, फिर “होस्ट फ़ोन”, और यह कोड स्कैन करें। यह एक बार और 3 मिनट तक काम करता है।</string>
+    <string name="code">पेयरिंग कोड</string>
+    <string name="close_code">कोड बंद करें</string>
+
+    <string name="may_sleep">बैटरी बचाने के लिए Android, Zoba Host को सुला सकता है, और तब आपका फ़ोन इस तक नहीं पहुँच पाएगा।</string>
+    <string name="stay_awake">इसे हर समय चलने दें</string>
+
+    <string name="phones">पेयर किए गए फ़ोन</string>
+    <string name="last_used">पिछला इस्तेमाल: %1$s</string>
+    <string name="remove">हटाएँ</string>
+    <string name="remove_title">%1$s को हटाएँ?</string>
+    <string name="remove_text">यह अब इस होस्ट का इस्तेमाल नहीं कर पाएगा। वापस लाने के लिए इसे दोबारा पेयर करें।</string>
+    <string name="cancel">रद्द करें</string>
+
+    <string name="notification_channel">होस्ट चल रहा है</string>
+    <string name="notification_title">Zoba Host चालू है</string>
+    <string name="notification_text">आपका फ़ोन इस फ़ोन के ज़रिए आपके कंप्यूटर तक पहुँच सकता है</string>
+</resources>

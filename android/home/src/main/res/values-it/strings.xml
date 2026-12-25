@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Indietro</string>
+    <string name="language">Lingua dell’app</string>
+
+    <string name="look">Aspetto</string>
+    <string name="look_hint">Tema scuro e colori</string>
+    <string name="brightness">Chiaro o scuro</string>
+    <string name="brightness_phone">Come il telefono</string>
+    <string name="brightness_light">Chiaro</string>
+    <string name="brightness_dark">Scuro</string>
+    <string name="brightness_black">Nero</string>
+    <string name="color">Colore</string>
+    <string name="color_green">Verde</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_violet">Viola</string>
+    <string name="color_rose">Rosa</string>
+    <string name="color_orange">Arancione</string>
+    <string name="color_graphite">Grafite</string>
+    <string name="color_wallpaper">Come lo sfondo</string>
+
+    <string name="about">Informazioni e aggiornamenti</string>
+    <string name="version">Versione %1$s</string>
+    <string name="designed_by">Progettato da %1$s</string>
+    <string name="project">Il progetto su GitHub</string>
+    <string name="all_versions">Tutte le versioni e le loro novità</string>
+
+    <string name="report">Segnala un bug</string>
+    <string name="report_hint">Apre un modulo su GitHub. Serve un account gratuito</string>
+
+    <string name="update_channel">Nuove versioni</string>
+    <string name="update_ready">Zoba %1$s è disponibile</string>
+    <string name="update_everywhere">Aggiorna Zoba Remote, Zoba Host e Zoba PC ovunque li usi.</string>
+    <string name="update_download">Scarica</string>
+    <string name="update_new">Novità</string>
+    <string name="update_check">Cerca aggiornamenti</string>
+    <string name="update_checking">Ricerca…</string>
+    <string name="update_none">Hai la versione più recente</string>
+    <string name="update_failed">Impossibile raggiungere GitHub. Controlla che il telefono sia connesso a Internet e riprova</string>
+    <string name="update_tell">Avvisami delle nuove versioni</string>
+    <string name="update_tell_detail">Una volta al giorno l’app chiede a GitHub il numero della versione più recente. Non viene inviato nulla su di te o sui tuoi computer.</string>
+</resources>

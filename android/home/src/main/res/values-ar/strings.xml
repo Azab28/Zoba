@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+    <string name="language">لغة الابلكيشن</string>
+
+    <string name="look">الشكل</string>
+    <string name="look_hint">الوضع الغامق والألوان</string>
+    <string name="brightness">فاتح ولا غامق</string>
+    <string name="brightness_phone">زي التلفون</string>
+    <string name="brightness_light">فاتح</string>
+    <string name="brightness_dark">غامق</string>
+    <string name="brightness_black">أسود</string>
+    <string name="color">اللون</string>
+    <string name="color_green">أخضر</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_violet">بنفسجي</string>
+    <string name="color_rose">وردي</string>
+    <string name="color_orange">برتقالي</string>
+    <string name="color_graphite">رمادي</string>
+    <string name="color_wallpaper">زي الخلفية</string>
+
+    <string name="about">عن البرنامج والتحديثات</string>
+    <string name="version">النسخة %1$s</string>
+    <string name="designed_by">تم التصميم بواسطة %1$s</string>
+    <string name="project">المشروع على GitHub</string>
+    <string name="all_versions">كل النسخ والجديد فيها</string>
+
+    <string name="report">بلّغ عن مشكلة</string>
+    <string name="report_hint">بيفتح نموذج على GitHub، ومحتاج حساب مجاني هناك</string>
+
+    <string name="update_channel">النسخ الجديدة</string>
+    <string name="update_ready">نسخة Zoba %1$s نزلت</string>
+    <string name="update_everywhere">حدّث Zoba Remote وZoba Host وZoba PC في كل مكان بتستخدمهم فيه.</string>
+    <string name="update_download">نزّلها</string>
+    <string name="update_new">إيه الجديد</string>
+    <string name="update_check">دوّر على تحديث</string>
+    <string name="update_checking">بيدوّر…</string>
+    <string name="update_none">عندك أحدث نسخة</string>
+    <string name="update_failed">ما قدرش يوصل لـ GitHub. اتأكد إن التلفون على النت وجرب تاني</string>
+    <string name="update_tell">قولي لما تنزل نسخة جديدة</string>
+    <string name="update_tell_detail">الابلكيشن بيسأل GitHub مرة في اليوم عن رقم أحدث نسخة. مفيش أي حاجة عنك أو عن أجهزتك بتتبعت.</string>
+</resources>

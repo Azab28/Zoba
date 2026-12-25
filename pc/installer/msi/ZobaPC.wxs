@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Does the same as scripts\install.ps1 and scripts\uninstall.ps1, and takes over what the first one installed. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:fw="http://wixtoolset.org/schemas/v4/wxs/firewall"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+
+  <?define Clsid = {FDBBD106-9417-481A-BB45-92E84580FD81} ?>
+
+  <!-- Windows knows a new version by the UpgradeCode, so it never changes. -->
+  <Package Name="Zoba PC" Manufacturer="Zoba" Version="$(Version)" UpgradeCode="4434CDDD-9489-43DE-868C-35A014C9A800" Scope="perMachine">
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version of Zoba PC is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <!-- Nobody else has files in this folder, so the ones in here always win. -->
+    <Property Id="REINSTALLMODE" Value="amus" />
+
+    <Icon Id="zoba.ico" SourceFile="..\..\src\Zoba.Settings\zoba.ico" />
+    <Property Id="ARPPRODUCTICON" Value="zoba.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Azab28/Zoba" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Zoba" />
+    </StandardDirectory>
+
+    <Files Directory="INSTALLFOLDER" Include="$(Package)\app\**">
+      <Exclude Files="$(Package)\app\*.pdb" />
+      <Exclude Files="$(Package)\app\ZobaService.exe" />
+      <Exclude Files="$(Package)\app\ZobaSettings.exe" />
+    </Files>
+
+    <Component Directory="INSTALLFOLDER">
+      <File Id="Service" Source="$(Package)\app\ZobaService.exe" KeyPath="yes" />
+      <ServiceInstall Name="ZobaPc" DisplayName="Zoba PC" Description="Unlocks this computer when a paired phone asks for it."
+                      Type="ownProcess" Start="auto" ErrorControl="normal" />
+      <ServiceControl Name="ZobaPc" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+      <util:EventSource Name="ZobaPc" Log="Application" EventMessageFile="[INSTALLFOLDER]System.Diagnostics.EventLog.Messages.dll" />
+
+      <!-- Phones on the same network may reach the service, on this one port. Every network profile, because
+           Windows often marks a home network as public. -->
+      <fw:FirewallException Name="Zoba PC (TCP)" Grouping="Zoba" Program="[#Service]" Protocol="tcp" Port="47820" Scope="localSubnet" Profile="all" />
+      <fw:FirewallException Name="Zoba PC (UDP)" Grouping="Zoba" Program="[#Service]" Protocol="udp" Port="47820" Scope="localSubnet" Profile="all" />
+
+      <!-- Left by install.ps1. -->
+      <RemoveFile Name="uninstall.ps1" On="both" />
+      <RemoveFile Name="*.pdb" On="both" />
+    </Component>
+
+    <Component Directory="INSTALLFOLDER">
+      <File Id="Settings" Source="$(Package)\app\ZobaSettings.exe" KeyPath="yes">
+        <Shortcut Id="StartMenu" Name="Zoba PC" Directory="ProgramMenuFolder" />
+      </File>
+      <!-- Looks for a newer version when somebody signs in, at most once a day. -->
+      <RegistryValue Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Run" Name="Zoba PC" Value="&quot;[#Settings]&quot; --updates" />
+    </Component>
+    <util:CloseApplication Target="ZobaSettings.exe" CloseMessage="yes" TerminateProcess="0" RebootPrompt="no" />
+
+    <!-- The part on the sign-in screen. The password and PIN sign-in of Windows stay as they are. -->
+    <Component Directory="INSTALLFOLDER">
+      <File Id="Harness" Source="$(Package)\ProviderHarness.exe" KeyPath="yes" />
+    </Component>
+    <Component Directory="INSTALLFOLDER">
+      <File Id="Provider" Source="$(Package)\ZobaProvider.dll" KeyPath="yes" />
+      <RegistryKey Root="HKLM" Key="SOFTWARE\Classes\CLSID\$(Clsid)">
+        <RegistryValue Value="Zoba" />
+        <RegistryKey Key="InprocServer32">
+          <RegistryValue Value="[#Provider]" />
+          <RegistryValue Name="ThreadingModel" Value="Apartment" />
+        </RegistryKey>
+      </RegistryKey>
+      <RegistryKey Root="HKLM" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\$(Clsid)">
+        <RegistryValue Value="Zoba" />
+      </RegistryKey>
+    </Component>
+
+    <!-- It has to pass its own check on this computer before the sign-in screen hears about it. If it does not,
+         everything is rolled back. The check plays the part of a stranger, so it cannot run as SYSTEM. -->
+    <SetProperty Id="CheckProvider" Value="&quot;[#Harness]&quot; &quot;[#Provider]&quot;" Before="CheckProvider" Sequence="execute" />
+    <CustomAction Id="CheckProvider" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="yes" Return="check" />
+
+    <!-- Start again after a crash: twice quickly, then once a minute. -->
+    <SetProperty Id="RestartAfterCrash" Value="&quot;[System64Folder]sc.exe&quot; failure ZobaPc reset= 86400 actions= restart/2000/restart/2000/restart/60000"
+                 Before="RestartAfterCrash" Sequence="execute" />
+    <CustomAction Id="RestartAfterCrash" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="ignore" />
+
+    <!-- The saved password, the paired phones and the chosen language go too, but only when Zoba leaves for good. -->
+    <SetProperty Id="ForgetEverything" Value="&quot;[System64Folder]reg.exe&quot; delete HKLM\SOFTWARE\Zoba /f" Before="ForgetEverything" Sequence="execute" />
+    <CustomAction Id="ForgetEverything" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="ignore" />
+    <SetProperty Id="ForgetLanguage" Value="&quot;[System64Folder]reg.exe&quot; delete HKCU\Software\Zoba /f" Before="ForgetLanguage" Sequence="execute" />
+    <CustomAction Id="ForgetLanguage" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="yes" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="CheckProvider" After="InstallFiles" Condition="NOT REMOVE AND UserSID &lt;&gt; &quot;S-1-5-18&quot;" />
+      <Custom Action="RestartAfterCrash" After="InstallServices" Condition="NOT REMOVE" />
+      <Custom Action="ForgetEverything" After="StopServices" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ForgetLanguage" After="ForgetEverything" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Atrás</string>
+    <string name="language">Idioma de la app</string>
+
+    <string name="look">Apariencia</string>
+    <string name="look_hint">Modo oscuro y colores</string>
+    <string name="brightness">Claro u oscuro</string>
+    <string name="brightness_phone">Como el teléfono</string>
+    <string name="brightness_light">Claro</string>
+    <string name="brightness_dark">Oscuro</string>
+    <string name="brightness_black">Negro</string>
+    <string name="color">Color</string>
+    <string name="color_green">Verde</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_violet">Violeta</string>
+    <string name="color_rose">Rosa</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_graphite">Grafito</string>
+    <string name="color_wallpaper">Como el fondo de pantalla</string>
+
+    <string name="about">Información y actualizaciones</string>
+    <string name="version">Versión %1$s</string>
+    <string name="designed_by">Diseñado por %1$s</string>
+    <string name="project">El proyecto en GitHub</string>
+    <string name="all_versions">Todas las versiones y sus novedades</string>
+
+    <string name="report">Informar de un error</string>
+    <string name="report_hint">Abre un formulario en GitHub. Necesitas una cuenta gratuita allí</string>
+
+    <string name="update_channel">Versiones nuevas</string>
+    <string name="update_ready">Zoba %1$s está disponible</string>
+    <string name="update_everywhere">Actualiza Zoba Remote, Zoba Host y Zoba PC en todos los dispositivos donde los uses.</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_new">Novedades</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_none">Tienes la versión más reciente</string>
+    <string name="update_failed">No se pudo contactar con GitHub. Comprueba que el teléfono tenga internet e inténtalo de nuevo</string>
+    <string name="update_tell">Avisarme de las versiones nuevas</string>
+    <string name="update_tell_detail">Una vez al día, la app pregunta a GitHub el número de la versión más reciente. No se envía nada sobre ti ni sobre tus equipos.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As small as an app: an icon with a name under it. WidgetFace fills it in. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget"
+    android:foreground="@null">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:duplicateParentState="true"
+            android:foreground="@drawable/widget_press">
+
+            <ImageView
+                android:id="@+id/widget_edge"
+                style="@style/WidgetShape.Icon"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/widget_ground"
+                style="@style/WidgetShape.Icon" />
+
+            <ImageView
+                android:id="@+id/widget_symbol"
+                style="@style/WidgetSymbol"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/widget_name"
+            style="@style/WidgetLabel" />
+    </LinearLayout>
+</FrameLayout>

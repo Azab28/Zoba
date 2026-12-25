@@ -1,0 +1,4 @@
+LIBRARY ZobaProvider
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetClassObject PRIVATE

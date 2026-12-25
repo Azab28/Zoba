@@ -1,0 +1,130 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <FlowDirection x:Key="Direction">LeftToRight</FlowDirection>
+    <s:String x:Key="LanguagePicker">Dil</s:String>
+    <s:String x:Key="DemoNote">Bu, uydurma verilerle bir önizlemedir. Bilgisayarda hiçbir şeyi değiştirmez.</s:String>
+
+    <!-- The line at the top -->
+    <s:String x:Key="Ready">Her şey hazır</s:String>
+    <s:String x:Key="ReadyDetail">Telefonunuz bu bilgisayarın kilidini açabilir.</s:String>
+    <s:String x:Key="PasswordMissing">Windows parolası eksik</s:String>
+    <s:String x:Key="PasswordMissingDetail">Bilgisayarın kilidinin kendiliğinden açılabilmesi için bir kez kaydedin.</s:String>
+    <s:String x:Key="PhoneMissing">Telefonunuz henüz eşlenmedi</s:String>
+    <s:String x:Key="PhoneMissingDetail">Buradan eşleyin ve kodu Zoba Remote uygulamasıyla tarayın.</s:String>
+    <s:String x:Key="PasswordRefused">Kayıtlı parola çalışmıyor</s:String>
+    <s:String x:Key="PasswordRefusedDetail">Windows onu reddetti ve bir daha denenmeyecek. Parolayı yeniden kaydedin.</s:String>
+    <s:String x:Key="ServiceMissing">Zoba kendi hizmetine ulaşamıyor</s:String>
+    <s:String x:Key="ServiceMissingDetail">Zoba hizmeti çalışmıyor. Bilgisayarı yeniden başlatın, işe yaramazsa Zoba’yı tekrar kurun.</s:String>
+
+    <!-- The Windows password -->
+    <s:String x:Key="Password">Windows parolası</s:String>
+    <s:String x:Key="PasswordNotSaved">Kayıtlı parola yok.</s:String>
+    <s:String x:Key="PasswordSaved">{0} için kaydedildi</s:String>
+    <s:String x:Key="PasswordSave">Parolayı kaydet</s:String>
+    <s:String x:Key="PasswordChange">Değiştir</s:String>
+    <s:String x:Key="PasswordChangeName">Kayıtlı parolayı değiştir</s:String>
+    <s:String x:Key="PasswordDelete">Sil</s:String>
+    <s:String x:Key="PasswordDeleteName">Kayıtlı parolayı sil</s:String>
+    <s:String x:Key="PasswordHint">PIN’i değil, Windows parolasının kendisini yazın. Yalnızca bu bilgisayarda şifrelenmiş olarak saklanır ve telefona asla gönderilmez.</s:String>
+    <s:String x:Key="PasswordEmpty">Önce parolayı yazın.</s:String>
+    <s:String x:Key="Save">Kaydet</s:String>
+    <s:String x:Key="Cancel">İptal</s:String>
+
+    <!-- Phones and pairing -->
+    <s:String x:Key="Phones">Telefonlar</s:String>
+    <s:String x:Key="PhonesNone">Eşlenen telefon yok.</s:String>
+    <s:String x:Key="Pair">Telefon eşle</s:String>
+    <s:String x:Key="PairHint">Telefonunuzda Zoba Remote’u açın, “Bilgisayarla eşle” düğmesine dokunun ve kamerayı koda tutun.</s:String>
+    <s:String x:Key="PairCode">Eşleme kodu</s:String>
+    <s:String x:Key="PairLeft">Kodun geçerli olduğu süre: {0}</s:String>
+    <s:String x:Key="PairClose">Kodu kapat</s:String>
+    <s:String x:Key="PairDone">{0} eşlendi. Artık bilgisayarın kilidini onunla açabilirsiniz.</s:String>
+    <s:String x:Key="PairExpired">Kodun süresi doldu. Yeni bir kod oluşturun.</s:String>
+    <s:String x:Key="PhoneUsed">Son kullanım: {0}</s:String>
+    <s:String x:Key="PhoneNotUsed">Henüz kullanılmadı</s:String>
+    <s:String x:Key="PhoneWithoutFinger">{0}, parmak izi yok</s:String>
+    <s:String x:Key="PhoneRemove">Kaldır</s:String>
+    <s:String x:Key="PhoneRemoveName">{0} telefonunu kaldır</s:String>
+    <s:String x:Key="PhoneRemoveWarning">Artık çalışmayacak.</s:String>
+    <s:String x:Key="PhoneRemoveSure">Kaldır</s:String>
+    <s:String x:Key="PhoneKeep">Kalsın</s:String>
+
+    <!-- Turning the computer on from the phone. {0} is the motherboard, {1} is a key. -->
+    <s:String x:Key="Wake">Telefondan başlatma</s:String>
+    <s:String x:Key="FastStartupOn">Hızlı başlatma açık. Bu durumda Windows, ağ kartını hazır bırakmadan kapanır ve telefon bilgisayarı yeniden başlatamaz.</s:String>
+    <s:String x:Key="FastStartupOff">Hızlı başlatma olması gerektiği gibi kapalı.</s:String>
+    <s:String x:Key="FastStartupTurnOff">Kapat</s:String>
+    <s:String x:Key="WakeBios">BIOS da buna izin vermeli. Anakartınız: {0}. Bilgisayarı yeniden başlatın, BIOS açılana kadar art arda {1} tuşuna basın ve bunları ayarlayın. Zoba Remote uygulaması da bunları ayarlarında gösterir.</s:String>
+
+    <!-- Trying it out -->
+    <s:String x:Key="Test">Kilit açmayı dene</s:String>
+    <s:String x:Key="TestDetail">Ekranı kilitleyin ve telefon olmadan kendiliğinden açıldığını görün.</s:String>
+    <s:String x:Key="TestStart">Dene</s:String>
+    <s:String x:Key="TestRunning">Şimdi Win + L tuşlarına basın ve hiçbir şeye dokunmayın. Ekranın kilidi {0} saniye sonra kendiliğinden açılmalı.</s:String>
+    <s:String x:Key="TestResult">Son denemenin sonucu: {0}.</s:String>
+
+    <!-- What happened lately. The ends of these names are those of LogAction and UnlockOutcome. -->
+    <s:String x:Key="Log">Son istekler</s:String>
+    <s:String x:Key="LogEmpty">Henüz istek yok.</s:String>
+    <s:String x:Key="Today">Bugün {0}</s:String>
+    <s:String x:Key="Yesterday">Dün {0}</s:String>
+    <s:String x:Key="ActionUnlockWithFinger">Parmak iziyle kilit açma</s:String>
+    <s:String x:Key="ActionUnlockWithTap">Parmak izi olmadan kilit açma</s:String>
+    <s:String x:Key="ActionUnlockFromOutside">Dışarıdan, parmak iziyle kilit açma</s:String>
+    <s:String x:Key="ActionUnlockTest">Kilit açma denemesi</s:String>
+    <s:String x:Key="ActionPhonePaired">Telefon eşlendi</s:String>
+    <s:String x:Key="ActionPhoneRemoved">Telefon kaldırıldı</s:String>
+    <s:String x:Key="ActionPasswordSaved">Parola kaydedildi</s:String>
+    <s:String x:Key="ActionPasswordDeleted">Parola silindi</s:String>
+    <s:String x:Key="ActionRejected">Reddedildi: istek telefon tarafından imzalanmamış</s:String>
+    <s:String x:Key="ActionRejectedStranger">Reddedildi: telefon eşlenmemiş</s:String>
+    <s:String x:Key="OutcomeUnlocked">Kilit açıldı</s:String>
+    <s:String x:Key="OutcomeNotLocked">Ekran kilitli değildi</s:String>
+    <s:String x:Key="OutcomeNoCredential">Kayıtlı parola yok</s:String>
+    <s:String x:Key="OutcomeWrongPassword">Windows kayıtlı parolayı reddetti</s:String>
+    <s:String x:Key="OutcomeRefused">Windows oturum açmayı reddetti</s:String>
+    <s:String x:Key="OutcomeTimedOut">Kilit ekranı yanıt vermedi</s:String>
+
+    <!-- How the window looks -->
+    <s:String x:Key="Look">Görünüm</s:String>
+    <s:String x:Key="Brightness">Açık veya koyu</s:String>
+    <s:String x:Key="BrightnessWindows">Windows gibi</s:String>
+    <s:String x:Key="BrightnessLight">Açık</s:String>
+    <s:String x:Key="BrightnessDark">Koyu</s:String>
+    <s:String x:Key="Color">Renk</s:String>
+    <s:String x:Key="ColorWindows">Windows gibi</s:String>
+    <s:String x:Key="ColorGreen">Yeşil</s:String>
+    <s:String x:Key="ColorBlue">Mavi</s:String>
+    <s:String x:Key="ColorViolet">Mor</s:String>
+    <s:String x:Key="ColorRose">Gül</s:String>
+    <s:String x:Key="ColorOrange">Turuncu</s:String>
+    <s:String x:Key="ColorGraphite">Grafit</s:String>
+
+    <!-- About Zoba, and newer versions of it. {0} is a number such as 0.6.0. -->
+    <s:String x:Key="About">Hakkında ve güncellemeler</s:String>
+    <s:String x:Key="Version">Sürüm {0}</s:String>
+    <s:String x:Key="DesignedBy">Tasarlayan: {0}</s:String>
+    <s:String x:Key="Project">GitHub’daki proje</s:String>
+    <s:String x:Key="AllVersions">Tüm sürümler</s:String>
+    <s:String x:Key="Report">Hata bildir</s:String>
+    <s:String x:Key="ReportHint">Hata bildirimi GitHub’da bir form açar, orada ücretsiz bir hesap gerekir.</s:String>
+    <s:String x:Key="UpdateReady">Zoba {0} çıktı</s:String>
+    <s:String x:Key="UpdateEverywhere">Zoba Remote, Zoba Host ve Zoba PC’yi kullandığınız her yerde güncelleyin.</s:String>
+    <s:String x:Key="UpdateClick">İndirmek için buraya tıklayın.</s:String>
+    <s:String x:Key="UpdateDownload">İndir</s:String>
+    <s:String x:Key="UpdateNew">Yenilikler</s:String>
+    <s:String x:Key="UpdateCheck">Güncellemeleri denetle</s:String>
+    <s:String x:Key="UpdateChecking">Denetleniyor…</s:String>
+    <s:String x:Key="UpdateNone">En yeni sürümü kullanıyorsunuz.</s:String>
+    <s:String x:Key="UpdateFailed">GitHub’a ulaşılamadı. Bilgisayarın internete bağlı olduğundan emin olup tekrar deneyin.</s:String>
+    <s:String x:Key="UpdateTell">Yeni sürümleri bana bildir</s:String>
+    <s:String x:Key="UpdateTellDetail">Zoba günde bir kez GitHub’a en yeni sürümün numarasını sorar. Siz veya bu bilgisayar hakkında hiçbir şey gönderilmez.</s:String>
+
+    <!-- What the service could not do -->
+    <s:String x:Key="ErrorWrongPassword">Windows bu parolayı kabul etmedi. PIN değil, Windows parolasının kendisi olduğundan emin olun.</s:String>
+    <s:String x:Key="ErrorNoPassword">Önce Windows parolasını kaydedin.</s:String>
+    <s:String x:Key="ErrorNoNetwork">Bilgisayar modeme bağlı değil. Bağlayıp tekrar deneyin.</s:String>
+    <s:String x:Key="ErrorUnknownPhone">Bu telefon zaten kaldırılmış.</s:String>
+    <s:String x:Key="ErrorFailed">Bir sorun oluştu. Ayrıntılar Windows Olay Görüntüleyicisi’nde, Uygulama altında.</s:String>
+</ResourceDictionary>

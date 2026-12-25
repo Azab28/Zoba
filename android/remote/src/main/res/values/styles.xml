@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- With this name for the background and its own outline, the home screen leaves the corners alone.
+         Before Android 12 it does so anyway. -->
+    <style name="Widget">
+        <item name="android:id">@android:id/background</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:clickable">true</item>
+        <item name="android:clipToOutline" tools:targetApi="s">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">@drawable/widget_press</item>
+    </style>
+
+    <style name="WidgetShape">
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:src">@drawable/widget_shape_rounded</item>
+        <item name="android:tint">@color/widget_accent</item>
+    </style>
+
+    <!-- Keeps its form, up to the size of an app's icon. -->
+    <style name="WidgetShape.Icon">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:adjustViewBounds">true</item>
+        <item name="android:maxWidth">60dp</item>
+        <item name="android:maxHeight">60dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <!-- Fills the widget, and only its corners keep their form. -->
+    <style name="WidgetShape.Stretched">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:scaleType">fitXY</item>
+    </style>
+
+    <style name="WidgetSymbol">
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/widget_on_accent</item>
+    </style>
+
+    <!-- Lies on the wallpaper, so it looks like the names of the apps around it. A long name gets smaller letters. -->
+    <style name="WidgetLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">19dp</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:autoSizeMaxTextSize">12sp</item>
+        <item name="android:autoSizeMinTextSize">8sp</item>
+        <item name="android:autoSizeStepGranularity">0.5sp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:shadowColor">#E6000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">6</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+
+    <!-- WidgetFace gives it the size that its words have room for. -->
+    <style name="WidgetAction">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">@color/widget_on_accent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="WidgetName">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:alpha">0.85</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_on_accent</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

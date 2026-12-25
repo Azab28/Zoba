@@ -1,0 +1,130 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <FlowDirection x:Key="Direction">RightToLeft</FlowDirection>
+    <s:String x:Key="LanguagePicker">اللغة</s:String>
+    <s:String x:Key="DemoNote">ده عرض للواجهة ببيانات مش حقيقية، ومش بيغير أي حاجة على الكمبيوتر.</s:String>
+
+    <!-- The line at the top -->
+    <s:String x:Key="Ready">كله جاهز</s:String>
+    <s:String x:Key="ReadyDetail">تلفونك يقدر يفتح الكمبيوتر ده.</s:String>
+    <s:String x:Key="PasswordMissing">ناقص باسورد ويندوز</s:String>
+    <s:String x:Key="PasswordMissingDetail">احفظه مرة واحدة عشان الكمبيوتر يقدر يفتح لوحده.</s:String>
+    <s:String x:Key="PhoneMissing">ناقص تربط تلفونك</s:String>
+    <s:String x:Key="PhoneMissingDetail">اربطه من هنا، وصوّر الكود بابلكيشن Zoba Remote.</s:String>
+    <s:String x:Key="PasswordRefused">الباسورد المحفوظ مش شغال</s:String>
+    <s:String x:Key="PasswordRefusedDetail">ويندوز رفضه، ومش هيتجرب تاني. احفظ الباسورد من جديد.</s:String>
+    <s:String x:Key="ServiceMissing">البرنامج مش متوصل بالخدمة</s:String>
+    <s:String x:Key="ServiceMissingDetail">خدمة Zoba مش شغالة. شغّل الكمبيوتر من جديد، ولو فضلت كده ثبّت البرنامج تاني.</s:String>
+
+    <!-- The Windows password -->
+    <s:String x:Key="Password">باسورد ويندوز</s:String>
+    <s:String x:Key="PasswordNotSaved">مفيش باسورد محفوظ.</s:String>
+    <s:String x:Key="PasswordSaved">محفوظ لحساب {0}</s:String>
+    <s:String x:Key="PasswordSave">احفظ الباسورد</s:String>
+    <s:String x:Key="PasswordChange">غيّره</s:String>
+    <s:String x:Key="PasswordChangeName">غيّر الباسورد المحفوظ</s:String>
+    <s:String x:Key="PasswordDelete">امسحه</s:String>
+    <s:String x:Key="PasswordDeleteName">امسح الباسورد المحفوظ</s:String>
+    <s:String x:Key="PasswordHint">اكتب باسورد ويندوز نفسه، مش الـ PIN. بيتحفظ مشفر على الكمبيوتر ده بس، ومش بيتبعت للتلفون.</s:String>
+    <s:String x:Key="PasswordEmpty">اكتب الباسورد الأول.</s:String>
+    <s:String x:Key="Save">احفظ</s:String>
+    <s:String x:Key="Cancel">إلغاء</s:String>
+
+    <!-- Phones and pairing -->
+    <s:String x:Key="Phones">التلفونات</s:String>
+    <s:String x:Key="PhonesNone">مفيش تلفون مربوط.</s:String>
+    <s:String x:Key="Pair">اربط تلفون</s:String>
+    <s:String x:Key="PairHint">افتح Zoba Remote على تلفونك، ودوس «اربط الكمبيوتر»، ووجّه الكاميرا على الكود.</s:String>
+    <s:String x:Key="PairCode">كود الربط</s:String>
+    <s:String x:Key="PairLeft">الكود شغال لمدة {0}</s:String>
+    <s:String x:Key="PairClose">اقفل الكود</s:String>
+    <s:String x:Key="PairDone">اتربط {0}. تقدر تفتح الكمبيوتر منه دلوقتي.</s:String>
+    <s:String x:Key="PairExpired">الكود خلص وقته. اعمل كود جديد.</s:String>
+    <s:String x:Key="PhoneUsed">آخر استخدام {0}</s:String>
+    <s:String x:Key="PhoneNotUsed">لسه ما استخدمتوش</s:String>
+    <s:String x:Key="PhoneWithoutFinger">{0}، ومن غير بصمة</s:String>
+    <s:String x:Key="PhoneRemove">ألغيه</s:String>
+    <s:String x:Key="PhoneRemoveName">ألغي ربط {0}</s:String>
+    <s:String x:Key="PhoneRemoveWarning">مش هيقدر يفتح الكمبيوتر.</s:String>
+    <s:String x:Key="PhoneRemoveSure">ألغيه فعلًا</s:String>
+    <s:String x:Key="PhoneKeep">سيبه</s:String>
+
+    <!-- Turning the computer on from the phone -->
+    <s:String x:Key="Wake">تشغيل الكمبيوتر من التلفون</s:String>
+    <s:String x:Key="FastStartupOn">الـ Fast Startup شغال. ومعاه ويندوز بيقفل من غير ما يسيب كارت النت مستعد، فالتلفون مش هيقدر يشغّل الكمبيوتر تاني.</s:String>
+    <s:String x:Key="FastStartupOff">الـ Fast Startup مقفول، وده المطلوب.</s:String>
+    <s:String x:Key="FastStartupTurnOff">اقفله</s:String>
+    <s:String x:Key="WakeBios">لازم الـ BIOS يسمح بكده كمان. للماذر بورد بتاعتك {0}، اعمل Restart للكمبيوتر، وافضل دوس {1} لحد ما الـ BIOS يفتح، وظبّط دول. هتلاقيهم كمان في إعدادات ابلكيشن Zoba Remote.</s:String>
+
+    <!-- Trying it out -->
+    <s:String x:Key="Test">تجربة الفتح</s:String>
+    <s:String x:Key="TestDetail">اقفل الشاشة وشوفها بتفتح لوحدها، من غير تلفون.</s:String>
+    <s:String x:Key="TestStart">جرّب</s:String>
+    <s:String x:Key="TestRunning">دوس Win + L دلوقتي وما تلمسش حاجة. المفروض الشاشة تفتح لوحدها بعد {0} ثانية.</s:String>
+    <s:String x:Key="TestResult">نتيجة آخر تجربة: {0}.</s:String>
+
+    <!-- What happened lately -->
+    <s:String x:Key="Log">آخر الطلبات</s:String>
+    <s:String x:Key="LogEmpty">لسه مفيش طلبات.</s:String>
+    <s:String x:Key="Today">النهاردة {0}</s:String>
+    <s:String x:Key="Yesterday">امبارح {0}</s:String>
+    <s:String x:Key="ActionUnlockWithFinger">فتح بالبصمة</s:String>
+    <s:String x:Key="ActionUnlockWithTap">فتح من غير بصمة</s:String>
+    <s:String x:Key="ActionUnlockFromOutside">فتح من بره البيت بالبصمة</s:String>
+    <s:String x:Key="ActionUnlockTest">تجربة فتح</s:String>
+    <s:String x:Key="ActionPhonePaired">ربط تلفون</s:String>
+    <s:String x:Key="ActionPhoneRemoved">إلغاء تلفون</s:String>
+    <s:String x:Key="ActionPasswordSaved">حفظ الباسورد</s:String>
+    <s:String x:Key="ActionPasswordDeleted">مسح الباسورد</s:String>
+    <s:String x:Key="ActionRejected">طلب مرفوض لأن توقيعه غلط</s:String>
+    <s:String x:Key="ActionRejectedStranger">طلب مرفوض من تلفون مش مربوط</s:String>
+    <s:String x:Key="OutcomeUnlocked">اتفتح</s:String>
+    <s:String x:Key="OutcomeNotLocked">الشاشة ماكانتش مقفولة</s:String>
+    <s:String x:Key="OutcomeNoCredential">مفيش باسورد محفوظ</s:String>
+    <s:String x:Key="OutcomeWrongPassword">ويندوز رفض الباسورد المحفوظ</s:String>
+    <s:String x:Key="OutcomeRefused">ويندوز رفض الدخول</s:String>
+    <s:String x:Key="OutcomeTimedOut">شاشة القفل ما ردتش</s:String>
+
+    <!-- How the window looks -->
+    <s:String x:Key="Look">الشكل</s:String>
+    <s:String x:Key="Brightness">فاتح ولا غامق</s:String>
+    <s:String x:Key="BrightnessWindows">زي ويندوز</s:String>
+    <s:String x:Key="BrightnessLight">فاتح</s:String>
+    <s:String x:Key="BrightnessDark">غامق</s:String>
+    <s:String x:Key="Color">اللون</s:String>
+    <s:String x:Key="ColorWindows">زي ويندوز</s:String>
+    <s:String x:Key="ColorGreen">أخضر</s:String>
+    <s:String x:Key="ColorBlue">أزرق</s:String>
+    <s:String x:Key="ColorViolet">بنفسجي</s:String>
+    <s:String x:Key="ColorRose">وردي</s:String>
+    <s:String x:Key="ColorOrange">برتقالي</s:String>
+    <s:String x:Key="ColorGraphite">رمادي</s:String>
+
+    <!-- About Zoba, and newer versions of it -->
+    <s:String x:Key="About">عن البرنامج والتحديثات</s:String>
+    <s:String x:Key="Version">النسخة {0}</s:String>
+    <s:String x:Key="DesignedBy">تم التصميم بواسطة {0}</s:String>
+    <s:String x:Key="Project">المشروع على GitHub</s:String>
+    <s:String x:Key="AllVersions">كل النسخ</s:String>
+    <s:String x:Key="Report">بلّغ عن مشكلة</s:String>
+    <s:String x:Key="ReportHint">البلاغ بيفتح نموذج على GitHub، ومحتاج حساب مجاني هناك.</s:String>
+    <s:String x:Key="UpdateReady">نسخة Zoba {0} نزلت</s:String>
+    <s:String x:Key="UpdateEverywhere">حدّث Zoba Remote وZoba Host وZoba PC في كل مكان بتستخدمهم فيه.</s:String>
+    <s:String x:Key="UpdateClick">دوس هنا عشان تنزّلها.</s:String>
+    <s:String x:Key="UpdateDownload">نزّلها</s:String>
+    <s:String x:Key="UpdateNew">إيه الجديد</s:String>
+    <s:String x:Key="UpdateCheck">دوّر على تحديث</s:String>
+    <s:String x:Key="UpdateChecking">بيدوّر…</s:String>
+    <s:String x:Key="UpdateNone">عندك أحدث نسخة.</s:String>
+    <s:String x:Key="UpdateFailed">ما قدرش يوصل لـ GitHub. اتأكد إن الكمبيوتر على النت وجرب تاني.</s:String>
+    <s:String x:Key="UpdateTell">قولي لما تنزل نسخة جديدة</s:String>
+    <s:String x:Key="UpdateTellDetail">Zoba بيسأل GitHub مرة في اليوم عن رقم أحدث نسخة. مفيش أي حاجة عنك أو عن الكمبيوتر ده بتتبعت.</s:String>
+
+    <!-- What the service could not do -->
+    <s:String x:Key="ErrorWrongPassword">ويندوز ما قبلش الباسورد ده. اتأكد إنه باسورد ويندوز نفسه، مش الـ PIN.</s:String>
+    <s:String x:Key="ErrorNoPassword">احفظ باسورد ويندوز الأول.</s:String>
+    <s:String x:Key="ErrorNoNetwork">الكمبيوتر مش متوصل بالراوتر. وصّله وجرب تاني.</s:String>
+    <s:String x:Key="ErrorUnknownPhone">التلفون ده ملغي بالفعل.</s:String>
+    <s:String x:Key="ErrorFailed">حصلت مشكلة. التفاصيل في Windows Event Viewer تحت Application.</s:String>
+</ResourceDictionary>

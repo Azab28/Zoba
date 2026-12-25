@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same as ic_host, with the room that a launcher icon needs around it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:scaleX="0.46"
+        android:scaleY="0.46">
+        <path
+            android:pathData="M3.5,11.2 L12,3.8 L20.5,11.2 M5.6,9.6 L5.6,20.2 L18.4,20.2 L18.4,9.6"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.8" />
+        <path
+            android:pathData="M12,10.4 L12,13.6 M10,11.7 A3,3 0 1,0 14,11.7"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="1.5" />
+    </group>
+</vector>

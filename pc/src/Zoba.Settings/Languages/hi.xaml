@@ -1,0 +1,130 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+    <FlowDirection x:Key="Direction">LeftToRight</FlowDirection>
+    <s:String x:Key="LanguagePicker">भाषा</s:String>
+    <s:String x:Key="DemoNote">यह बनाए हुए डेटा के साथ एक झलक है। यह कंप्यूटर पर कुछ नहीं बदलता।</s:String>
+
+    <!-- The line at the top -->
+    <s:String x:Key="Ready">सब कुछ तैयार है</s:String>
+    <s:String x:Key="ReadyDetail">आपका फ़ोन इस कंप्यूटर को अनलॉक कर सकता है।</s:String>
+    <s:String x:Key="PasswordMissing">Windows का पासवर्ड बाकी है</s:String>
+    <s:String x:Key="PasswordMissingDetail">इसे एक बार सेव करें, ताकि कंप्यूटर खुद अनलॉक हो सके।</s:String>
+    <s:String x:Key="PhoneMissing">आपका फ़ोन अभी पेयर नहीं है</s:String>
+    <s:String x:Key="PhoneMissingDetail">इसे यहाँ पेयर करें और Zoba Remote ऐप से कोड स्कैन करें।</s:String>
+    <s:String x:Key="PasswordRefused">सेव किया हुआ पासवर्ड काम नहीं करता</s:String>
+    <s:String x:Key="PasswordRefusedDetail">Windows ने इसे ठुकरा दिया है और इसे दोबारा नहीं आज़माया जाएगा। पासवर्ड फिर से सेव करें।</s:String>
+    <s:String x:Key="ServiceMissing">Zoba अपनी सर्विस तक नहीं पहुँच पा रहा</s:String>
+    <s:String x:Key="ServiceMissingDetail">Zoba की सर्विस नहीं चल रही। कंप्यूटर रीस्टार्ट करें, और इससे ठीक न हो तो Zoba दोबारा इंस्टॉल करें।</s:String>
+
+    <!-- The Windows password -->
+    <s:String x:Key="Password">Windows पासवर्ड</s:String>
+    <s:String x:Key="PasswordNotSaved">कोई पासवर्ड सेव नहीं है।</s:String>
+    <s:String x:Key="PasswordSaved">{0} के लिए सेव है</s:String>
+    <s:String x:Key="PasswordSave">पासवर्ड सेव करें</s:String>
+    <s:String x:Key="PasswordChange">बदलें</s:String>
+    <s:String x:Key="PasswordChangeName">सेव किया हुआ पासवर्ड बदलें</s:String>
+    <s:String x:Key="PasswordDelete">मिटाएँ</s:String>
+    <s:String x:Key="PasswordDeleteName">सेव किया हुआ पासवर्ड मिटाएँ</s:String>
+    <s:String x:Key="PasswordHint">PIN नहीं, Windows का पासवर्ड ही लिखें। यह सिर्फ़ इसी कंप्यूटर पर एन्क्रिप्ट करके रखा जाता है और फ़ोन को कभी नहीं भेजा जाता।</s:String>
+    <s:String x:Key="PasswordEmpty">पहले पासवर्ड लिखें।</s:String>
+    <s:String x:Key="Save">सेव करें</s:String>
+    <s:String x:Key="Cancel">रद्द करें</s:String>
+
+    <!-- Phones and pairing -->
+    <s:String x:Key="Phones">फ़ोन</s:String>
+    <s:String x:Key="PhonesNone">कोई फ़ोन पेयर नहीं है।</s:String>
+    <s:String x:Key="Pair">फ़ोन पेयर करें</s:String>
+    <s:String x:Key="PairHint">अपने फ़ोन पर Zoba Remote खोलें, “कंप्यूटर से पेयर करें” पर टैप करें और कैमरा कोड की ओर करें।</s:String>
+    <s:String x:Key="PairCode">पेयरिंग कोड</s:String>
+    <s:String x:Key="PairLeft">कोड का बचा हुआ समय: {0}</s:String>
+    <s:String x:Key="PairClose">कोड बंद करें</s:String>
+    <s:String x:Key="PairDone">{0} पेयर हो गया। अब आप इससे कंप्यूटर अनलॉक कर सकते हैं।</s:String>
+    <s:String x:Key="PairExpired">कोड का समय खत्म हो गया है। नया कोड बनाएँ।</s:String>
+    <s:String x:Key="PhoneUsed">पिछला इस्तेमाल: {0}</s:String>
+    <s:String x:Key="PhoneNotUsed">अभी इस्तेमाल नहीं हुआ</s:String>
+    <s:String x:Key="PhoneWithoutFinger">{0}, फ़िंगरप्रिंट नहीं है</s:String>
+    <s:String x:Key="PhoneRemove">हटाएँ</s:String>
+    <s:String x:Key="PhoneRemoveName">{0} को हटाएँ</s:String>
+    <s:String x:Key="PhoneRemoveWarning">यह काम करना बंद कर देगा।</s:String>
+    <s:String x:Key="PhoneRemoveSure">इसे हटाएँ</s:String>
+    <s:String x:Key="PhoneKeep">रहने दें</s:String>
+
+    <!-- Turning the computer on from the phone. {0} is the motherboard, {1} is a key. -->
+    <s:String x:Key="Wake">फ़ोन से चालू करना</s:String>
+    <s:String x:Key="FastStartupOn">Fast Startup चालू है। इसके रहते Windows बंद होते समय नेटवर्क कार्ड को तैयार नहीं छोड़ता, इसलिए फ़ोन कंप्यूटर को दोबारा चालू नहीं कर सकता।</s:String>
+    <s:String x:Key="FastStartupOff">Fast Startup बंद है, जैसा होना चाहिए।</s:String>
+    <s:String x:Key="FastStartupTurnOff">इसे बंद करें</s:String>
+    <s:String x:Key="WakeBios">BIOS में भी इसकी अनुमति होनी चाहिए। आपका मदरबोर्ड: {0}। कंप्यूटर रीस्टार्ट करें, BIOS खुलने तक {1} बार-बार दबाएँ और यह सेट करें। Zoba Remote ऐप भी इसे अपनी सेटिंग में दिखाता है।</s:String>
+
+    <!-- Trying it out -->
+    <s:String x:Key="Test">अनलॉक की जाँच</s:String>
+    <s:String x:Key="TestDetail">स्क्रीन लॉक करें और देखें कि वह फ़ोन के बिना खुद अनलॉक होती है।</s:String>
+    <s:String x:Key="TestStart">आज़माएँ</s:String>
+    <s:String x:Key="TestRunning">अब Win + L दबाएँ और कुछ न छुएँ। स्क्रीन {0} सेकंड बाद खुद अनलॉक होनी चाहिए।</s:String>
+    <s:String x:Key="TestResult">पिछली जाँच का नतीजा: {0}।</s:String>
+
+    <!-- What happened lately. The ends of these names are those of LogAction and UnlockOutcome. -->
+    <s:String x:Key="Log">हाल के अनुरोध</s:String>
+    <s:String x:Key="LogEmpty">अभी कोई अनुरोध नहीं है।</s:String>
+    <s:String x:Key="Today">आज {0}</s:String>
+    <s:String x:Key="Yesterday">कल {0}</s:String>
+    <s:String x:Key="ActionUnlockWithFinger">फ़िंगरप्रिंट से अनलॉक</s:String>
+    <s:String x:Key="ActionUnlockWithTap">फ़िंगरप्रिंट के बिना अनलॉक</s:String>
+    <s:String x:Key="ActionUnlockFromOutside">बाहर से फ़िंगरप्रिंट से अनलॉक</s:String>
+    <s:String x:Key="ActionUnlockTest">अनलॉक की जाँच</s:String>
+    <s:String x:Key="ActionPhonePaired">फ़ोन पेयर किया गया</s:String>
+    <s:String x:Key="ActionPhoneRemoved">फ़ोन हटाया गया</s:String>
+    <s:String x:Key="ActionPasswordSaved">पासवर्ड सेव किया गया</s:String>
+    <s:String x:Key="ActionPasswordDeleted">पासवर्ड मिटाया गया</s:String>
+    <s:String x:Key="ActionRejected">अस्वीकार: अनुरोध पर फ़ोन के हस्ताक्षर नहीं थे</s:String>
+    <s:String x:Key="ActionRejectedStranger">अस्वीकार: फ़ोन पेयर नहीं है</s:String>
+    <s:String x:Key="OutcomeUnlocked">अनलॉक हो गया</s:String>
+    <s:String x:Key="OutcomeNotLocked">स्क्रीन लॉक नहीं थी</s:String>
+    <s:String x:Key="OutcomeNoCredential">कोई पासवर्ड सेव नहीं है</s:String>
+    <s:String x:Key="OutcomeWrongPassword">Windows ने सेव किया हुआ पासवर्ड ठुकरा दिया</s:String>
+    <s:String x:Key="OutcomeRefused">Windows ने साइन इन नहीं होने दिया</s:String>
+    <s:String x:Key="OutcomeTimedOut">लॉक स्क्रीन ने जवाब नहीं दिया</s:String>
+
+    <!-- How the window looks -->
+    <s:String x:Key="Look">रूप-रंग</s:String>
+    <s:String x:Key="Brightness">लाइट या डार्क</s:String>
+    <s:String x:Key="BrightnessWindows">Windows जैसा</s:String>
+    <s:String x:Key="BrightnessLight">लाइट</s:String>
+    <s:String x:Key="BrightnessDark">डार्क</s:String>
+    <s:String x:Key="Color">रंग</s:String>
+    <s:String x:Key="ColorWindows">Windows जैसा</s:String>
+    <s:String x:Key="ColorGreen">हरा</s:String>
+    <s:String x:Key="ColorBlue">नीला</s:String>
+    <s:String x:Key="ColorViolet">बैंगनी</s:String>
+    <s:String x:Key="ColorRose">गुलाबी</s:String>
+    <s:String x:Key="ColorOrange">नारंगी</s:String>
+    <s:String x:Key="ColorGraphite">ग्रेफ़ाइट</s:String>
+
+    <!-- About Zoba, and newer versions of it. {0} is a number such as 0.6.0. -->
+    <s:String x:Key="About">परिचय और अपडेट</s:String>
+    <s:String x:Key="Version">वर्शन {0}</s:String>
+    <s:String x:Key="DesignedBy">डिज़ाइन: {0}</s:String>
+    <s:String x:Key="Project">GitHub पर प्रोजेक्ट</s:String>
+    <s:String x:Key="AllVersions">सभी वर्शन</s:String>
+    <s:String x:Key="Report">गड़बड़ी की रिपोर्ट करें</s:String>
+    <s:String x:Key="ReportHint">गड़बड़ी की रिपोर्ट GitHub पर एक फ़ॉर्म खोलती है, जहाँ मुफ़्त खाता ज़रूरी है।</s:String>
+    <s:String x:Key="UpdateReady">Zoba {0} उपलब्ध है</s:String>
+    <s:String x:Key="UpdateEverywhere">Zoba Remote, Zoba Host और Zoba PC को हर उस जगह अपडेट करें जहाँ आप इन्हें इस्तेमाल करते हैं।</s:String>
+    <s:String x:Key="UpdateClick">डाउनलोड करने के लिए यहाँ क्लिक करें।</s:String>
+    <s:String x:Key="UpdateDownload">डाउनलोड करें</s:String>
+    <s:String x:Key="UpdateNew">नया क्या है</s:String>
+    <s:String x:Key="UpdateCheck">अपडेट देखें</s:String>
+    <s:String x:Key="UpdateChecking">देखा जा रहा है…</s:String>
+    <s:String x:Key="UpdateNone">आपके पास सबसे नया वर्शन है।</s:String>
+    <s:String x:Key="UpdateFailed">GitHub से संपर्क नहीं हो सका। देखें कि कंप्यूटर इंटरनेट से जुड़ा है और फिर से कोशिश करें।</s:String>
+    <s:String x:Key="UpdateTell">नए वर्शन की सूचना दें</s:String>
+    <s:String x:Key="UpdateTellDetail">Zoba दिन में एक बार GitHub से सबसे नए वर्शन का नंबर पूछता है। आपके या इस कंप्यूटर के बारे में कुछ नहीं भेजा जाता।</s:String>
+
+    <!-- What the service could not do -->
+    <s:String x:Key="ErrorWrongPassword">Windows ने यह पासवर्ड नहीं माना। देखें कि यह PIN नहीं, Windows का पासवर्ड ही है।</s:String>
+    <s:String x:Key="ErrorNoPassword">पहले Windows का पासवर्ड सेव करें।</s:String>
+    <s:String x:Key="ErrorNoNetwork">कंप्यूटर राउटर से नहीं जुड़ा है। उसे जोड़ें और फिर से कोशिश करें।</s:String>
+    <s:String x:Key="ErrorUnknownPhone">यह फ़ोन पहले ही हटाया जा चुका है।</s:String>
+    <s:String x:Key="ErrorFailed">कुछ गड़बड़ हो गई। जानकारी Windows के Event Viewer में, Application के नीचे है।</s:String>
+</ResourceDictionary>

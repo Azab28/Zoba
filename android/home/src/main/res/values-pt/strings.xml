@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+    <string name="language">Idioma do app</string>
+
+    <string name="look">Aparência</string>
+    <string name="look_hint">Modo escuro e cores</string>
+    <string name="brightness">Claro ou escuro</string>
+    <string name="brightness_phone">Como o celular</string>
+    <string name="brightness_light">Claro</string>
+    <string name="brightness_dark">Escuro</string>
+    <string name="brightness_black">Preto</string>
+    <string name="color">Cor</string>
+    <string name="color_green">Verde</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_violet">Violeta</string>
+    <string name="color_rose">Rosa</string>
+    <string name="color_orange">Laranja</string>
+    <string name="color_graphite">Grafite</string>
+    <string name="color_wallpaper">Como o papel de parede</string>
+
+    <string name="about">Sobre e atualizações</string>
+    <string name="version">Versão %1$s</string>
+    <string name="designed_by">Projetado por %1$s</string>
+    <string name="project">O projeto no GitHub</string>
+    <string name="all_versions">Todas as versões e suas novidades</string>
+
+    <string name="report">Relatar um problema</string>
+    <string name="report_hint">Abre um formulário no GitHub. É preciso ter uma conta gratuita lá</string>
+
+    <string name="update_channel">Novas versões</string>
+    <string name="update_ready">O Zoba %1$s está disponível</string>
+    <string name="update_everywhere">Atualize o Zoba Remote, o Zoba Host e o Zoba PC em todos os aparelhos em que você os usa.</string>
+    <string name="update_download">Baixar</string>
+    <string name="update_new">Novidades</string>
+    <string name="update_check">Buscar atualizações</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_none">Você tem a versão mais recente</string>
+    <string name="update_failed">Não foi possível acessar o GitHub. Verifique se o celular está conectado à internet e tente de novo</string>
+    <string name="update_tell">Avisar sobre novas versões</string>
+    <string name="update_tell_detail">Uma vez por dia, o app pergunta ao GitHub o número da versão mais recente. Nada sobre você ou seus computadores é enviado.</string>
+</resources>

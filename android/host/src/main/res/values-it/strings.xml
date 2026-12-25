@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="what">Lascia questo telefono a casa, in carica e sul Wi-Fi di casa. Accende il tuo computer e gli passa il tuo sblocco, ovunque tu sia.</string>
+
+    <string name="host_off">Disattivato</string>
+    <string name="host_on">Attivo</string>
+    <string name="host_port_taken">Un’altra app su questo telefono usa la porta 47830. Nuovo tentativo…</string>
+    <string name="no_permission">Zoba Host non ha il permesso di usare la rete di casa, quindi non può raggiungere il tuo computer. Consenti «Dispositivi nelle vicinanze» nelle autorizzazioni dell’app.</string>
+    <string name="open_settings">Apri le impostazioni</string>
+
+    <string name="ways">Dove lo trova il tuo telefono</string>
+    <string name="way_home">Rete di casa</string>
+    <string name="way_vpn">VPN</string>
+    <string name="no_home">Questo telefono non è sul Wi-Fi di casa, quindi non può raggiungere il tuo computer.</string>
+    <string name="no_vpn">Per raggiungerlo da fuori, installa Tailscale su questo telefono e sul tuo, e accedi con lo stesso account. Va bene anche qualsiasi altra VPN.</string>
+
+    <string name="pair">Associa un telefono</string>
+    <string name="scan_this">In Zoba Remote sul tuo telefono, apri Impostazioni, poi «Telefono host», e scansiona questo codice. Funziona una volta sola, per 3 minuti.</string>
+    <string name="code">Codice di associazione</string>
+    <string name="close_code">Chiudi il codice</string>
+
+    <string name="may_sleep">Android può mettere in pausa Zoba Host per risparmiare batteria, e allora il tuo telefono non può raggiungerlo.</string>
+    <string name="stay_awake">Lascialo sempre attivo</string>
+
+    <string name="phones">Telefoni associati</string>
+    <string name="last_used">Ultimo uso: %1$s</string>
+    <string name="remove">Rimuovi</string>
+    <string name="remove_title">Rimuovere %1$s?</string>
+    <string name="remove_text">Non potrà più usare questo host. Per ripristinarlo, associalo di nuovo.</string>
+    <string name="cancel">Annulla</string>
+
+    <string name="notification_channel">Host attivo</string>
+    <string name="notification_title">Zoba Host è attivo</string>
+    <string name="notification_text">Il tuo telefono può raggiungere il computer tramite questo</string>
+</resources>

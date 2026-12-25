@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+    <string name="language">应用语言</string>
+
+    <string name="look">外观</string>
+    <string name="look_hint">深色模式和颜色</string>
+    <string name="brightness">浅色或深色</string>
+    <string name="brightness_phone">跟随手机</string>
+    <string name="brightness_light">浅色</string>
+    <string name="brightness_dark">深色</string>
+    <string name="brightness_black">黑色</string>
+    <string name="color">颜色</string>
+    <string name="color_green">绿色</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_violet">紫色</string>
+    <string name="color_rose">玫瑰色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_graphite">石墨色</string>
+    <string name="color_wallpaper">跟随壁纸</string>
+
+    <string name="about">关于与更新</string>
+    <string name="version">版本 %1$s</string>
+    <string name="designed_by">设计：%1$s</string>
+    <string name="project">GitHub 上的项目</string>
+    <string name="all_versions">所有版本及更新内容</string>
+
+    <string name="report">报告问题</string>
+    <string name="report_hint">将打开 GitHub 上的表单，需要一个免费账号</string>
+
+    <string name="update_channel">新版本</string>
+    <string name="update_ready">Zoba %1$s 已发布</string>
+    <string name="update_everywhere">请在所有使用的设备上更新 Zoba Remote、Zoba Host 和 Zoba PC。</string>
+    <string name="update_download">下载</string>
+    <string name="update_new">更新内容</string>
+    <string name="update_check">检查更新</string>
+    <string name="update_checking">正在检查…</string>
+    <string name="update_none">已是最新版本</string>
+    <string name="update_failed">无法连接 GitHub。请检查手机是否联网，然后重试</string>
+    <string name="update_tell">有新版本时通知我</string>
+    <string name="update_tell_detail">应用每天向 GitHub 查询一次最新版本号，不会发送任何关于您或您电脑的信息。</string>
+</resources>

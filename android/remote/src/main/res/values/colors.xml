@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#F5F7F4</color>
+    <color name="launcher_background">#0B6B57</color>
+
+    <!-- What a widget shows before it was drawn, and in the phone's list. From Android 12 on these come from the
+         wallpaper, for the widgets that want that. All the other colors are in Palette and WidgetStyle. -->
+    <color name="widget_accent">#0B6B57</color>
+    <color name="widget_on_accent">#FFFFFF</color>
+    <color name="widget_soft">#CDEBE1</color>
+    <color name="widget_on_soft">#05382D</color>
+    <color name="widget_ground">#F5F7F4</color>
+    <color name="widget_line">#0B6B57</color>
+    <color name="widget_glass">#17201D</color>
+    <color name="widget_on_glass">#F5F7F4</color>
+</resources>
