@@ -12,8 +12,8 @@ android {
         applicationId = "com.zoba.host"
         minSdk = 30
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.6.0"
+        versionCode = 4
+        versionName = "0.7.0"
     }
 
     buildTypes {

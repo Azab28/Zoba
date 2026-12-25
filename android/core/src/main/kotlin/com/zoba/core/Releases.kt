@@ -12,6 +12,9 @@ object Releases {
     /** Their notes, and what there is to download. */
     const val ALL = "$PROJECT/releases"
 
+    /** Has Cloudflare copy the relay to the account of whoever opens it. */
+    const val MAKE_RELAY = "https://deploy.workers.cloudflare.com/?url=$PROJECT/tree/main/relay"
+
     fun page(version: String) = "$ALL/tag/v$version"
 
     /** @param app the start of the file's name, such as ZobaRemote. */

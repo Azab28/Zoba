@@ -8,11 +8,39 @@
     <string name="no_permission">Zoba Host darf das Heimnetz nicht nutzen und kann deinen Computer deshalb nicht erreichen. Erlaube „Geräte in der Nähe“ in den Berechtigungen der App.</string>
     <string name="open_settings">Einstellungen öffnen</string>
 
-    <string name="ways">Wo dein Handy es findet</string>
-    <string name="way_home">Heimnetz</string>
-    <string name="way_vpn">VPN</string>
     <string name="no_home">Dieses Handy ist nicht im WLAN zu Hause und kann deinen Computer deshalb nicht erreichen.</string>
-    <string name="no_vpn">Damit du es von unterwegs erreichst, installiere Tailscale auf diesem und auf deinem eigenen Handy und melde dich mit demselben Konto an. Jedes andere VPN geht auch.</string>
+
+    <string name="outside">Von unterwegs</string>
+    <string name="outside_hint">Vier Wege, und einer davon genügt.</string>
+    <string name="direct_hint">Niemand dazwischen. Der Router muss einmal eingerichtet werden</string>
+    <string name="relay_hint">Kostenlos, in deinem eigenen Cloudflare-Konto. Der Router bleibt, wie er ist</string>
+    <string name="tailscale_hint">Installiere es auf beiden Handys und melde dich mit demselben Konto an</string>
+    <string name="vpn_hint">Jedes VPN, das in dein Heimnetz führt, zum Beispiel WireGuard auf dem Router</string>
+
+    <string name="direct_what">Dein Handy verbindet sich direkt mit deinem Zuhause. Dafür muss dein Anbieter dem Router eine eigene öffentliche Adresse geben, und das tun nicht alle.</string>
+    <string name="direct_router">1. Leite in den Einstellungen des Routers den TCP-Port 47830 an dieses Handy weiter, also an %1$s. Reserviere diese Adresse auch für das Handy, damit sie gleich bleibt.</string>
+    <string name="direct_name">2. Gib deinem Zuhause einen Namen, denn seine Adresse ändert sich ab und zu. Bei DuckDNS gibt es kostenlose.</string>
+    <string name="open_duckdns">DuckDNS öffnen</string>
+    <string name="name">Name oder Adresse deines Zuhauses</string>
+    <string name="name_example">Zum Beispiel myhome.duckdns.org</string>
+    <string name="token">DuckDNS-Token</string>
+    <string name="token_hint">Optional. Damit hält dieses Handy den Namen aktuell. DuckDNS zeigt es nach der Anmeldung.</string>
+    <string name="name_known">DuckDNS weiß, wo dein Zuhause ist</string>
+    <string name="name_refused">DuckDNS lehnt diesen Namen oder dieses Token ab</string>
+    <string name="name_unreachable">DuckDNS ist gerade nicht erreichbar</string>
+
+    <string name="relay_what">Ein kleines Programm in deinem eigenen kostenlosen Cloudflare-Konto verbindet dein Handy mit diesem. Was es weitergibt, ist verschlüsselt, und es kann es nicht lesen.</string>
+    <string name="relay_make">1. Erstelle dein Relay. Cloudflare bittet dich, dich dort und bei GitHub anzumelden, und kopiert dann das Programm in dein Konto.</string>
+    <string name="relay_open">Mein Relay erstellen</string>
+    <string name="relay_type">2. Danach zeigt Cloudflare die Adresse. Gib sie hier ein.</string>
+    <string name="relay_address">Adresse des Relays</string>
+    <string name="relay_example">Zum Beispiel https://zoba-relay.yourname.workers.dev</string>
+    <string name="relay_up">Verbunden</string>
+    <string name="relay_down">Nicht verbunden. Prüfe die Adresse und ob dieses Handy online ist</string>
+
+    <string name="not_an_address">Das ist keine Adresse</string>
+    <string name="save">Speichern</string>
+    <string name="tell_phone">Letzter Schritt: Öffne zu Hause Zoba Remote auf deinem Handy, dann Einstellungen und „Host-Handy“. So lernt es den neuen Weg kennen.</string>
 
     <string name="pair">Handy koppeln</string>
     <string name="scan_this">Öffne in Zoba Remote auf deinem eigenen Handy die Einstellungen, dann „Host-Handy“, und scanne diesen Code. Er funktioniert einmal und 3 Minuten lang.</string>

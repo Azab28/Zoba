@@ -2,6 +2,7 @@ package com.zoba.remote.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -30,7 +31,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.zoba.core.HostAddress
+import com.zoba.core.WayKind
 import com.zoba.home.TitleWithBack
+import com.zoba.home.title
 import com.zoba.remote.MainViewModel
 import com.zoba.remote.R
 import com.zoba.remote.data.HostLink
@@ -54,7 +57,7 @@ fun HostScreen(model: MainViewModel) {
 private fun NoHost(model: MainViewModel) {
     Paragraph(R.string.host_what)
     Paragraph(R.string.host_install)
-    Paragraph(R.string.host_vpn)
+    Paragraph(R.string.host_ways)
     StatusText(model.step, model.outcome, idle = null, align = TextAlign.Start)
     PairHostButton(model)
 }
@@ -68,11 +71,10 @@ private fun PairedHost(host: HostLink, model: MainViewModel) {
     Text(host.name, style = MaterialTheme.typography.titleLarge)
     StatusText(model.step, model.outcome, idle = null, align = TextAlign.Start)
     Text(stringResource(R.string.host_addresses), style = MaterialTheme.typography.titleMedium)
-    Text(
-        host.addresses.joinToString("\n"),
-        style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    for (way in host.everyWay) {
+        WayRow(if (way in host.ways) way.kind.title else stringResource(R.string.host_typed), way.shown, model.answering?.contains(way))
+    }
+    if (host.everyWay.any { it.kind == WayKind.DIRECT && model.answering?.contains(it) == false }) Paragraph(R.string.way_direct_silent)
     OutlinedTextField(
         value = typed,
         onValueChange = { typed = it },
@@ -94,6 +96,26 @@ private fun PairedHost(host: HostLink, model: MainViewModel) {
     PairHostButton(model)
     TextButton(onClick = model::removeHost, enabled = model.step == null, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.host_remove), color = MaterialTheme.colorScheme.error)
+    }
+}
+
+/** @param answers null while nobody knows. */
+@Composable
+private fun WayRow(title: String, place: String, answers: Boolean?) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                place,
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (answers != null) Text(
+            stringResource(if (answers) R.string.way_answers else R.string.way_silent),
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (answers) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

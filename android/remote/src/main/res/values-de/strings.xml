@@ -66,7 +66,7 @@
     <string name="host_hint">Auch von unterwegs einschalten und entsperren</string>
     <string name="host_what">Ein zweites Handy, das zu Hause bleibt, kann den Computer einschalten und dein Entsperren an ihn weitergeben, egal wo du bist.</string>
     <string name="host_install">Installiere Zoba Host auf diesem Handy, tippe dort auf „Handy koppeln“ und scanne den Code von hier aus.</string>
-    <string name="host_vpn">Damit du es von unterwegs erreichst, installiere Tailscale auf beiden Handys und melde dich mit demselben Konto an. Jedes andere VPN geht auch.</string>
+    <string name="host_ways">Damit du es von unterwegs erreichst, wähle in Zoba Host einen der vier Wege: direkt über den Router, ein Cloudflare-Relay, Tailscale oder ein anderes VPN.</string>
     <string name="host_pair">Code des Hosts scannen</string>
     <string name="host_pair_again">Neu mit dem Host koppeln</string>
     <string name="host_remove">Host vergessen</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">Optional. Zum Beispiel ein Name, der zu deinem Router führt, mit dem Port, den er weiterleitet: home.example.com:47830</string>
     <string name="host_typed_invalid">Das ist keine Adresse. Sie muss aussehen wie home.example.com:47830 oder 100.64.0.7</string>
     <string name="host_try">Verbindung prüfen</string>
+    <string name="way_answers">Antwortet</string>
+    <string name="way_silent">Keine Antwort</string>
+    <string name="way_direct_silent">Zu Hause antworten viele Router auf dem direkten Weg nicht. Schalte das WLAN aus und prüfe es noch einmal.</string>
     <string name="host_finger">Von unterwegs wird zum Entsperren immer dein Fingerabdruck verlangt.</string>
     <string name="after_unlock">Nach dem Entsperren von unterwegs</string>
     <string name="after_unlock_hint">Dann kann sich von selbst eine andere App öffnen, zum Beispiel die, mit der du den Computer steuerst.</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">Dieses Handy ist nicht mit dem Computer gekoppelt. Kopple es neu</string>
     <string name="outcome_host_paired">Das Handy ist mit dem Host gekoppelt</string>
     <string name="outcome_host_answers">Der Host antwortet</string>
-    <string name="outcome_host_unreachable">Der Host antwortet nicht. Prüfe, ob er an ist und ob das VPN auf beiden Handys an ist</string>
+    <string name="outcome_host_unreachable">Der Host antwortet nicht. Prüfe, ob er an ist und ob einer seiner Wege von unterwegs funktioniert</string>
     <string name="outcome_host_pair_again">Dieses Handy ist nicht mit dem Host gekoppelt. Kopple es neu</string>
     <string name="outcome_finger_needed">Von unterwegs geht das nur mit Fingerabdruck. Füge dem Handy einen hinzu und kopple es zu Hause neu mit dem Computer</string>
     <string name="outcome_found">Tippe auf den Computer, den du hinzufügen möchtest</string>

@@ -19,6 +19,11 @@
     <string name="color_graphite">Grafit</string>
     <string name="color_wallpaper">Duvar kâğıdı gibi</string>
 
+    <string name="way_home">Ev ağı</string>
+    <string name="way_direct">Doğrudan, modem üzerinden</string>
+    <string name="way_relay">Cloudflare aktarıcısı</string>
+    <string name="way_vpn">Başka bir VPN</string>
+
     <string name="about">Hakkında ve güncellemeler</string>
     <string name="version">Sürüm %1$s</string>
     <string name="designed_by">Tasarlayan: %1$s</string>

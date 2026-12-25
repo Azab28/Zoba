@@ -8,11 +8,39 @@
     <string name="no_permission">Zoba Host को घर का नेटवर्क इस्तेमाल करने की अनुमति नहीं है, इसलिए वह आपके कंप्यूटर तक नहीं पहुँच सकता। ऐप की अनुमतियों में “आस-पास मौजूद डिवाइस” की अनुमति दें।</string>
     <string name="open_settings">सेटिंग खोलें</string>
 
-    <string name="ways">आपका फ़ोन इसे कहाँ पाता है</string>
-    <string name="way_home">घर का नेटवर्क</string>
-    <string name="way_vpn">VPN</string>
     <string name="no_home">यह फ़ोन घर के वाई-फ़ाई पर नहीं है, इसलिए यह आपके कंप्यूटर तक नहीं पहुँच सकता।</string>
-    <string name="no_vpn">बाहर से इस तक पहुँचने के लिए, इस फ़ोन पर और अपने फ़ोन पर Tailscale इंस्टॉल करें और एक ही खाते से साइन इन करें। कोई दूसरा VPN भी चलेगा।</string>
+
+    <string name="outside">घर के बाहर से</string>
+    <string name="outside_hint">चार तरीके हैं, और एक ही काफ़ी है।</string>
+    <string name="direct_hint">बीच में कोई नहीं। राउटर को एक बार सेट करना होता है</string>
+    <string name="relay_hint">मुफ़्त, आपके अपने Cloudflare खाते पर। राउटर जैसा है वैसा रहता है</string>
+    <string name="tailscale_hint">इसे दोनों फ़ोन पर इंस्टॉल करें और एक ही खाते से साइन इन करें</string>
+    <string name="vpn_hint">कोई भी VPN जो आपके घर के नेटवर्क तक पहुँचाता हो, जैसे राउटर पर WireGuard</string>
+
+    <string name="direct_what">आपका फ़ोन सीधे आपके घर से जुड़ता है। इसके लिए ज़रूरी है कि इंटरनेट कंपनी आपके राउटर को उसका अपना सार्वजनिक पता दे, और हर कंपनी ऐसा नहीं करती।</string>
+    <string name="direct_router">1. राउटर की सेटिंग में TCP पोर्ट 47830 को इस फ़ोन पर फ़ॉरवर्ड करें, जिसका पता %1$s है। यह पता इस फ़ोन के लिए रिज़र्व भी कर दें, ताकि वह बदले नहीं।</string>
+    <string name="direct_name">2. अपने घर को एक नाम दें, क्योंकि उसका पता समय-समय पर बदलता है। DuckDNS मुफ़्त नाम देता है।</string>
+    <string name="open_duckdns">DuckDNS खोलें</string>
+    <string name="name">आपके घर का नाम या पता</string>
+    <string name="name_example">जैसे myhome.duckdns.org</string>
+    <string name="token">DuckDNS टोकन</string>
+    <string name="token_hint">वैकल्पिक। इससे यह फ़ोन नाम को अपडेट रखता है। साइन इन करने के बाद DuckDNS इसे दिखाता है।</string>
+    <string name="name_known">DuckDNS को आपके घर का पता मालूम है</string>
+    <string name="name_refused">DuckDNS यह नाम या टोकन स्वीकार नहीं कर रहा</string>
+    <string name="name_unreachable">अभी DuckDNS से संपर्क नहीं हो पा रहा</string>
+
+    <string name="relay_what">आपके अपने मुफ़्त Cloudflare खाते पर एक छोटा प्रोग्राम आपके फ़ोन को इस फ़ोन से जोड़ता है। जो कुछ इससे गुज़रता है वह एन्क्रिप्टेड होता है, और यह उसे पढ़ नहीं सकता।</string>
+    <string name="relay_make">1. अपना रिले बनाएँ। Cloudflare आपसे वहाँ और GitHub पर साइन इन करने को कहेगा, फिर प्रोग्राम को आपके खाते में कॉपी कर देगा।</string>
+    <string name="relay_open">मेरा रिले बनाएँ</string>
+    <string name="relay_type">2. इसके बाद Cloudflare उसका पता दिखाएगा। उसे यहाँ लिखें।</string>
+    <string name="relay_address">रिले का पता</string>
+    <string name="relay_example">जैसे https://zoba-relay.yourname.workers.dev</string>
+    <string name="relay_up">कनेक्टेड</string>
+    <string name="relay_down">कनेक्ट नहीं है। पता जाँचें और देखें कि इस फ़ोन पर इंटरनेट चल रहा है</string>
+
+    <string name="not_an_address">यह कोई पता नहीं है</string>
+    <string name="save">सेव करें</string>
+    <string name="tell_phone">आख़िरी कदम: घर पर अपने फ़ोन में Zoba Remote खोलें, फिर सेटिंग और “होस्ट फ़ोन”। इसी से उसे नए तरीके का पता चलता है।</string>
 
     <string name="pair">फ़ोन पेयर करें</string>
     <string name="scan_this">अपने फ़ोन पर Zoba Remote में सेटिंग खोलें, फिर “होस्ट फ़ोन”, और यह कोड स्कैन करें। यह एक बार और 3 मिनट तक काम करता है।</string>

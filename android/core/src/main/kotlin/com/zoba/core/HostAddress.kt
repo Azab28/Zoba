@@ -2,6 +2,8 @@ package com.zoba.core
 
 /** Where a host may be: a name or an address that somebody typed, and a port. */
 data class HostAddress(val host: String, val port: Int) {
+    override fun toString() = if (':' in host) "[$host]:$port" else "$host:$port"
+
     companion object {
         private val WITH_PORT = Regex("(?:\\[([0-9A-Fa-f:.]+)]|([A-Za-z0-9.-]+))(?::([0-9]{1,5}))?")
         private val IPV6 = Regex("[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*")

@@ -1,4 +1,4 @@
-# After every push: builds all three programs, runs their tests, and tries the result on machines that GitHub
+# After every push: builds all programs, runs their tests, and tries the result on machines that GitHub
 # lends for it. What it builds is thrown away. The files of a release are built at home, where the keys are.
 name: Build test
 
@@ -38,7 +38,18 @@ jobs:
           distribution: microsoft
           java-version: 17
           cache: gradle
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Start the relay, so that the tests of the host go through it too
+        working-directory: relay
+        run: |
+          npm ci --ignore-scripts
+          nohup npx wrangler dev --port 8787 > relay.log 2>&1 &
+          timeout 90 sh -c 'until curl -fs http://localhost:8787; do sleep 1; done' || { cat relay.log; exit 1; }
       - name: Build and test
+        env:
+          ZOBA_RELAY: http://localhost:8787
         run: ./gradlew :core:test lint :remote:assembleRelease :host:assembleRelease :remote:assembleDebug :remote:assembleDebugAndroidTest
       - name: Let the emulator use the processor directly
         run: sudo chmod 666 /dev/kvm

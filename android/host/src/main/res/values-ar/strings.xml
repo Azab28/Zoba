@@ -8,11 +8,39 @@
     <string name="no_permission">Zoba Host مش مسموح له يستخدم شبكة البيت، فمش هيقدر يوصل للكمبيوتر. اسمح بـ «الأجهزة القريبة» من أذونات الابلكيشن.</string>
     <string name="open_settings">افتح الإعدادات</string>
 
-    <string name="ways">تلفونك هيلاقيه فين</string>
-    <string name="way_home">شبكة البيت</string>
-    <string name="way_vpn">VPN</string>
     <string name="no_home">التلفون ده مش على Wi-Fi البيت، فمش هيقدر يوصل للكمبيوتر.</string>
-    <string name="no_vpn">عشان توصله من بره، ثبّت Tailscale على التلفون ده وعلى تلفونك، وادخل بنفس الحساب. وأي VPN تاني ينفع برضه.</string>
+
+    <string name="outside">من بره البيت</string>
+    <string name="outside_hint">4 طرق، وواحدة منهم تكفي.</string>
+    <string name="direct_hint">من غير أي حد في النص. محتاجة تتظبط في الراوتر مرة واحدة</string>
+    <string name="relay_hint">مجانية على حسابك في Cloudflare، ومن غير ما تلمس الراوتر</string>
+    <string name="tailscale_hint">ثبّته على التلفونين وادخل بنفس الحساب</string>
+    <string name="vpn_hint">أي VPN بيوصّل لشبكة بيتك، زي WireGuard على الراوتر</string>
+
+    <string name="direct_what">تلفونك بيتصل ببيتك على طول. لازم شركة النت تكون مدّية الراوتر عنوان حقيقي على الإنترنت، ومش كل الشركات بتعمل كده.</string>
+    <string name="direct_router">1. في إعدادات الراوتر، حوّل بورت TCP رقم 47830 للتلفون ده، وعنوانه %1$s. وخلّي الراوتر يحجز له العنوان ده عشان ما يتغيرش.</string>
+    <string name="direct_name">2. اعمل اسم لبيتك، لأن عنوانه بيتغير كل فترة. DuckDNS بيدّيك اسم مجاني.</string>
+    <string name="open_duckdns">افتح DuckDNS</string>
+    <string name="name">اسم بيتك أو عنوانه</string>
+    <string name="name_example">زي myhome.duckdns.org</string>
+    <string name="token">توكن DuckDNS</string>
+    <string name="token_hint">اختياري. بيه التلفون ده بيحدّث الاسم لوحده. هتلاقيه في DuckDNS بعد ما تسجّل دخول.</string>
+    <string name="name_known">DuckDNS عارف عنوان بيتك</string>
+    <string name="name_refused">DuckDNS رافض الاسم أو التوكن ده</string>
+    <string name="name_unreachable">مش قادر يوصل لـ DuckDNS دلوقتي</string>
+
+    <string name="relay_what">برنامج صغير على حسابك المجاني في Cloudflare بيوصّل تلفونك بالتلفون ده. الكلام بيعدي منه متشفر، ومش بيقدر يقراه.</string>
+    <string name="relay_make">1. اعمل وصلتك. Cloudflare هيطلب منك تسجّل دخول عنده وبحساب GitHub، وبعدها ينسخ البرنامج لحسابك.</string>
+    <string name="relay_open">اعمل وصلتي</string>
+    <string name="relay_type">2. بعدها Cloudflare هيوريك عنوان الوصلة. اكتبه هنا.</string>
+    <string name="relay_address">عنوان الوصلة</string>
+    <string name="relay_example">زي https://zoba-relay.yourname.workers.dev</string>
+    <string name="relay_up">متصلة</string>
+    <string name="relay_down">مش متصلة. راجع العنوان، واتأكد إن التلفون ده عليه نت</string>
+
+    <string name="not_an_address">ده مش عنوان</string>
+    <string name="save">حفظ</string>
+    <string name="tell_phone">آخر خطوة: وانت في البيت، افتح Zoba Remote على تلفونك، وبعدها الإعدادات و«تلفون الهوست». كده بيعرف الطريقة الجديدة.</string>
 
     <string name="pair">اربط تلفون</string>
     <string name="scan_this">في Zoba Remote على تلفونك، افتح الإعدادات وبعدها «تلفون الهوست»، وصوّر الكود ده. بيشتغل مرة واحدة، ولمدة 3 دقايق.</string>

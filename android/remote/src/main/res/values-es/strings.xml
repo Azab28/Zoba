@@ -66,7 +66,7 @@
     <string name="host_hint">Enciende y desbloquea desde fuera de casa</string>
     <string name="host_what">Un segundo teléfono que se queda en casa puede encender el equipo y pasarle tu desbloqueo, estés donde estés.</string>
     <string name="host_install">Instala Zoba Host en ese teléfono, toca allí «Vincular un teléfono» y escanea su código desde aquí.</string>
-    <string name="host_vpn">Para llegar a él desde fuera, instala Tailscale en los dos teléfonos e inicia sesión con la misma cuenta. También sirve cualquier otra VPN.</string>
+    <string name="host_ways">Para llegar a él desde fuera, elige en Zoba Host una de las cuatro formas: directo por el router, un puente de Cloudflare, Tailscale u otra VPN.</string>
     <string name="host_pair">Escanear el código del host</string>
     <string name="host_pair_again">Volver a vincular con el host</string>
     <string name="host_remove">Olvidar el host</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">Opcional. Por ejemplo, un nombre que lleve a tu router, con el puerto que redirige: home.example.com:47830</string>
     <string name="host_typed_invalid">Esto no es una dirección. Debe ser como home.example.com:47830 o 100.64.0.7</string>
     <string name="host_try">Comprobar la conexión</string>
+    <string name="way_answers">Responde</string>
+    <string name="way_silent">No responde</string>
+    <string name="way_direct_silent">En casa, muchos routers no responden por la vía directa. Apaga el wifi y vuelve a comprobarlo.</string>
     <string name="host_finger">Fuera de casa, siempre se pide tu huella para desbloquear.</string>
     <string name="after_unlock">Después de desbloquear desde fuera</string>
     <string name="after_unlock_hint">Entonces se puede abrir sola otra aplicación, por ejemplo la que usas para controlar el equipo.</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">Este teléfono no está vinculado con el equipo. Vuelve a vincularlo</string>
     <string name="outcome_host_paired">El teléfono está vinculado con el host</string>
     <string name="outcome_host_answers">El host responde</string>
-    <string name="outcome_host_unreachable">El host no responde. Comprueba que esté encendido y que la VPN esté activa en los dos teléfonos</string>
+    <string name="outcome_host_unreachable">El host no responde. Comprueba que esté encendido y que funcione alguna de sus formas de llegar desde fuera</string>
     <string name="outcome_host_pair_again">Este teléfono no está vinculado con el host. Vuelve a vincularlo</string>
     <string name="outcome_finger_needed">Fuera de casa, esto necesita una huella. Añade una al teléfono y vuelve a vincularlo con el equipo cuando estés en casa</string>
     <string name="outcome_found">Toca el equipo que quieras añadir</string>

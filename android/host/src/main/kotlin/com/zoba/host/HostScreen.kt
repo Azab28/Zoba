@@ -7,11 +7,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -51,14 +49,17 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
+import com.zoba.core.HostWay
+import com.zoba.core.WayKind
 import com.zoba.home.AboutRow
 import com.zoba.home.LanguageRow
 import com.zoba.home.LookRow
 import com.zoba.home.ReportRow
 import com.zoba.home.UpdateNotice
+import com.zoba.home.title
 import kotlinx.coroutines.delay
 
-enum class Page { HOST, LOOK, ABOUT }
+enum class Page { HOST, DIRECT, RELAY, LOOK, ABOUT }
 
 /**
  * The first page.
@@ -93,18 +94,23 @@ fun HostScreen(
 
                 if (!isNetworkAllowed) Notice(R.string.no_permission, R.string.open_settings, onOpenSettings)
                 if (state == HostState.ON) {
-                    WaysIn(ways)
+                    AtHome(ways)
                     code?.let { CodeCard(host, it, ways) }
                         ?: Button(host::openCode, Modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = ways.isNotEmpty()) {
                             Text(stringResource(R.string.pair))
                         }
                     if (maySleep) Notice(R.string.may_sleep, R.string.stay_awake, onStayAwake)
+                    Column {
+                        Title(R.string.outside)
+                        Paragraph(R.string.outside_hint)
+                    }
                 }
-
+            }
+            if (state == HostState.ON) WaysFromOutside(host, onOpen)
+            Column(Modifier.padding(horizontal = 24.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 if (phones.isNotEmpty()) Title(R.string.phones)
                 for (phone in phones) PhoneRow(phone) { host.phones.remove(phone.id) }
             }
-            Spacer(Modifier.height(20.dp))
             LookRow { onOpen(Page.LOOK) }
             LanguageRow()
             ReportRow()
@@ -133,32 +139,20 @@ private fun MainSwitch(state: HostState, onSwitch: (Boolean) -> Unit) {
     }
 }
 
-/** The addresses, and what is missing to be reached from outside. */
 @Composable
-private fun WaysIn(ways: List<Way>) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Title(R.string.ways)
-        for (way in ways) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    stringResource(if (way.isVpn) R.string.way_vpn else R.string.way_home),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(way.address, style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr))
-            }
-        }
-        if (ways.none { !it.isVpn }) {
-            Text(stringResource(R.string.no_home), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyLarge)
-        }
-        if (ways.none { it.isVpn }) {
-            Text(stringResource(R.string.no_vpn), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-        }
+private fun AtHome(ways: List<HostWay>) {
+    val home = ways.filter { it.kind == WayKind.HOME }
+    for (way in home) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(way.kind.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Text(way.shown, style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr))
+    }
+    if (home.isEmpty()) {
+        Text(stringResource(R.string.no_home), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
 @Composable
-private fun CodeCard(host: Host, code: OpenCode, ways: List<Way>) {
+private fun CodeCard(host: Host, code: OpenCode, ways: List<HostWay>) {
     val text = remember(code, ways) { host.text(code, ways) }
     LaunchedEffect(code) {
         delay(code.end - SystemClock.elapsedRealtime())
@@ -230,4 +224,4 @@ private fun Title(text: Int) =
     Text(stringResource(text), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
 
 @Composable
-private fun Paragraph(text: Int) = Text(stringResource(text), style = MaterialTheme.typography.bodyLarge)
+internal fun Paragraph(text: Int) = Text(stringResource(text), style = MaterialTheme.typography.bodyLarge)

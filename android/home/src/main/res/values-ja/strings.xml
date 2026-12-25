@@ -19,6 +19,11 @@
     <string name="color_graphite">グラファイト</string>
     <string name="color_wallpaper">壁紙に合わせる</string>
 
+    <string name="way_home">家のネットワーク</string>
+    <string name="way_direct">ルーター経由で直接</string>
+    <string name="way_relay">Cloudflare 中継</string>
+    <string name="way_vpn">ほかの VPN</string>
+
     <string name="about">アプリ情報と更新</string>
     <string name="version">バージョン %1$s</string>
     <string name="designed_by">デザイン: %1$s</string>

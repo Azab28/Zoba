@@ -66,7 +66,7 @@
     <string name="host_hint">外出先から電源を入れてロックを解除</string>
     <string name="host_what">家に置いた 2 台目のスマホが、どこにいてもパソコンの電源を入れ、ロック解除の要求をパソコンに届けます。</string>
     <string name="host_install">そのスマホに Zoba Host をインストールし、「スマホをペア設定」をタップして、表示されたコードをここからスキャンしてください。</string>
-    <string name="host_vpn">外出先から接続するには、両方のスマホに Tailscale をインストールして同じアカウントでログインしてください。ほかの VPN も使えます。</string>
+    <string name="host_ways">外出先から接続するには、Zoba Host で 4 つの方法から 1 つ選んでください: ルーター経由で直接、Cloudflare 中継、Tailscale、ほかの VPN。</string>
     <string name="host_pair">ホストのコードをスキャン</string>
     <string name="host_pair_again">ホストともう一度ペア設定</string>
     <string name="host_remove">ホストとのペア設定を解除</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">任意。たとえば、ルーターにつながる名前と転送するポート: home.example.com:47830</string>
     <string name="host_typed_invalid">アドレスではありません。home.example.com:47830 や 100.64.0.7 のように入力してください</string>
     <string name="host_try">接続を確認</string>
+    <string name="way_answers">応答あり</string>
+    <string name="way_silent">応答なし</string>
+    <string name="way_direct_silent">家の中では、直接の方法に応答しないルーターが多くあります。Wi-Fi を切ってもう一度確認してください。</string>
     <string name="host_finger">外出先からのロック解除では、必ず指紋認証を求めます。</string>
     <string name="after_unlock">外出先からロックを解除した後</string>
     <string name="after_unlock_hint">パソコンを操作するアプリなど、別のアプリを自動で開けます。</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">このスマホはパソコンとペア設定されていません。もう一度ペア設定してください</string>
     <string name="outcome_host_paired">スマホとホストをペア設定しました</string>
     <string name="outcome_host_answers">ホストが応答しました</string>
-    <string name="outcome_host_unreachable">ホストが応答しません。ホストがオンで、両方のスマホで VPN がオンになっているか確認してください</string>
+    <string name="outcome_host_unreachable">ホストが応答しません。ホストがオンで、外出先からの方法が 1 つは使えるか確認してください</string>
     <string name="outcome_host_pair_again">このスマホはホストとペア設定されていません。もう一度ペア設定してください</string>
     <string name="outcome_finger_needed">外出先からは、この操作に指紋が必要です。スマホに指紋を追加し、家でパソコンともう一度ペア設定してください</string>
     <string name="outcome_found">追加するパソコンをタップしてください</string>

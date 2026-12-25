@@ -66,7 +66,7 @@
     <string name="host_hint">घर के बाहर से चालू और अनलॉक करें</string>
     <string name="host_what">घर पर रखा दूसरा फ़ोन कंप्यूटर को चालू कर सकता है और आपका अनलॉक उस तक पहुँचा सकता है, आप कहीं भी हों।</string>
     <string name="host_install">उस फ़ोन पर Zoba Host इंस्टॉल करें, वहाँ “फ़ोन पेयर करें” पर टैप करें और उसका कोड यहाँ से स्कैन करें।</string>
-    <string name="host_vpn">बाहर से उस तक पहुँचने के लिए, दोनों फ़ोन पर Tailscale इंस्टॉल करें और एक ही खाते से साइन इन करें। कोई दूसरा VPN भी चलेगा।</string>
+    <string name="host_ways">बाहर से इस तक पहुँचने के लिए, Zoba Host में चार में से एक तरीका चुनें: राउटर से सीधे, Cloudflare रिले, Tailscale या कोई दूसरा VPN।</string>
     <string name="host_pair">होस्ट का कोड स्कैन करें</string>
     <string name="host_pair_again">होस्ट से दोबारा पेयर करें</string>
     <string name="host_remove">होस्ट को हटाएँ</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">ज़रूरी नहीं। जैसे, कोई नाम जो आपके राउटर तक ले जाए, और वह पोर्ट जिसे राउटर आगे भेजता है: home.example.com:47830</string>
     <string name="host_typed_invalid">यह पता नहीं है। यह home.example.com:47830 या 100.64.0.7 जैसा होना चाहिए</string>
     <string name="host_try">कनेक्शन जाँचें</string>
+    <string name="way_answers">जवाब दे रहा है</string>
+    <string name="way_silent">कोई जवाब नहीं</string>
+    <string name="way_direct_silent">घर पर कई राउटर सीधे तरीके पर जवाब नहीं देते। वाई-फ़ाई बंद करके दोबारा जाँचें।</string>
     <string name="host_finger">घर के बाहर से अनलॉक करने पर हमेशा आपका फ़िंगरप्रिंट माँगा जाता है।</string>
     <string name="after_unlock">बाहर से अनलॉक करने के बाद</string>
     <string name="after_unlock_hint">तब कोई दूसरा ऐप अपने आप खुल सकता है, जैसे वह जिससे आप कंप्यूटर चलाते हैं।</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">यह फ़ोन कंप्यूटर से पेयर नहीं है। इसे दोबारा पेयर करें</string>
     <string name="outcome_host_paired">फ़ोन होस्ट से पेयर हो गया</string>
     <string name="outcome_host_answers">होस्ट जवाब दे रहा है</string>
-    <string name="outcome_host_unreachable">होस्ट जवाब नहीं दे रहा। देखें कि वह चालू है और दोनों फ़ोन पर VPN चालू है</string>
+    <string name="outcome_host_unreachable">होस्ट जवाब नहीं दे रहा। देखें कि वह चालू है और बाहर से पहुँचने का उसका कोई एक तरीका काम कर रहा है</string>
     <string name="outcome_host_pair_again">यह फ़ोन होस्ट से पेयर नहीं है। इसे दोबारा पेयर करें</string>
     <string name="outcome_finger_needed">घर के बाहर से इसके लिए फ़िंगरप्रिंट ज़रूरी है। फ़ोन में फ़िंगरप्रिंट जोड़ें और घर पहुँचकर कंप्यूटर से दोबारा पेयर करें</string>
     <string name="outcome_found">जो कंप्यूटर जोड़ना है उस पर टैप करें</string>

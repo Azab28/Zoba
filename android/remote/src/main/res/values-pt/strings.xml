@@ -66,7 +66,7 @@
     <string name="host_hint">Ligue e desbloqueie de fora de casa</string>
     <string name="host_what">Um segundo celular que fica em casa pode ligar o computador e repassar seu desbloqueio para ele, onde quer que você esteja.</string>
     <string name="host_install">Instale o Zoba Host nesse celular, toque em “Parear um celular” nele e escaneie o código por aqui.</string>
-    <string name="host_vpn">Para acessá-lo de fora, instale o Tailscale nos dois celulares e entre na mesma conta. Qualquer outra VPN também serve.</string>
+    <string name="host_ways">Para acessá-lo de fora, escolha no Zoba Host uma das quatro formas: direto pelo roteador, uma ponte da Cloudflare, Tailscale ou outra VPN.</string>
     <string name="host_pair">Escanear o código do host</string>
     <string name="host_pair_again">Parear de novo com o host</string>
     <string name="host_remove">Esquecer o host</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">Opcional. Por exemplo, um nome que leve ao seu roteador, com a porta que ele redireciona: home.example.com:47830</string>
     <string name="host_typed_invalid">Isso não é um endereço. Ele deve ser como home.example.com:47830 ou 100.64.0.7</string>
     <string name="host_try">Verificar a conexão</string>
+    <string name="way_answers">Responde</string>
+    <string name="way_silent">Sem resposta</string>
+    <string name="way_direct_silent">Em casa, muitos roteadores não respondem pela forma direta. Desligue o Wi-Fi e verifique de novo.</string>
     <string name="host_finger">Fora de casa, o desbloqueio sempre pede sua impressão digital.</string>
     <string name="after_unlock">Depois de desbloquear de fora</string>
     <string name="after_unlock_hint">Outro app pode então abrir sozinho, por exemplo o que você usa para controlar o computador.</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">Este celular não está pareado com o computador. Pareie-o de novo</string>
     <string name="outcome_host_paired">O celular está pareado com o host</string>
     <string name="outcome_host_answers">O host responde</string>
-    <string name="outcome_host_unreachable">O host não responde. Verifique se ele está ligado e se a VPN está ativa nos dois celulares</string>
+    <string name="outcome_host_unreachable">O host não responde. Verifique se ele está ligado e se alguma das formas de acesso de fora funciona</string>
     <string name="outcome_host_pair_again">Este celular não está pareado com o host. Pareie-o de novo</string>
     <string name="outcome_finger_needed">Fora de casa, isso precisa de uma impressão digital. Adicione uma ao celular e pareie-o de novo com o computador quando estiver em casa</string>
     <string name="outcome_found">Toque no computador que você quer adicionar</string>

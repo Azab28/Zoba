@@ -21,6 +21,11 @@
     <string name="color_graphite">Graphite</string>
     <string name="color_wallpaper">Like the wallpaper</string>
 
+    <string name="way_home">Home network</string>
+    <string name="way_direct">Direct, through the router</string>
+    <string name="way_relay">Cloudflare relay</string>
+    <string name="way_vpn">Another VPN</string>
+
     <string name="about">About and updates</string>
     <string name="version">Version %1$s</string>
     <string name="designed_by">Designed by %1$s</string>

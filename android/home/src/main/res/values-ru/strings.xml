@@ -19,6 +19,11 @@
     <string name="color_graphite">Графитовый</string>
     <string name="color_wallpaper">Как обои</string>
 
+    <string name="way_home">Домашняя сеть</string>
+    <string name="way_direct">Напрямую, через роутер</string>
+    <string name="way_relay">Ретранслятор Cloudflare</string>
+    <string name="way_vpn">Другой VPN</string>
+
     <string name="about">О программе и обновления</string>
     <string name="version">Версия %1$s</string>
     <string name="designed_by">Дизайн: %1$s</string>

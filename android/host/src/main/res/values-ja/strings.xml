@@ -8,11 +8,39 @@
     <string name="no_permission">Zoba Host に家のネットワークを使う権限がないため、パソコンに接続できません。アプリの権限で「付近のデバイス」を許可してください。</string>
     <string name="open_settings">設定を開く</string>
 
-    <string name="ways">スマホからの接続先</string>
-    <string name="way_home">家のネットワーク</string>
-    <string name="way_vpn">VPN</string>
     <string name="no_home">このスマホは家の Wi-Fi に接続していないため、パソコンに接続できません。</string>
-    <string name="no_vpn">外出先から接続するには、このスマホと自分のスマホに Tailscale をインストールして同じアカウントでログインしてください。ほかの VPN も使えます。</string>
+
+    <string name="outside">外出先から</string>
+    <string name="outside_hint">方法は 4 つあり、どれか 1 つで十分です。</string>
+    <string name="direct_hint">間に誰も入りません。ルーターの設定が一度だけ必要です</string>
+    <string name="relay_hint">自分の Cloudflare アカウントで無料。ルーターはそのままで使えます</string>
+    <string name="tailscale_hint">両方のスマホにインストールし、同じアカウントでログインします</string>
+    <string name="vpn_hint">家のネットワークにつながる VPN なら何でも。例: ルーターの WireGuard</string>
+
+    <string name="direct_what">あなたのスマホが家に直接つながります。ルーターに専用のグローバルアドレスがあることが条件で、回線業者によっては割り当てられません。</string>
+    <string name="direct_router">1. ルーターの設定で、TCP ポート 47830 をこのスマホ (%1$s) に転送します。アドレスが変わらないように、このスマホ用に予約もしてください。</string>
+    <string name="direct_name">2. 家のアドレスはときどき変わるので、名前を付けます。DuckDNS なら無料です。</string>
+    <string name="open_duckdns">DuckDNS を開く</string>
+    <string name="name">家の名前またはアドレス</string>
+    <string name="name_example">例: myhome.duckdns.org</string>
+    <string name="token">DuckDNS のトークン</string>
+    <string name="token_hint">任意。入力すると、このスマホが名前を自動で更新します。DuckDNS にログインすると表示されます。</string>
+    <string name="name_known">DuckDNS に家のアドレスが登録されています</string>
+    <string name="name_refused">この名前またはトークンは DuckDNS に拒否されました</string>
+    <string name="name_unreachable">今は DuckDNS に接続できません</string>
+
+    <string name="relay_what">自分の無料 Cloudflare アカウントで動く小さなプログラムが、あなたのスマホとこのスマホをつなぎます。通る内容は暗号化されていて、プログラムには読めません。</string>
+    <string name="relay_make">1. 中継を作ります。Cloudflare と GitHub へのログインを求められ、そのあとプログラムがあなたのアカウントにコピーされます。</string>
+    <string name="relay_open">中継を作る</string>
+    <string name="relay_type">2. そのあと Cloudflare に表示されるアドレスを、ここに入力します。</string>
+    <string name="relay_address">中継のアドレス</string>
+    <string name="relay_example">例: https://zoba-relay.yourname.workers.dev</string>
+    <string name="relay_up">接続済み</string>
+    <string name="relay_down">接続されていません。アドレスと、このスマホのインターネット接続を確認してください</string>
+
+    <string name="not_an_address">これはアドレスではありません</string>
+    <string name="save">保存</string>
+    <string name="tell_phone">最後に、家で自分のスマホの Zoba Remote を開き、設定、「ホスト端末」の順に開いてください。これで新しい方法が伝わります。</string>
 
     <string name="pair">スマホをペア設定</string>
     <string name="scan_this">自分のスマホの Zoba Remote で設定、「ホスト端末」の順に開き、このコードをスキャンしてください。コードは 1 回だけ、3 分間使えます。</string>

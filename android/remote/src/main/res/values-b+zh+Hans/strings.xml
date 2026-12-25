@@ -66,7 +66,7 @@
     <string name="host_hint">在外面也能开机和解锁</string>
     <string name="host_what">把另一部手机留在家里，无论您在哪里，它都能给电脑开机，并把您的解锁请求转给电脑。</string>
     <string name="host_install">在那部手机上安装 Zoba Host，点按其中的“配对手机”，然后在这里扫描它的二维码。</string>
-    <string name="host_vpn">要从外面连接它，请在两部手机上安装 Tailscale 并登录同一个账号。其他 VPN 也可以。</string>
+    <string name="host_ways">要从外面连接它，请在 Zoba Host 中从四种方式里选一种：经路由器直连、Cloudflare 中转、Tailscale 或其他 VPN。</string>
     <string name="host_pair">扫描中转手机的二维码</string>
     <string name="host_pair_again">重新与中转手机配对</string>
     <string name="host_remove">取消与中转手机的配对</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">可选。例如指向您路由器的域名，加上它转发的端口：home.example.com:47830</string>
     <string name="host_typed_invalid">这不是有效的地址，应类似 home.example.com:47830 或 100.64.0.7</string>
     <string name="host_try">检查连接</string>
+    <string name="way_answers">有响应</string>
+    <string name="way_silent">无响应</string>
+    <string name="way_direct_silent">在家里时，很多路由器不会响应直连方式。请关闭 Wi-Fi 后再检查一次。</string>
     <string name="host_finger">在外面解锁时，始终需要验证指纹。</string>
     <string name="after_unlock">从外面解锁之后</string>
     <string name="after_unlock_hint">可以自动打开另一个应用，例如用来控制电脑的应用。</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">这部手机尚未与电脑配对，请重新配对</string>
     <string name="outcome_host_paired">手机已与中转手机配对</string>
     <string name="outcome_host_answers">中转手机有响应</string>
-    <string name="outcome_host_unreachable">中转手机没有响应。请检查它是否已开启，以及两部手机的 VPN 是否都已打开</string>
+    <string name="outcome_host_unreachable">中转手机没有响应。请检查它是否已开启，以及从外面连接的方式中是否至少有一种可用</string>
     <string name="outcome_host_pair_again">这部手机尚未与中转手机配对，请重新配对</string>
     <string name="outcome_finger_needed">在外面进行此操作需要指纹。请在手机上添加指纹，回家后重新与电脑配对</string>
     <string name="outcome_found">点按您要添加的电脑</string>

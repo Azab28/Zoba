@@ -66,7 +66,7 @@
     <string name="host_hint">Allumer et déverrouiller hors de chez vous</string>
     <string name="host_what">Un second téléphone qui reste chez vous peut allumer l’ordinateur et lui transmettre votre déverrouillage, où que vous soyez.</string>
     <string name="host_install">Installez Zoba Host sur ce téléphone, touchez-y «\u00A0Associer un téléphone\u00A0» et scannez son code depuis ici.</string>
-    <string name="host_vpn">Pour le joindre de l’extérieur, installez Tailscale sur les deux téléphones et connectez-vous au même compte. Tout autre VPN convient aussi.</string>
+    <string name="host_ways">Pour le joindre de l’extérieur, choisissez dans Zoba Host l’un des quatre moyens\u00A0: direct par le routeur, un relais Cloudflare, Tailscale ou un autre VPN.</string>
     <string name="host_pair">Scanner le code de l’hôte</string>
     <string name="host_pair_again">Associer de nouveau à l’hôte</string>
     <string name="host_remove">Oublier l’hôte</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">Facultatif. Par exemple un nom qui mène à votre routeur, avec le port qu’il redirige\u00A0: home.example.com:47830</string>
     <string name="host_typed_invalid">Ce n’est pas une adresse. Elle doit ressembler à home.example.com:47830 ou 100.64.0.7</string>
     <string name="host_try">Vérifier la connexion</string>
+    <string name="way_answers">Répond</string>
+    <string name="way_silent">Pas de réponse</string>
+    <string name="way_direct_silent">À la maison, beaucoup de routeurs ne répondent pas par la voie directe. Coupez le Wi-Fi et vérifiez à nouveau.</string>
     <string name="host_finger">Hors de chez vous, le déverrouillage demande toujours votre empreinte.</string>
     <string name="after_unlock">Après un déverrouillage de l’extérieur</string>
     <string name="after_unlock_hint">Une autre application peut alors s’ouvrir d’elle-même, par exemple celle avec laquelle vous contrôlez l’ordinateur.</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">Ce téléphone n’est pas associé à l’ordinateur. Associez-le de nouveau</string>
     <string name="outcome_host_paired">Le téléphone est associé à l’hôte</string>
     <string name="outcome_host_answers">L’hôte répond</string>
-    <string name="outcome_host_unreachable">L’hôte ne répond pas. Vérifiez qu’il est allumé et que le VPN est actif sur les deux téléphones</string>
+    <string name="outcome_host_unreachable">L’hôte ne répond pas. Vérifiez qu’il est allumé et qu’un de ses moyens d’accès de l’extérieur fonctionne</string>
     <string name="outcome_host_pair_again">Ce téléphone n’est pas associé à l’hôte. Associez-le de nouveau</string>
     <string name="outcome_finger_needed">Hors de chez vous, il faut une empreinte pour cela. Ajoutez-en une au téléphone, puis associez-le de nouveau à l’ordinateur une fois chez vous</string>
     <string name="outcome_found">Touchez l’ordinateur à ajouter</string>

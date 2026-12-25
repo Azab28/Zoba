@@ -6,19 +6,17 @@ import android.net.LinkProperties
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import com.zoba.core.HostWay
 import java.net.Inet4Address
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-/** An address that leads to this phone. */
-data class Way(val address: String, val isVpn: Boolean)
-
 /**
- * Every way to this phone, as they come and go, those of the home network first. Mobile data is not
- * one of them, because nobody can connect to a phone over it.
+ * Every address of this phone that others can use, as they come and go, those of the home network first.
+ * Mobile data has none, because nobody can connect to a phone over it.
  */
-fun ways(context: Context): Flow<List<Way>> = callbackFlow {
+fun ways(context: Context): Flow<List<HostWay>> = callbackFlow {
     val manager = context.getSystemService(ConnectivityManager::class.java)
     val request = NetworkRequest.Builder()
         .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -29,8 +27,8 @@ fun ways(context: Context): Flow<List<Way>> = callbackFlow {
         .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
         .build()
     val vpns = mutableSetOf<Network>()
-    val found = linkedMapOf<Network, List<Way>>()
-    fun tell() = trySend(found.values.flatten().distinct().sortedBy { it.isVpn })
+    val found = linkedMapOf<Network, List<HostWay>>()
+    fun tell() = trySend(found.values.flatten().distinct().sortedBy { it.kind })
 
     val callback = object : ConnectivityManager.NetworkCallback() {
         // Comes before the addresses of a new network.
@@ -40,7 +38,7 @@ fun ways(context: Context): Flow<List<Way>> = callbackFlow {
 
         override fun onLinkPropertiesChanged(network: Network, link: LinkProperties) {
             found[network] = link.linkAddresses.map { it.address }.filterIsInstance<Inet4Address>()
-                .map { Way(it.hostAddress.orEmpty(), network in vpns) }
+                .map { HostWay.own(it.hostAddress.orEmpty(), network in vpns) }
             tell()
         }
 

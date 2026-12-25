@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <Version>0.6.0</Version>
+    <Version>0.7.0</Version>
     <!-- What people install says nothing about the folder it was built in. The tests look for their files in it. -->
     <PathMap Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">$(MSBuildThisFileDirectory)=/zoba/</PathMap>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

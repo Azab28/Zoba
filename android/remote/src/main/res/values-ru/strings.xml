@@ -66,7 +66,7 @@
     <string name="host_hint">Включение и разблокировка вне дома</string>
     <string name="host_what">Второй телефон, который остаётся дома, может включать компьютер и передавать ему вашу разблокировку, где бы вы ни были.</string>
     <string name="host_install">Установите Zoba Host на тот телефон, нажмите там «Привязать телефон» и отсканируйте его код отсюда.</string>
-    <string name="host_vpn">Чтобы связаться с ним вне дома, установите Tailscale на оба телефона и войдите в один и тот же аккаунт. Подойдёт и любой другой VPN.</string>
+    <string name="host_ways">Чтобы связаться с ним вне дома, выберите в Zoba Host один из четырёх способов: напрямую через роутер, ретранслятор Cloudflare, Tailscale или другой VPN.</string>
     <string name="host_pair">Сканировать код хоста</string>
     <string name="host_pair_again">Привязать к хосту заново</string>
     <string name="host_remove">Забыть хост</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">Необязательно. Например, имя, которое ведёт к вашему роутеру, с портом, который он пробрасывает: home.example.com:47830</string>
     <string name="host_typed_invalid">Это не адрес. Он должен выглядеть как home.example.com:47830 или 100.64.0.7</string>
     <string name="host_try">Проверить связь</string>
+    <string name="way_answers">Отвечает</string>
+    <string name="way_silent">Нет ответа</string>
+    <string name="way_direct_silent">Дома многие роутеры не отвечают на прямое подключение. Выключите Wi-Fi и проверьте ещё раз.</string>
     <string name="host_finger">Вне дома для разблокировки всегда нужен ваш отпечаток.</string>
     <string name="after_unlock">После разблокировки вне дома</string>
     <string name="after_unlock_hint">Тогда может само открыться другое приложение, например то, через которое вы управляете компьютером.</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">Этот телефон не привязан к компьютеру. Привяжите его заново</string>
     <string name="outcome_host_paired">Телефон привязан к хосту</string>
     <string name="outcome_host_answers">Хост отвечает</string>
-    <string name="outcome_host_unreachable">Хост не отвечает. Проверьте, что он включён и что VPN включён на обоих телефонах</string>
+    <string name="outcome_host_unreachable">Хост не отвечает. Проверьте, что он включён и что хотя бы один из способов связи вне дома работает</string>
     <string name="outcome_host_pair_again">Этот телефон не привязан к хосту. Привяжите его заново</string>
     <string name="outcome_finger_needed">Вне дома для этого нужен отпечаток. Добавьте его на телефон и, когда будете дома, привяжите телефон к компьютеру заново</string>
     <string name="outcome_found">Нажмите на компьютер, который хотите добавить</string>

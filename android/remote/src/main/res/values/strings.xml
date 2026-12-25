@@ -71,7 +71,7 @@
     <string name="host_hint">Turn on and unlock from outside your home</string>
     <string name="host_what">A second phone that stays at home can turn the computer on and pass your unlock on to it, wherever you are.</string>
     <string name="host_install">Install Zoba Host on that phone, tap “Pair a phone” there, and scan its code from here.</string>
-    <string name="host_vpn">To reach it from outside, install Tailscale on both phones and sign in to the same account. Any other VPN works too.</string>
+    <string name="host_ways">To reach it from outside, choose one of the four ways in Zoba Host: direct through the router, a Cloudflare relay, Tailscale or another VPN.</string>
     <string name="host_pair">Scan the host’s code</string>
     <string name="host_pair_again">Pair with the host again</string>
     <string name="host_remove">Forget the host</string>
@@ -80,6 +80,9 @@
     <string name="host_typed_hint">Optional. For example a name that leads to your router, with the port it passes on: home.example.com:47830</string>
     <string name="host_typed_invalid">This is not an address. It has to look like home.example.com:47830 or 100.64.0.7</string>
     <string name="host_try">Check the connection</string>
+    <string name="way_answers">Answers</string>
+    <string name="way_silent">No answer</string>
+    <string name="way_direct_silent">At home, many routers do not answer on the direct way. Turn Wi-Fi off and check again.</string>
     <string name="host_finger">From outside your home, unlocking always asks for your fingerprint.</string>
     <string name="after_unlock">After unlocking from outside</string>
     <string name="after_unlock_hint">Another app can then open by itself, such as the one you control the computer with.</string>
@@ -138,7 +141,7 @@
     <string name="outcome_pair_again">This phone is not paired with the computer. Pair it again</string>
     <string name="outcome_host_paired">The phone is paired with the host</string>
     <string name="outcome_host_answers">The host answers</string>
-    <string name="outcome_host_unreachable">The host does not answer. Check that it is on, and that both phones have their VPN on</string>
+    <string name="outcome_host_unreachable">The host does not answer. Check that it is on, and that one of its ways from outside works</string>
     <string name="outcome_host_pair_again">This phone is not paired with the host. Pair it again</string>
     <string name="outcome_finger_needed">From outside your home, this needs a fingerprint. Add one to the phone, and pair with the computer again when you are home</string>
     <string name="outcome_found">Tap the computer that you want to add</string>

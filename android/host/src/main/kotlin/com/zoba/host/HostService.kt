@@ -17,6 +17,11 @@ import android.util.Log
 import com.zoba.core.HostCode
 import com.zoba.core.HostServer
 import com.zoba.core.HostSession
+import com.zoba.core.Relay
+import com.zoba.core.RelayLine
+import com.zoba.home.HomeNetwork
+import com.zoba.home.NoHomeNetworkException
+import java.io.Closeable
 import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -26,6 +31,10 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** Keeps the host answering while the phone's screen is off and the app is closed. */
@@ -59,6 +68,8 @@ class HostService : Service() {
             }
         }
         scope.launch { serve() }
+        // After a new network, this home may have a new address too.
+        scope.launch { combine(host.outside, host.ways) { outside, _ -> outside }.collectLatest { keepName(it) } }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
@@ -90,17 +101,42 @@ class HostService : Service() {
     /** Until the service ends. */
     private suspend fun listen() = coroutineScope {
         val server = HostServer(host.key.tls, HostSession(host), HostCode.PORT)
-        // Undispatched, so that it closes the server even when the service has ended by now.
+        val relays = launch {
+            // A line that was made on another network is dead, even when it does not know yet.
+            combine(host.outside.map { Relay.parse(it.relay) }.distinctUntilChanged(), host.ways) { relay, _ -> relay }.collectLatest { relay ->
+                if (relay != null) RelayLine(relay, host.relaySecret, server::welcome) { host.isRelayUp.value = it }.let { keep(it, it::run) }
+            }
+        }
+        host.state.value = HostState.ON
+        keep(server, server::run)
+        relays.cancel()
+    }
+
+    /** Runs [work], which blocks, until this coroutine is cancelled. Closing [what] is what ends it. */
+    private suspend fun keep(what: Closeable, work: () -> Unit) = coroutineScope {
+        // Undispatched, so that it closes even when the service has ended by now.
         val closer = launch(start = CoroutineStart.UNDISPATCHED) {
             try {
                 awaitCancellation()
             } finally {
-                server.close()
+                what.close()
             }
         }
-        host.state.value = HostState.ON
-        server.run()
+        work()
         closer.cancel()
+    }
+
+    private suspend fun keepName(outside: Outside) {
+        host.nameState.value = null
+        while (outside.keepsName) {
+            val state = try {
+                DuckDns.tell(HomeNetwork.find(this).network, outside.name, outside.token)
+            } catch (_: NoHomeNetworkException) {
+                NameState.UNREACHABLE
+            }
+            host.nameState.value = state
+            delay(if (state == NameState.UNREACHABLE) NAME_RETRY_MS else NAME_MS)
+        }
     }
 
     private fun notification(): Notification {
@@ -120,6 +156,8 @@ class HostService : Service() {
         private const val CHANNEL = "host"
         private const val NOTIFICATION = 1
         private const val RETRY_MS = 5_000L
+        private const val NAME_RETRY_MS = 30_000L
+        private const val NAME_MS = 10 * 60_000L
 
         /** Starts or stops it, as the owner chose. */
         fun follow(context: Context) {

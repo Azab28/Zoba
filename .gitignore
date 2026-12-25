@@ -4,3 +4,7 @@
 # Someone else's app that was only looked at, and notes from the work on this one. Neither is for the public.
 /old/
 /review/
+
+# The relay
+node_modules/
+.wrangler/

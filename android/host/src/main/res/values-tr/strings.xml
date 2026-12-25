@@ -8,11 +8,39 @@
     <string name="no_permission">Zoba Host’un ev ağını kullanma izni yok, bu yüzden bilgisayarınıza ulaşamıyor. Uygulama izinlerinde “Yakındaki cihazlar” iznini verin.</string>
     <string name="open_settings">Ayarları aç</string>
 
-    <string name="ways">Telefonunuz onu nerede bulur</string>
-    <string name="way_home">Ev ağı</string>
-    <string name="way_vpn">VPN</string>
     <string name="no_home">Bu telefon evdeki Wi-Fi’a bağlı değil, bu yüzden bilgisayarınıza ulaşamıyor.</string>
-    <string name="no_vpn">Ona dışarıdan ulaşmak için bu telefona ve kendi telefonunuza Tailscale kurun ve aynı hesapla giriş yapın. Başka bir VPN de olur.</string>
+
+    <string name="outside">Evin dışından</string>
+    <string name="outside_hint">Dört yol var ve biri yeterli.</string>
+    <string name="direct_hint">Arada kimse yok. Modemin bir kez ayarlanması gerekir</string>
+    <string name="relay_hint">Kendi Cloudflare hesabınızda, ücretsiz. Modem olduğu gibi kalır</string>
+    <string name="tailscale_hint">İki telefona da kurun ve aynı hesapla giriş yapın</string>
+    <string name="vpn_hint">Ev ağınıza ulaştıran herhangi bir VPN, örneğin modemdeki WireGuard</string>
+
+    <string name="direct_what">Telefonunuz evinize doğrudan bağlanır. Bunun için internet sağlayıcınızın modeme kendine ait genel bir adres vermesi gerekir ve bunu hepsi yapmaz.</string>
+    <string name="direct_router">1. Modem ayarlarında 47830 numaralı TCP portunu bu telefona, yani %1$s adresine yönlendirin. Adresin değişmemesi için onu bu telefona ayırın.</string>
+    <string name="direct_name">2. Evinize bir ad verin, çünkü adresi zaman zaman değişir. DuckDNS ücretsiz ad verir.</string>
+    <string name="open_duckdns">DuckDNS’i aç</string>
+    <string name="name">Evinizin adı veya adresi</string>
+    <string name="name_example">Örneğin myhome.duckdns.org</string>
+    <string name="token">DuckDNS token’ı</string>
+    <string name="token_hint">İsteğe bağlı. Bununla bu telefon adı güncel tutar. DuckDNS, giriş yaptıktan sonra gösterir.</string>
+    <string name="name_known">DuckDNS evinizin adresini biliyor</string>
+    <string name="name_refused">DuckDNS bu adı veya token’ı kabul etmiyor</string>
+    <string name="name_unreachable">DuckDNS’e şu anda ulaşılamıyor</string>
+
+    <string name="relay_what">Kendi ücretsiz Cloudflare hesabınızdaki küçük bir program, telefonunuzu bu telefona bağlar. İçinden geçenler şifrelidir ve program onları okuyamaz.</string>
+    <string name="relay_make">1. Aktarıcınızı oluşturun. Cloudflare kendi sitesinde ve GitHub ile giriş yapmanızı ister, sonra programı hesabınıza kopyalar.</string>
+    <string name="relay_open">Aktarıcımı oluştur</string>
+    <string name="relay_type">2. Ardından Cloudflare adresini gösterir. Buraya yazın.</string>
+    <string name="relay_address">Aktarıcının adresi</string>
+    <string name="relay_example">Örneğin https://zoba-relay.yourname.workers.dev</string>
+    <string name="relay_up">Bağlı</string>
+    <string name="relay_down">Bağlı değil. Adresi ve bu telefonun internete bağlı olduğunu kontrol edin</string>
+
+    <string name="not_an_address">Bu bir adres değil</string>
+    <string name="save">Kaydet</string>
+    <string name="tell_phone">Son adım: Evdeyken telefonunuzda Zoba Remote’u, sonra Ayarlar’ı ve “Host telefonu” bölümünü açın. Yeni yolu böyle öğrenir.</string>
 
     <string name="pair">Telefon eşle</string>
     <string name="scan_this">Kendi telefonunuzdaki Zoba Remote’ta Ayarlar’ı, sonra “Host telefonu” bölümünü açın ve bu kodu tarayın. Kod bir kez ve 3 dakika boyunca çalışır.</string>

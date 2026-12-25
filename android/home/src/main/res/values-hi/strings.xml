@@ -19,6 +19,11 @@
     <string name="color_graphite">ग्रेफ़ाइट</string>
     <string name="color_wallpaper">वॉलपेपर जैसा</string>
 
+    <string name="way_home">घर का नेटवर्क</string>
+    <string name="way_direct">सीधे, राउटर से</string>
+    <string name="way_relay">Cloudflare रिले</string>
+    <string name="way_vpn">कोई दूसरा VPN</string>
+
     <string name="about">परिचय और अपडेट</string>
     <string name="version">वर्शन %1$s</string>
     <string name="designed_by">डिज़ाइन: %1$s</string>

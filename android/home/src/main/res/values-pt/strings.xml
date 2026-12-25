@@ -19,6 +19,11 @@
     <string name="color_graphite">Grafite</string>
     <string name="color_wallpaper">Como o papel de parede</string>
 
+    <string name="way_home">Rede de casa</string>
+    <string name="way_direct">Direto, pelo roteador</string>
+    <string name="way_relay">Ponte da Cloudflare</string>
+    <string name="way_vpn">Outra VPN</string>
+
     <string name="about">Sobre e atualizações</string>
     <string name="version">Versão %1$s</string>
     <string name="designed_by">Projetado por %1$s</string>

@@ -13,7 +13,7 @@ body:
     attributes:
       label: Which Zoba?
       description: The app and its version. The button in the app fills this in.
-      placeholder: Zoba Remote 0.6.0
+      placeholder: Zoba Remote 0.7.0
     validations:
       required: true
   - type: input

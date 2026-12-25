@@ -8,8 +8,8 @@ import javax.net.ssl.SSLSocket
 /** The host did understand, but the computer is not there or the packet could not be sent. */
 class HostFailedException : IOException("The host could not do it.")
 
-/** What the host says about itself in every answer, because it may have got a VPN since the last time. */
-class HostInfo(val name: String, val addresses: List<String>)
+/** What the host says about itself in every answer, because there may be a new way to it since the last time. */
+class HostInfo(val name: String, val ways: List<HostWay>)
 
 class HostPaired(val phoneId: String, val host: HostInfo)
 
@@ -60,7 +60,12 @@ class HostConversation private constructor(val socket: SSLSocket, private val pi
         return info(answer)
     }
 
-    private fun info(answer: PhoneMessage) = HostInfo(answer["name"], answer["at"].split(',').filter(CodeFields::isIpv4))
+    private fun info(answer: PhoneMessage) = HostInfo(
+        answer["name"],
+        // A host with a version before 0.7.0 only has addresses.
+        answer["ways"].split(',').mapNotNull { HostWay.parse(it) }
+            .ifEmpty { answer["at"].split(',').filter(CodeFields::isIpv4).map { HostWay.own(it) } },
+    )
 
     companion object {
         /** The host looks for the computer before it answers. */

@@ -66,7 +66,7 @@
     <string name="host_hint">Accendi e sblocca da fuori casa</string>
     <string name="host_what">Un secondo telefono che resta a casa può accendere il computer e passargli il tuo sblocco, ovunque tu sia.</string>
     <string name="host_install">Installa Zoba Host su quel telefono, tocca lì «Associa un telefono» e scansiona il suo codice da qui.</string>
-    <string name="host_vpn">Per raggiungerlo da fuori, installa Tailscale su entrambi i telefoni e accedi con lo stesso account. Va bene anche qualsiasi altra VPN.</string>
+    <string name="host_ways">Per raggiungerlo da fuori, scegli in Zoba Host uno dei quattro modi: diretto tramite il router, un ponte Cloudflare, Tailscale o un’altra VPN.</string>
     <string name="host_pair">Scansiona il codice dell’host</string>
     <string name="host_pair_again">Associa di nuovo all’host</string>
     <string name="host_remove">Dimentica l’host</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">Facoltativo. Per esempio un nome che porta al tuo router, con la porta che inoltra: home.example.com:47830</string>
     <string name="host_typed_invalid">Questo non è un indirizzo. Deve essere come home.example.com:47830 o 100.64.0.7</string>
     <string name="host_try">Controlla la connessione</string>
+    <string name="way_answers">Risponde</string>
+    <string name="way_silent">Nessuna risposta</string>
+    <string name="way_direct_silent">Da casa, molti router non rispondono per via diretta. Spegni il Wi-Fi e controlla di nuovo.</string>
     <string name="host_finger">Fuori casa, per sbloccare viene sempre chiesta l’impronta.</string>
     <string name="after_unlock">Dopo lo sblocco da fuori</string>
     <string name="after_unlock_hint">A quel punto può aprirsi da sola un’altra app, per esempio quella con cui controlli il computer.</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">Questo telefono non è associato al computer. Associalo di nuovo</string>
     <string name="outcome_host_paired">Il telefono è associato all’host</string>
     <string name="outcome_host_answers">L’host risponde</string>
-    <string name="outcome_host_unreachable">L’host non risponde. Controlla che sia acceso e che la VPN sia attiva su entrambi i telefoni</string>
+    <string name="outcome_host_unreachable">L’host non risponde. Controlla che sia acceso e che almeno uno dei modi per raggiungerlo da fuori funzioni</string>
     <string name="outcome_host_pair_again">Questo telefono non è associato all’host. Associalo di nuovo</string>
     <string name="outcome_finger_needed">Fuori casa per questo serve un’impronta. Aggiungine una al telefono e associalo di nuovo al computer quando sei a casa</string>
     <string name="outcome_found">Tocca il computer che vuoi aggiungere</string>

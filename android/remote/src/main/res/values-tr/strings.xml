@@ -66,7 +66,7 @@
     <string name="host_hint">Ev dışından başlatın ve kilidi açın</string>
     <string name="host_what">Evde kalan ikinci bir telefon, nerede olursanız olun bilgisayarı başlatabilir ve kilit açma isteğinizi ona iletebilir.</string>
     <string name="host_install">O telefona Zoba Host’u kurun, orada “Telefon eşle” düğmesine dokunun ve kodunu buradan tarayın.</string>
-    <string name="host_vpn">Ona dışarıdan ulaşmak için iki telefona da Tailscale kurun ve aynı hesapla giriş yapın. Başka bir VPN de olur.</string>
+    <string name="host_ways">Ona dışarıdan ulaşmak için Zoba Host’ta dört yoldan birini seçin: modem üzerinden doğrudan, Cloudflare aktarıcısı, Tailscale veya başka bir VPN.</string>
     <string name="host_pair">Host’un kodunu tara</string>
     <string name="host_pair_again">Host ile yeniden eşle</string>
     <string name="host_remove">Host’u unut</string>
@@ -75,6 +75,9 @@
     <string name="host_typed_hint">İsteğe bağlı. Örneğin modeminize giden bir ad ve yönlendirdiği bağlantı noktası: home.example.com:47830</string>
     <string name="host_typed_invalid">Bu bir adres değil. Şuna benzemeli: home.example.com:47830 veya 100.64.0.7</string>
     <string name="host_try">Bağlantıyı denetle</string>
+    <string name="way_answers">Yanıt veriyor</string>
+    <string name="way_silent">Yanıt yok</string>
+    <string name="way_direct_silent">Evdeyken birçok modem doğrudan yola yanıt vermez. Wi-Fi’yi kapatıp yeniden kontrol edin.</string>
     <string name="host_finger">Ev dışından kilit açarken her zaman parmak iziniz istenir.</string>
     <string name="after_unlock">Dışarıdan kilit açtıktan sonra</string>
     <string name="after_unlock_hint">O zaman başka bir uygulama kendiliğinden açılabilir, örneğin bilgisayarı yönettiğiniz uygulama.</string>
@@ -133,7 +136,7 @@
     <string name="outcome_pair_again">Bu telefon bilgisayarla eşlenmemiş. Yeniden eşleyin</string>
     <string name="outcome_host_paired">Telefon host ile eşlendi</string>
     <string name="outcome_host_answers">Host yanıt veriyor</string>
-    <string name="outcome_host_unreachable">Host yanıt vermiyor. Açık olduğundan ve VPN’in iki telefonda da açık olduğundan emin olun</string>
+    <string name="outcome_host_unreachable">Host yanıt vermiyor. Açık olduğundan ve dışarıdan ulaşma yollarından birinin çalıştığından emin olun</string>
     <string name="outcome_host_pair_again">Bu telefon host ile eşlenmemiş. Yeniden eşleyin</string>
     <string name="outcome_finger_needed">Ev dışından bunun için parmak izi gerekir. Telefona bir parmak izi ekleyin ve eve gelince bilgisayarla yeniden eşleyin</string>
     <string name="outcome_found">Eklemek istediğiniz bilgisayara dokunun</string>

@@ -19,6 +19,11 @@
     <string name="color_graphite">石墨色</string>
     <string name="color_wallpaper">跟随壁纸</string>
 
+    <string name="way_home">家庭网络</string>
+    <string name="way_direct">经路由器直连</string>
+    <string name="way_relay">Cloudflare 中转</string>
+    <string name="way_vpn">其他 VPN</string>
+
     <string name="about">关于与更新</string>
     <string name="version">版本 %1$s</string>
     <string name="designed_by">设计：%1$s</string>

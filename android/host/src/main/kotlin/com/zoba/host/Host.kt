@@ -4,10 +4,13 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import androidx.core.content.edit
+import com.zoba.core.HostAddress
 import com.zoba.core.HostCode
 import com.zoba.core.HostHome
+import com.zoba.core.HostWay
 import com.zoba.core.MacAddress
 import com.zoba.core.PairingDesk
+import com.zoba.core.Relay
 import com.zoba.home.HomeNetwork
 import com.zoba.home.PcFinder
 import com.zoba.home.WakeSender
@@ -38,7 +41,22 @@ class Host(context: Context) : HostHome {
 
     /** Both are kept up to date by the service. */
     val state = MutableStateFlow(HostState.OFF)
-    val ways = MutableStateFlow<List<Way>>(emptyList())
+    val ways = MutableStateFlow<List<HostWay>>(emptyList())
+
+    /** Whether the line to the relay is up. The service knows. */
+    val isRelayUp = MutableStateFlow(false)
+
+    /** How DuckDNS took it the last time, or null when it has not been asked. The service knows this too. */
+    val nameState = MutableStateFlow<NameState?>(null)
+
+    val outside = MutableStateFlow(
+        Outside(settings.getString(NAME, "")!!, settings.getString(TOKEN, "")!!, settings.getString(RELAY, "")!!),
+    )
+
+    /** What makes this phone the host on its relay. It stays the same, so that phones find it there. */
+    val relaySecret: String by lazy {
+        settings.getString(SECRET, null) ?: Relay.newSecret().also { settings.edit { putString(SECRET, it) } }
+    }
 
     /** The code for a new phone, while there is one on the screen. */
     val code: StateFlow<OpenCode?> get() = openCode
@@ -50,7 +68,16 @@ class Host(context: Context) : HostHome {
 
     override val pin: String get() = key.pin
     override val name: String get() = deviceName(context)
-    override val addresses: List<String> get() = ways.value.map { it.address }
+    override val everyWay: List<HostWay>
+        get() = ways.value + listOfNotNull(
+            HostAddress.parse(outside.value.name, HostCode.PORT)?.let { HostWay.direct(it) },
+            Relay.parse(outside.value.relay)?.let { HostWay.relay(it, Relay.roomOf(relaySecret)) },
+        )
+
+    fun save(now: Outside) {
+        settings.edit { putString(NAME, now.name).putString(TOKEN, now.token).putString(RELAY, now.relay) }
+        outside.value = now
+    }
 
     fun openCode() {
         openCode.value = OpenCode(desk.open(), SystemClock.elapsedRealtime() + PairingDesk.LIFETIME_MS)
@@ -62,8 +89,8 @@ class Host(context: Context) : HostHome {
     }
 
     /** @param ways what the screen knows, so that the code changes with it. */
-    fun text(code: OpenCode, ways: List<Way>): String =
-        HostCode(name, ways.map { it.address }, HostCode.PORT, pin, code.secret).toString()
+    fun text(code: OpenCode, ways: List<HostWay>): String =
+        HostCode(name, ways.map { it.shown }, HostCode.PORT, pin, code.secret).toString()
 
     override fun redeem(secret: String): Boolean = desk.redeem(secret).also { if (it) openCode.value = null }
 
@@ -100,5 +127,9 @@ class Host(context: Context) : HostHome {
 
     private companion object {
         const val WANTED = "wanted"
+        const val NAME = "name"
+        const val TOKEN = "token"
+        const val RELAY = "relay"
+        const val SECRET = "relay_secret"
     }
 }

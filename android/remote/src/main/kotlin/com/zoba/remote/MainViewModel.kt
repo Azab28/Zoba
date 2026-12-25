@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.zoba.core.HostWay
 import com.zoba.core.MacAddress
 import com.zoba.home.FoundPc
 import com.zoba.home.HomeNetwork
@@ -71,6 +72,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The phone at home that this one goes through, or null while there is none. */
     var host by mutableStateOf(hostStore.load())
+        private set
+
+    /** The ways that led to [host] when it was last asked, or null while that is not known. */
+    var answering by mutableStateOf<Set<HostWay>?>(null)
         private set
 
     fun go(to: Screen) {
@@ -178,7 +183,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun checkHost() {
-        if (host != null) run(Step.REACHING_HOST) { hostRemote.check().also { host = hostStore.load() } }
+        if (host == null) return
+        answering = null
+        run(Step.REACHING_HOST) {
+            val result = hostRemote.check()
+            // It may have named a new way.
+            host = hostStore.load()
+            answering = hostRemote.answering()
+            result
+        }
     }
 
     /** One more address to try, which is up to the owner. */

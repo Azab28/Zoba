@@ -8,11 +8,39 @@
     <string name="no_permission">Zoba Host 没有使用家庭网络的权限，无法连接您的电脑。请在应用权限中允许“附近的设备”。</string>
     <string name="open_settings">打开设置</string>
 
-    <string name="ways">您的手机可在这里找到它</string>
-    <string name="way_home">家庭网络</string>
-    <string name="way_vpn">VPN</string>
     <string name="no_home">这部手机没有连接家里的 Wi-Fi，无法连接您的电脑。</string>
-    <string name="no_vpn">要从外面连接它，请在这部手机和您自己的手机上安装 Tailscale 并登录同一个账号。其他 VPN 也可以。</string>
+
+    <string name="outside">从外面连接</string>
+    <string name="outside_hint">共有四种方式，任选一种即可。</string>
+    <string name="direct_hint">中间没有第三方。路由器需要设置一次</string>
+    <string name="relay_hint">免费，使用您自己的 Cloudflare 账号。路由器无需改动</string>
+    <string name="tailscale_hint">在两部手机上安装并登录同一个账号</string>
+    <string name="vpn_hint">任何能连到家庭网络的 VPN，例如路由器上的 WireGuard</string>
+
+    <string name="direct_what">您的手机直接连接到家里。前提是运营商给路由器分配了独立的公网地址，并非所有运营商都这样做。</string>
+    <string name="direct_router">1. 在路由器设置中，把 TCP 端口 47830 转发到这部手机，地址是 %1$s。同时为手机保留这个地址，以免它改变。</string>
+    <string name="direct_name">2. 家里的地址会不时变化，所以请给它起个名称。DuckDNS 提供免费名称。</string>
+    <string name="open_duckdns">打开 DuckDNS</string>
+    <string name="name">您家的名称或地址</string>
+    <string name="name_example">例如 myhome.duckdns.org</string>
+    <string name="token">DuckDNS 令牌</string>
+    <string name="token_hint">可选。填写后，这部手机会自动更新该名称。登录 DuckDNS 后即可看到令牌。</string>
+    <string name="name_known">DuckDNS 已知道您家的地址</string>
+    <string name="name_refused">DuckDNS 不接受这个名称或令牌</string>
+    <string name="name_unreachable">目前无法连接 DuckDNS</string>
+
+    <string name="relay_what">一个运行在您自己的免费 Cloudflare 账号上的小程序，把您的手机和这部手机连接起来。经过它的内容都是加密的，它无法读取。</string>
+    <string name="relay_make">1. 创建您的中转。Cloudflare 会请您登录 Cloudflare 和 GitHub，然后把程序复制到您的账号。</string>
+    <string name="relay_open">创建我的中转</string>
+    <string name="relay_type">2. 之后 Cloudflare 会显示它的地址。请在这里输入。</string>
+    <string name="relay_address">中转的地址</string>
+    <string name="relay_example">例如 https://zoba-relay.yourname.workers.dev</string>
+    <string name="relay_up">已连接</string>
+    <string name="relay_down">未连接。请检查地址，以及这部手机是否能上网</string>
+
+    <string name="not_an_address">这不是地址</string>
+    <string name="save">保存</string>
+    <string name="tell_phone">最后一步：在家里打开您手机上的 Zoba Remote，然后打开设置和“中转手机”。这样它就会知道新的方式。</string>
 
     <string name="pair">配对手机</string>
     <string name="scan_this">在您自己手机的 Zoba Remote 中打开设置，再打开“中转手机”，然后扫描此二维码。它只能使用一次，有效期 3 分钟。</string>

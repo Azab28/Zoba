@@ -8,11 +8,39 @@
     <string name="no_permission">У Zoba Host нет разрешения на доступ к домашней сети, поэтому он не может связаться с вашим компьютером. Разрешите «Устройства поблизости» в разрешениях приложения.</string>
     <string name="open_settings">Открыть настройки</string>
 
-    <string name="ways">Где его находит ваш телефон</string>
-    <string name="way_home">Домашняя сеть</string>
-    <string name="way_vpn">VPN</string>
     <string name="no_home">Этот телефон не в домашней сети Wi-Fi, поэтому он не может связаться с вашим компьютером.</string>
-    <string name="no_vpn">Чтобы связаться с ним вне дома, установите Tailscale на этот телефон и на свой и войдите в один и тот же аккаунт. Подойдёт и любой другой VPN.</string>
+
+    <string name="outside">Вне дома</string>
+    <string name="outside_hint">Четыре способа, и достаточно одного.</string>
+    <string name="direct_hint">Без посредников. Роутер нужно настроить один раз</string>
+    <string name="relay_hint">Бесплатно, в вашем собственном аккаунте Cloudflare. Роутер настраивать не нужно</string>
+    <string name="tailscale_hint">Установите его на оба телефона и войдите в один и тот же аккаунт</string>
+    <string name="vpn_hint">Любой VPN, который ведёт в вашу домашнюю сеть, например WireGuard на роутере</string>
+
+    <string name="direct_what">Ваш телефон подключается к дому напрямую. Для этого провайдер должен выдать роутеру собственный публичный адрес, а это делают не все.</string>
+    <string name="direct_router">1. В настройках роутера перенаправьте TCP-порт 47830 на этот телефон, его адрес %1$s. И закрепите этот адрес за телефоном, чтобы он не менялся.</string>
+    <string name="direct_name">2. Дайте дому имя, потому что его адрес время от времени меняется. DuckDNS выдаёт имена бесплатно.</string>
+    <string name="open_duckdns">Открыть DuckDNS</string>
+    <string name="name">Имя или адрес вашего дома</string>
+    <string name="name_example">Например, myhome.duckdns.org</string>
+    <string name="token">Токен DuckDNS</string>
+    <string name="token_hint">Необязательно. С ним этот телефон сам обновляет имя. DuckDNS показывает его после входа.</string>
+    <string name="name_known">DuckDNS знает адрес вашего дома</string>
+    <string name="name_refused">DuckDNS не принимает это имя или токен</string>
+    <string name="name_unreachable">Сейчас не удаётся связаться с DuckDNS</string>
+
+    <string name="relay_what">Небольшая программа в вашем бесплатном аккаунте Cloudflare соединяет ваш телефон с этим. Всё, что через неё проходит, зашифровано, и прочитать это она не может.</string>
+    <string name="relay_make">1. Создайте свой ретранслятор. Cloudflare попросит войти у себя и через GitHub, а затем скопирует программу в ваш аккаунт.</string>
+    <string name="relay_open">Создать ретранслятор</string>
+    <string name="relay_type">2. После этого Cloudflare покажет его адрес. Введите его здесь.</string>
+    <string name="relay_address">Адрес ретранслятора</string>
+    <string name="relay_example">Например, https://zoba-relay.yourname.workers.dev</string>
+    <string name="relay_up">Подключён</string>
+    <string name="relay_down">Не подключён. Проверьте адрес и есть ли на этом телефоне интернет</string>
+
+    <string name="not_an_address">Это не адрес</string>
+    <string name="save">Сохранить</string>
+    <string name="tell_phone">Последний шаг: дома откройте Zoba Remote на своём телефоне, затем Настройки и «Телефон-хост». Так он узнает о новом способе.</string>
 
     <string name="pair">Привязать телефон</string>
     <string name="scan_this">В Zoba Remote на своём телефоне откройте Настройки, затем «Телефон-хост», и отсканируйте этот код. Он действует один раз, в течение 3 минут.</string>

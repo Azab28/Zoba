@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.zoba.core.Releases
+import com.zoba.core.WayKind
 
 @Composable
 fun TitleWithBack(title: String, onBack: () -> Unit) {
@@ -44,14 +45,31 @@ fun TitleWithBack(title: String, onBack: () -> Unit) {
     }
 }
 
-/** Something that opens when it is tapped. */
+/**
+ * Something that opens when it is tapped.
+ *
+ * @param isOn whether [detail] says that it works, and not only what it is.
+ */
 @Composable
-fun SettingRow(title: String, detail: String, onClick: () -> Unit) {
+fun SettingRow(title: String, detail: String, isOn: Boolean = false, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 24.dp, vertical = 14.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
-        Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            detail,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (isOn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
+
+val WayKind.title: String
+    @Composable get() = when (this) {
+        WayKind.HOME -> stringResource(R.string.way_home)
+        WayKind.DIRECT -> stringResource(R.string.way_direct)
+        WayKind.RELAY -> stringResource(R.string.way_relay)
+        WayKind.TAILSCALE -> "Tailscale"
+        WayKind.VPN -> stringResource(R.string.way_vpn)
+    }
 
 @Composable
 fun SwitchRow(title: String, detail: String?, isOn: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, onSwitch: (Boolean) -> Unit) {
@@ -82,10 +100,10 @@ fun LanguageRow() {
     }
 }
 
-internal fun Context.open(page: String) = open(Intent(Intent.ACTION_VIEW, page.toUri()))
+fun Context.open(page: String) = open(Intent(Intent.ACTION_VIEW, page.toUri()))
 
 /** @return false when the phone has nothing that opens it. */
-private fun Context.open(intent: Intent): Boolean = try {
+fun Context.open(intent: Intent): Boolean = try {
     startActivity(intent)
     true
 } catch (_: ActivityNotFoundException) {
@@ -93,13 +111,13 @@ private fun Context.open(intent: Intent): Boolean = try {
 }
 
 @Composable
-fun LookRow(onClick: () -> Unit) = SettingRow(stringResource(R.string.look), stringResource(R.string.look_hint), onClick)
+fun LookRow(onClick: () -> Unit) = SettingRow(stringResource(R.string.look), stringResource(R.string.look_hint), onClick = onClick)
 
 @Composable
 fun AboutRow(onClick: () -> Unit) {
     val updates = Updates.of(LocalContext.current)
     val detail = updates.newer?.let { stringResource(R.string.update_ready, it) } ?: stringResource(R.string.version, updates.installed)
-    SettingRow(stringResource(R.string.about), detail, onClick)
+    SettingRow(stringResource(R.string.about), detail, onClick = onClick)
 }
 
 /** Opens a form on GitHub that already says which version and which phone it is about. */

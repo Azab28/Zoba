@@ -58,6 +58,8 @@ class MainActivity : ComponentActivity() {
                         onOpenSettings = { open(Settings.ACTION_APPLICATION_DETAILS_SETTINGS) },
                         onOpen = { page = it },
                     )
+                    Page.DIRECT -> OtherPage { DirectPage(host) { page = Page.HOST } }
+                    Page.RELAY -> OtherPage { RelayPage(host) { page = Page.HOST } }
                     Page.LOOK -> OtherPage { LookPage { page = Page.HOST } }
                     Page.ABOUT -> OtherPage { AboutPage { page = Page.HOST } }
                 }

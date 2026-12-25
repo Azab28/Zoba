@@ -16,8 +16,8 @@ interface HostHome {
     val pin: String
     val name: String
 
-    /** Where phones can reach this one at the moment. */
-    val addresses: List<String>
+    /** Every way to this phone at the moment. */
+    val everyWay: List<HostWay>
 
     /** True once for the secret of the code on the screen. */
     fun redeem(secret: String): Boolean
@@ -140,8 +140,14 @@ class HostSession(private val home: HostHome) {
         }
     }
 
-    private fun about(type: String, vararg fields: Pair<String, String>) =
-        PhoneMessage(type, *fields, "name" to home.name.filterNot(Char::isISOControl), "at" to home.addresses.joinToString(","))
+    private fun about(type: String, vararg fields: Pair<String, String>): PhoneMessage {
+        val ways = home.everyWay
+        return PhoneMessage(
+            type, *fields, "name" to home.name.filterNot(Char::isISOControl), "ways" to ways.joinToString(","),
+            // All that a phone with a version before 0.7.0 understands.
+            "at" to ways.map { it.place.substringBeforeLast(':') }.filter(CodeFields::isIpv4).joinToString(","),
+        )
+    }
 
     private fun refused(why: String) = PhoneMessage("refused", "why" to why)
 

@@ -19,6 +19,11 @@
     <string name="color_graphite">رمادي</string>
     <string name="color_wallpaper">زي الخلفية</string>
 
+    <string name="way_home">شبكة البيت</string>
+    <string name="way_direct">مباشر على الراوتر</string>
+    <string name="way_relay">وصلة Cloudflare</string>
+    <string name="way_vpn">أي VPN تاني</string>
+
     <string name="about">عن البرنامج والتحديثات</string>
     <string name="version">النسخة %1$s</string>
     <string name="designed_by">تم التصميم بواسطة %1$s</string>

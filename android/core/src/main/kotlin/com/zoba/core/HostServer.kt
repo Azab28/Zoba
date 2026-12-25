@@ -7,6 +7,7 @@ import java.util.Timer
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Semaphore
 import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocket
 import kotlin.concurrent.schedule
 import kotlin.concurrent.thread
 
@@ -19,7 +20,7 @@ import kotlin.concurrent.thread
  * @param strangerMs how long a connection may last before that proof.
  * @throws IOException when another program has the port.
  */
-class HostServer(tls: SSLContext, private val session: HostSession, port: Int, private val strangerMs: Long = 20_000) : Closeable {
+class HostServer(private val tls: SSLContext, private val session: HostSession, port: Int, private val strangerMs: Long = 20_000) : Closeable {
     private val listener = tls.serverSocketFactory.createServerSocket(port)
     private val phones: MutableSet<Socket> = ConcurrentHashMap.newKeySet()
     private val places = Semaphore(MAX_CLIENTS)
@@ -46,6 +47,16 @@ class HostServer(tls: SSLContext, private val session: HostSession, port: Int, p
                     places.release()
                 }
             }
+        }
+    }
+
+    /** Serves someone who came over a relay instead of the port, by the same rules. Returns when that is over. */
+    fun welcome(line: Socket) {
+        if (!places.tryAcquire()) return line.close()
+        try {
+            serve((tls.socketFactory.createSocket(line, null, line.port, true) as SSLSocket).apply { useClientMode = false })
+        } finally {
+            places.release()
         }
     }
 
