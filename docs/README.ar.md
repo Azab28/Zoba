@@ -1,14 +1,14 @@
 <div dir="rtl">
 
-# Zoba
+# ‏Zoba
 
-[![Build test](https://github.com/Azab28/Zoba/actions/workflows/build-test.yml/badge.svg)](https://github.com/Azab28/Zoba/actions/workflows/build-test.yml)
+‏[![Build test](https://github.com/Azab28/Zoba/actions/workflows/build-test.yml/badge.svg)](https://github.com/Azab28/Zoba/actions/workflows/build-test.yml)
 
-[English](../README.md) ·‏ **العربية** ·‏ [Deutsch](README.de.md) ·‏ [Español](README.es.md) ·‏ [Français](README.fr.md) ·‏ [हिन्दी](README.hi.md) ·‏ [Italiano](README.it.md) ·‏ [日本語](README.ja.md) ·‏ [Português (Brasil)](README.pt-BR.md) ·‏ [Русский](README.ru.md) ·‏ [Türkçe](README.tr.md) ·‏ [简体中文](README.zh-CN.md)
+‏[English](../README.md) ·‏ **العربية** ·‏ [Deutsch](README.de.md) ·‏ [Español](README.es.md) ·‏ [Français](README.fr.md) ·‏ [हिन्दी](README.hi.md) ·‏ [Italiano](README.it.md) ·‏ [日本語](README.ja.md) ·‏ [Português (BR)](README.pt-BR.md) ·‏ [Русский](README.ru.md) ·‏ [Türkçe](README.tr.md) ·‏ [简体中文](README.zh-CN.md)
 
 شغّل كمبيوتر ويندوز وافتح قفله من تلفون الأندرويد، ببصمتك.
 
-<p>
+<p dir="rtl">
   <img src="images/ar/home.webp" width="200" alt="ابلكيشن Zoba Remote: زرار واحد كبير بيشغّل الكمبيوتر ويفتح قفله">
   <img src="images/ar/widgets.webp" width="200" alt="ويدجتس Zoba بمقاسات وأشكال وألوان مختلفة على الشاشة الرئيسية">
   <img src="images/ar/widget-page.webp" width="200" alt="اختيار مقاس الويدجيت وشكله ولونه وستايله">
@@ -104,15 +104,7 @@
 - **غيّرت باسورد ويندوز:** احفظ الجديد في Zoba PC. الباسورد الغلط بيتجرب مرة واحدة بس.
 - **عايز تشيله:** امسح Zoba PC من **Settings > Apps**. هياخد معاه الباسورد والتلفونات المربوطة.
 - **شاشة الدخول نفسها فيها مشكلة:** شغّل ويندوز في الـ Safe Mode، وادخل بالباسورد، وامسح مفتاح الـ Registry ده. هو الحاجة الوحيدة اللي بتربط Zoba بشاشة الدخول. عشان توصل للـ Safe Mode، خليك دايس على Shift وانت بتختار Restart من شاشة الدخول، وبعدها اختار **Troubleshoot > Advanced options > Startup Settings**.
-
-  <div dir="ltr">
-
-  ```text
-  HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\{FDBBD106-9417-481A-BB45-92E84580FD81}
-  ```
-
-  </div>
-
+  <pre dir="ltr">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\{FDBBD106-9417-481A-BB45-92E84580FD81}</pre>
 - **أي حاجة تانية:** دوس **بلّغ عن مشكلة** في أي ابلكيشن من الاتنين أو في Zoba PC. هيفتحلك نموذج هنا ومكتوب فيه رقم نسختك.
 
 ## وصلنا لفين
@@ -167,7 +159,7 @@ cd android
 
 ## معمول بـ
 
-[‎.NET](https://github.com/dotnet/runtime) و[QRCoder](https://github.com/Shane32/QRCoder) (MIT)، و[Kotlin](https://kotlinlang.org) و[Jetpack Compose](https://developer.android.com/compose) و[ZXing](https://github.com/zxing/zxing) (Apache 2.0)، وقارئ الأكواد من Google، و[WiX Toolset](https://wixtoolset.org) (MS-RL).
+‏[‎.NET](https://github.com/dotnet/runtime) و[QRCoder](https://github.com/Shane32/QRCoder) (MIT)، و[Kotlin](https://kotlinlang.org) و[Jetpack Compose](https://developer.android.com/compose) و[ZXing](https://github.com/zxing/zxing) (Apache 2.0)، وقارئ الأكواد من Google، و[WiX Toolset](https://wixtoolset.org) (MS-RL).
 
 تم التصميم بواسطة [Azab](https://github.com/Azab28).
 
