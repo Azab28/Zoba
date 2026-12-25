@@ -18,11 +18,11 @@ Accendi e sblocca il tuo PC Windows dal telefono Android, con la tua impronta.
 - **Widget.** Ogni computer ha i suoi: accendere e sbloccare, solo accendere o solo sbloccare. Piccoli come l’icona di un’app o più grandi, con la forma, il colore e lo stile che preferisci.
 - **Accanto al pulsante Wi-Fi.** Un pulsante nelle impostazioni rapide del telefono accende un computer e lo sblocca, anche dalla schermata di blocco.
 - **Più computer.** Associane uno scansionando un codice, oppure cerca nella rete per aggiungerne uno che il telefono deve solo accendere.
-- **Da ovunque.** Un vecchio telefono che resta a casa inoltra le tue richieste, con Tailscale, un’altra VPN o una porta del router. Poi può aprirsi da sola l’app con cui controlli il computer.
+- **Da ovunque.** Un vecchio telefono che resta a casa inoltra le tue richieste: direttamente tramite il router, oppure con il tuo ponte Cloudflare gratuito, Tailscale o un’altra VPN. Poi può aprirsi da sola l’app con cui controlli il computer.
 - **Aiuto con Wake-on-LAN.** Zoba prova se il segnale arriva al computer, riconosce la tua scheda madre, mostra le sue impostazioni del BIOS e avvisa quando l’Avvio rapido è d’intralcio.
 - **Come piace a te.** Chiaro, scuro o nero, nel colore che scegli o nei colori del tuo sfondo.
 - **12 lingue.** Arabo, cinese, francese, giapponese, hindi, inglese, italiano, portoghese, russo, spagnolo, tedesco e turco.
-- **Niente account e niente cloud.** Il telefono parla solo con i tuoi dispositivi. L’unica cosa che interroga internet è la ricerca di aggiornamenti, e puoi disattivarla.
+- **Niente account e niente cloud.** A casa il telefono parla solo con i tuoi dispositivi. L’unica cosa che interroga internet è la ricerca di aggiornamenti, e puoi disattivarla. Da fuori, le tue richieste passano per il modo che scegli tu, e nessuno lungo la strada può leggerle.
 
 <img src="images/it/pc.webp" width="830" alt="Zoba PC sul computer, chiaro e scuro: password, telefoni, Wake-on-LAN, ultime richieste, colori e aggiornamenti">
 
@@ -73,7 +73,12 @@ Non si avvia? Accendi il computer a mano e tocca **Prova il segnale** nella stes
 
 1. Sul secondo telefono, apri **Zoba Host** e attivalo. Lascialo a casa, in carica e sul Wi-Fi di casa.
 2. Lì tocca **Associa un telefono**. Sul tuo telefono, vai in **Impostazioni > Telefono host** e scansiona il codice.
-3. Installa [Tailscale](https://tailscale.com/download) su entrambi i telefoni e accedi con lo stesso account. Va bene anche qualsiasi altra VPN, oppure una porta che il router inoltra alla porta 47830 dell’host.
+3. In Zoba Host, imposta come il tuo telefono lo trova da fuori. Basta uno di questi quattro modi:
+   - **Diretto, tramite il router:** nessuno in mezzo. Il router deve avere un indirizzo pubblico tutto suo e inoltrare la porta TCP 47830 al secondo telefono. [DuckDNS](https://www.duckdns.org) dà a casa tua un nome gratuito, e Zoba Host lo tiene aggiornato.
+   - **Ponte Cloudflare:** un piccolo programma sul tuo account Cloudflare gratuito. Il router resta com’è. Il pulsante che lo crea è in [relay/README.md](../relay/README.md).
+   - **Tailscale:** installa [Tailscale](https://tailscale.com/download) su entrambi i telefoni e accedi con lo stesso account.
+   - **Un’altra VPN:** una qualsiasi che porti alla rete di casa.
+4. A casa, apri ancora una volta **Impostazioni > Telefono host** in Zoba Remote. Così il tuo telefono impara il nuovo modo.
 
 A casa non cambia nulla. Fuori, Zoba Remote passa dall’host da solo. Per sbloccare, sospendere e spegnere chiede allora sempre la tua impronta.
 
@@ -95,7 +100,7 @@ Per disattivare questa ricerca, apri **Impostazioni > Informazioni e aggiornamen
 - **Ogni richiesta è firmata** da una chiave che non può lasciare il telefono. La chiave dell’impronta firma solo dopo la tua impronta, e una richiesta registrata in seguito non vale più nulla.
 - **Telefono e computer si riconoscono** dalle chiavi che si sono scambiati con il codice di associazione. Tutto ciò che passa tra loro è cifrato.
 - **Zoba PC ascolta solo sulla rete locale**, sulla porta 47820.
-- **Zoba Host non può sbloccare nulla.** Inoltra ciò che non può leggere. Il progetto è descritto in [host.md](host.md).
+- **Né Zoba Host né un ponte possono sbloccare nulla.** Inoltrano ciò che non possono leggere. Il progetto è descritto in [host.md](host.md).
 - **Hai perso il telefono?** Rimuovilo in Zoba PC. Ha effetto subito.
 - **Niente avviene di nascosto.** Zoba PC mostra le ultime richieste, e il Visualizzatore eventi le conserva sotto `ZobaPc`.
 - **La ricerca di aggiornamenti** apre la pagina dell’ultima versione su GitHub, come farebbe un browser. Non invia nulla su di te o sui tuoi computer.
@@ -117,7 +122,7 @@ A casa, per bloccare, sospendere e spegnere basta un tocco, senza impronta. Lì 
 
 ## A che punto è
 
-Zoba è giovane. Lo sblocco con l’impronta funziona su un telefono vero e Windows 11 con un account locale. Non ancora confermati su dispositivi veri: l’accensione del computer, la sospensione, Zoba Host tramite VPN, Windows 10 e gli account Microsoft. Se provi una di queste cose, è gradita una issue che racconti com’è andata.
+Zoba è giovane. Lo sblocco con l’impronta funziona su un telefono vero e Windows 11 con un account locale. Non ancora confermati su dispositivi veri: l’accensione del computer, la sospensione, Zoba Host da fuori casa, Windows 10 e gli account Microsoft. Se provi una di queste cose, è gradita una issue che racconti com’è andata.
 
 Zoba è stato scritto in inglese e arabo. Nessun madrelingua ha ancora controllato le altre dieci lingue, né nelle app né qui, quindi anche le correzioni sono benvenute.
 
@@ -147,6 +152,7 @@ GitHub fa tutto questo dopo ogni push, poi installa Zoba PC, lo prova e lo rimuo
 | `android/home` | Ciò che le due app fanno nella rete di casa |
 | `android/remote` | Zoba Remote |
 | `android/host` | Zoba Host |
+| `relay` | Ponte Cloudflare |
 | `shared/wake-on-lan.txt` | Le impostazioni del BIOS di ogni produttore di schede madri. Entrambe le parti leggono questo file. Le correzioni sono benvenute |
 
 ### Aggiungere una lingua

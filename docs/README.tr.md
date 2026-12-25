@@ -18,11 +18,11 @@ Windows bilgisayarınızı Android telefonunuzdan başlatın ve parmak izinizle 
 - **Widget’lar.** Her bilgisayarın kendi widget’ları vardır: başlatıp kilidini açan, yalnızca başlatan ya da yalnızca kilidini açan. Bir uygulama simgesi kadar küçük ya da daha büyük; şekli, rengi ve stili size kalmış.
 - **Wi-Fi düğmesinin yanında.** Telefonun hızlı ayarlarındaki bir düğme, kilit ekranından bile bilgisayarı başlatır ve kilidini açar.
 - **Birden fazla bilgisayar.** Kod tarayarak bir bilgisayarı eşleyin ya da telefonun yalnızca başlatacağı bir bilgisayarı ağda arayıp ekleyin.
-- **Her yerden.** Evde kalan eski bir telefon, isteklerinizi Tailscale, başka bir VPN ya da modeminizdeki bir bağlantı noktası üzerinden iletir. Ardından bilgisayarı yönettiğiniz uygulama kendiliğinden açılabilir.
+- **Her yerden.** Evde kalan eski bir telefon isteklerinizi iletir: doğrudan modeminiz üzerinden ya da kendi ücretsiz Cloudflare aktarıcınız, Tailscale veya başka bir VPN ile. Ardından bilgisayarı yönettiğiniz uygulama kendiliğinden açılabilir.
 - **Wake-on-LAN için yardım.** Zoba sinyalin bilgisayara ulaşıp ulaşmadığını test eder, anakartınızı tanır, BIOS ayarlarını gösterir ve Hızlı başlatma engel olduğunda söyler.
 - **Sizin görünümünüz.** Açık, koyu ya da siyah; seçtiğiniz renkte ya da duvar kâğıdınızın renklerinde.
 - **12 dil.** Almanca, Arapça, Çince, Fransızca, Hintçe, İngilizce, İspanyolca, İtalyanca, Japonca, Portekizce, Rusça ve Türkçe.
-- **Hesap yok, bulut yok.** Telefonunuz yalnızca kendi cihazlarınızla konuşur. İnternete soran tek şey güncelleme denetimidir ve onu kapatabilirsiniz.
+- **Hesap yok, bulut yok.** Evde telefonunuz yalnızca kendi cihazlarınızla konuşur. İnternete soran tek şey güncelleme denetimidir ve onu kapatabilirsiniz. Dışarıdan istekleriniz seçtiğiniz yoldan gider ve yolda kimse onları okuyamaz.
 
 <img src="images/tr/pc.webp" width="830" alt="Bilgisayarda Zoba PC, açık ve koyu: parola, telefonlar, Wake-on-LAN, son istekler, renkler ve güncellemeler">
 
@@ -73,7 +73,12 @@ Başlamıyor mu? Bilgisayarı elle açın ve Zoba Remote’un aynı sayfasında 
 
 1. İkinci telefonda **Zoba Host** uygulamasını açın ve etkinleştirin. Telefonu evde, şarjda ve evdeki Wi-Fi’a bağlı bırakın.
 2. Orada **Telefon eşle** düğmesine dokunun. Kendi telefonunuzda **Ayarlar > Host telefonu** bölümüne gidin ve kodu tarayın.
-3. İki telefona da [Tailscale](https://tailscale.com/download) kurun ve aynı hesapla giriş yapın. Başka bir VPN de olur; modeminizin host’un 47830 numaralı bağlantı noktasına yönlendirdiği bir bağlantı noktası da olur.
+3. Telefonunuzun onu dışarıdan nasıl bulacağını Zoba Host’ta ayarlayın. Bu dört yoldan biri yeterli:
+   - **Doğrudan, modem üzerinden:** arada kimse yok. Modemin kendine ait genel bir adresi olmalı ve 47830 numaralı TCP portunu ikinci telefona yönlendirmeli. [DuckDNS](https://www.duckdns.org) evinize ücretsiz bir ad verir, Zoba Host da onu güncel tutar.
+   - **Cloudflare aktarıcısı:** kendi ücretsiz Cloudflare hesabınızda küçük bir program. Modem olduğu gibi kalır. Onu oluşturan düğme [relay/README.md](../relay/README.md) sayfasında.
+   - **Tailscale:** iki telefona da [Tailscale](https://tailscale.com/download) kurun ve aynı hesapla giriş yapın.
+   - **Başka bir VPN:** ev ağınıza ulaştıran herhangi biri.
+4. Evdeyken Zoba Remote’ta **Ayarlar > Host telefonu** bölümünü bir kez daha açın. Telefonunuz yeni yolu böyle öğrenir.
 
 Evde hiçbir şey değişmez. Dışarıda Zoba Remote kendiliğinden host üzerinden gider. Kilit açmak, uykuya almak ve kapatmak için o zaman her zaman parmak izinizi ister.
 
@@ -95,7 +100,7 @@ Bunu kapatmak için Zoba Remote’ta **Ayarlar > Hakkında ve güncellemeler**, 
 - **Her istek imzalıdır** ve imza anahtarı telefondan çıkamaz. Parmak izi anahtarı ancak parmak izinizden sonra imzalar; kaydedilmiş bir istek de sonradan işe yaramaz.
 - **Telefon ve bilgisayar birbirini tanır**, çünkü eşleme koduyla anahtarlarını değiştirmişlerdir. Aralarındaki her şey şifrelidir.
 - **Zoba PC yalnızca yerel ağı dinler**, 47820 numaralı bağlantı noktasında.
-- **Zoba Host hiçbir kilidi açamaz.** Okuyamadığı şeyi iletir. Tasarımı [host.md](host.md) dosyasında.
+- **Ne Zoba Host ne de bir aktarıcı kilit açabilir.** Okuyamadıkları şeyi iletirler. Tasarımı [host.md](host.md) dosyasında.
 - **Telefonunuzu mu kaybettiniz?** Onu Zoba PC’den kaldırın. Hemen etkili olur.
 - **Hiçbir şey gizlice olmaz.** Zoba PC son istekleri gösterir, Olay Görüntüleyicisi de onları `ZobaPc` adıyla saklar.
 - **Güncelleme denetimi**, GitHub’daki en son sürümün sayfasını bir tarayıcı gibi açar. Sizinle ya da bilgisayarlarınızla ilgili hiçbir şey gönderilmez.
@@ -117,7 +122,7 @@ Evde kilitlemek, uykuya almak ve kapatmak için parmak izi gerekmez, tek dokunu�
 
 ## Ne durumda
 
-Zoba henüz genç. Parmak iziyle kilit açma, gerçek bir telefonda ve yerel hesaplı Windows 11’de çalışıyor. Gerçek cihazlarda henüz doğrulanmayanlar: bilgisayarı başlatma, uykuya alma, VPN üzerinden Zoba Host, Windows 10 ve Microsoft hesapları. Bunlardan birini denerseniz nasıl gittiğini anlatan bir issue açmanız bizi sevindirir.
+Zoba henüz genç. Parmak iziyle kilit açma, gerçek bir telefonda ve yerel hesaplı Windows 11’de çalışıyor. Gerçek cihazlarda henüz doğrulanmayanlar: bilgisayarı başlatma, uykuya alma, evin dışından Zoba Host, Windows 10 ve Microsoft hesapları. Bunlardan birini denerseniz nasıl gittiğini anlatan bir issue açmanız bizi sevindirir.
 
 Zoba İngilizce ve Arapça yazıldı. Diğer on dili henüz ana dili o olan kimse gözden geçirmedi, ne uygulamalarda ne de burada. Düzeltmelere de açığız.
 
@@ -147,6 +152,7 @@ GitHub her push’tan sonra bunların hepsini yapar, ardından Zoba PC’yi kura
 | `android/home` | İki uygulamanın ev ağında yaptıkları |
 | `android/remote` | Zoba Remote |
 | `android/host` | Zoba Host |
+| `relay` | Cloudflare aktarıcısı |
 | `shared/wake-on-lan.txt` | Her anakart üreticisinin BIOS ayarları. Bu dosyayı iki taraf da okur. Düzeltmelere açığız |
 
 ### Dil ekleme

@@ -18,11 +18,11 @@ Enciende y desbloquea tu PC con Windows desde tu teléfono Android, con tu huell
 - **Widgets.** Cada equipo tiene los suyos: encender y desbloquear, solo encender o solo desbloquear. Tan pequeños como el icono de una app o más grandes, con la forma, el color y el estilo que quieras.
 - **Junto al botón de Wi-Fi.** Un botón en los ajustes rápidos del teléfono enciende un equipo y lo desbloquea, incluso desde la pantalla de bloqueo.
 - **Varios equipos.** Vincula uno escaneando un código, o busca en la red para añadir otro que el teléfono solo tenga que encender.
-- **Desde cualquier lugar.** Un teléfono viejo que se queda en casa transmite tus solicitudes, por Tailscale, otra VPN o un puerto de tu router. Después, la aplicación con la que controlas el equipo puede abrirse sola.
+- **Desde cualquier lugar.** Un teléfono viejo que se queda en casa transmite tus solicitudes: directamente por tu router, o por tu propio puente gratuito de Cloudflare, Tailscale u otra VPN. Después, la aplicación con la que controlas el equipo puede abrirse sola.
 - **Ayuda con Wake-on-LAN.** Zoba prueba si la señal llega al equipo, reconoce tu placa base, muestra sus ajustes de BIOS y avisa cuando el Inicio rápido estorba.
 - **A tu gusto.** Claro, oscuro o negro, en el color que elijas o en los colores de tu fondo de pantalla.
 - **12 idiomas.** Alemán, árabe, chino, español, francés, hindi, inglés, italiano, japonés, portugués, ruso y turco.
-- **Sin cuenta y sin nube.** Tu teléfono habla solo con tus propios dispositivos. Lo único que consulta internet es la búsqueda de actualizaciones, y puedes desactivarla.
+- **Sin cuenta y sin nube.** En casa, tu teléfono habla solo con tus propios dispositivos. Lo único que consulta internet es la búsqueda de actualizaciones, y puedes desactivarla. Desde fuera, tus solicitudes van por donde tú elijas, y nadie en el camino puede leerlas.
 
 <img src="images/es/pc.webp" width="830" alt="Zoba PC en el equipo, en claro y oscuro: contraseña, teléfonos, Wake-on-LAN, últimas solicitudes, colores y actualizaciones">
 
@@ -73,7 +73,12 @@ Para saber si el equipo está a la escucha, apágalo y espera medio minuto. Una 
 
 1. En el segundo teléfono, abre **Zoba Host** y actívalo. Déjalo en casa, en su cargador y en el Wi-Fi de casa.
 2. Toca allí **Vincular un teléfono**. En tu propio teléfono, ve a **Ajustes > Teléfono host** y escanea el código.
-3. Instala [Tailscale](https://tailscale.com/download) en los dos teléfonos e inicia sesión con la misma cuenta. También sirve cualquier otra VPN, o un puerto que tu router reenvíe al puerto 47830 del host.
+3. En Zoba Host, configura cómo lo encuentra tu teléfono desde fuera. Basta con una de estas cuatro formas:
+   - **Directo, por el router:** sin nadie en medio. El router necesita una dirección pública propia y redirige el puerto TCP 47830 al segundo teléfono. [DuckDNS](https://www.duckdns.org) le da a tu casa un nombre gratis, y Zoba Host lo mantiene al día.
+   - **Puente de Cloudflare:** un pequeño programa en tu propia cuenta gratuita de Cloudflare. El router se queda como está. El botón que lo crea está en [relay/README.md](../relay/README.md).
+   - **Tailscale:** instala [Tailscale](https://tailscale.com/download) en los dos teléfonos e inicia sesión con la misma cuenta.
+   - **Otra VPN:** cualquiera que lleve a la red de tu casa.
+4. En casa, abre una vez más **Ajustes > Teléfono host** en Zoba Remote. Así tu teléfono aprende la nueva forma de llegar.
 
 En casa no cambia nada. Fuera, Zoba Remote pasa por el host sin que hagas nada. Para desbloquear, suspender o apagar siempre te pide la huella.
 
@@ -95,7 +100,7 @@ Para desactivarlo, abre **Ajustes > Información y actualizaciones** en Zoba Rem
 - **Cada solicitud va firmada** con una clave que no puede salir del teléfono. La clave de la huella solo firma después de que pongas el dedo, y una solicitud grabada no sirve de nada más tarde.
 - **El teléfono y el equipo se conocen** por las claves que intercambiaron con el código de vinculación. Todo lo que hablan va cifrado.
 - **Zoba PC solo escucha en la red local**, en el puerto 47820.
-- **Zoba Host no puede desbloquear nada.** Transmite lo que no puede leer. El diseño está en [host.md](host.md).
+- **Ni Zoba Host ni un puente pueden desbloquear nada.** Transmiten lo que no pueden leer. El diseño está en [host.md](host.md).
 - **¿Has perdido el teléfono?** Quítalo en Zoba PC. Tiene efecto al momento.
 - **Nada ocurre en secreto.** Zoba PC muestra las últimas solicitudes, y el Visor de eventos las guarda como `ZobaPc`.
 - **La búsqueda de actualizaciones** abre la página de la última versión en GitHub, como haría un navegador. No envía nada sobre ti ni sobre tus equipos.
@@ -117,7 +122,7 @@ En casa, bloquear, suspender y apagar solo requieren un toque, sin huella. Allí
 
 ## En qué punto está
 
-Zoba es joven. El desbloqueo con huella funciona en un teléfono real y Windows 11 con una cuenta local. Todavía sin confirmar en dispositivos reales: encender el equipo, suspenderlo, Zoba Host a través de una VPN, Windows 10 y las cuentas de Microsoft. Si pruebas algo de esto, será bienvenida una issue que cuente cómo te fue.
+Zoba es joven. El desbloqueo con huella funciona en un teléfono real y Windows 11 con una cuenta local. Todavía sin confirmar en dispositivos reales: encender el equipo, suspenderlo, Zoba Host desde fuera de casa, Windows 10 y las cuentas de Microsoft. Si pruebas algo de esto, será bienvenida una issue que cuente cómo te fue.
 
 Zoba se escribió en inglés y árabe. Ningún hablante nativo ha revisado todavía los otros diez idiomas, ni en las apps ni aquí, así que las correcciones también son bienvenidas.
 
@@ -147,6 +152,7 @@ GitHub hace todo esto después de cada push; luego instala Zoba PC, lo prueba y 
 | `android/home` | Lo que hacen las dos apps en la red de casa |
 | `android/remote` | Zoba Remote |
 | `android/host` | Zoba Host |
+| `relay` | Puente de Cloudflare |
 | `shared/wake-on-lan.txt` | Los ajustes de BIOS de cada fabricante de placas base. Las dos partes leen este archivo. Las correcciones son bienvenidas |
 
 ### Añadir un idioma

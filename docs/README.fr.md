@@ -18,11 +18,11 @@ Allumez et déverrouillez votre PC Windows depuis votre téléphone Android, ave
 - **Des widgets.** Chaque ordinateur a les siens : allumer et déverrouiller, seulement allumer ou seulement déverrouiller. Aussi petits qu’une icône d’application ou plus grands, avec la forme, la couleur et le style que vous aimez.
 - **À côté du bouton Wi-Fi.** Un bouton dans les réglages rapides du téléphone allume un ordinateur et le déverrouille, même depuis l’écran de verrouillage.
 - **Plusieurs ordinateurs.** Associez-en un en scannant un code, ou cherchez sur le réseau pour en ajouter un que le téléphone doit seulement allumer.
-- **De n’importe où.** Un vieux téléphone qui reste à la maison transmet vos demandes, par Tailscale, un autre VPN ou un port de votre box. L’application avec laquelle vous contrôlez l’ordinateur peut ensuite s’ouvrir d’elle-même.
+- **De n’importe où.** Un vieux téléphone qui reste à la maison transmet vos demandes : directement par votre box, ou par votre propre relais Cloudflare gratuit, Tailscale ou un autre VPN. L’application avec laquelle vous contrôlez l’ordinateur peut ensuite s’ouvrir d’elle-même.
 - **De l’aide pour Wake-on-LAN.** Zoba vérifie si le signal parvient à l’ordinateur, reconnaît votre carte mère, montre ses réglages BIOS et signale quand le Démarrage rapide gêne.
 - **À votre goût.** Clair, sombre ou noir, dans la couleur de votre choix ou celles de votre fond d’écran.
 - **12 langues.** Allemand, anglais, arabe, chinois, espagnol, français, hindi, italien, japonais, portugais, russe et turc.
-- **Ni compte ni cloud.** Votre téléphone ne parle qu’à vos propres appareils. Seule la recherche de mises à jour interroge Internet, et vous pouvez la désactiver.
+- **Ni compte ni cloud.** À la maison, votre téléphone ne parle qu’à vos propres appareils. Seule la recherche de mises à jour interroge Internet, et vous pouvez la désactiver. De l’extérieur, vos demandes passent par le moyen que vous choisissez, et personne en chemin ne peut les lire.
 
 <img src="images/fr/pc.webp" width="830" alt="Zoba PC sur l’ordinateur, en clair et en sombre : mot de passe, téléphones, Wake-on-LAN, dernières demandes, couleurs et mises à jour">
 
@@ -73,7 +73,12 @@ Il ne démarre pas ? Allumez l’ordinateur à la main et touchez **Tester le s
 
 1. Sur le second téléphone, ouvrez **Zoba Host** et activez-le. Laissez-le chez vous, sur son chargeur et sur le Wi-Fi de la maison.
 2. Touchez-y **Associer un téléphone**. Sur votre propre téléphone, allez dans **Paramètres > Téléphone hôte** et scannez le code.
-3. Installez [Tailscale](https://tailscale.com/download) sur les deux téléphones et connectez-vous au même compte. Tout autre VPN convient aussi, de même qu’un port que votre box redirige vers le port 47830 de l’hôte.
+3. Dans Zoba Host, réglez la façon dont votre téléphone le trouve de l’extérieur. Un seul de ces quatre moyens suffit :
+   - **Direct, par le routeur :** personne entre les deux. La box doit avoir sa propre adresse publique et rediriger le port TCP 47830 vers le second téléphone. [DuckDNS](https://www.duckdns.org) donne à votre maison un nom gratuit, et Zoba Host le tient à jour.
+   - **Relais Cloudflare :** un petit programme sur votre propre compte Cloudflare gratuit. La box reste telle quelle. Le bouton qui le crée se trouve dans [relay/README.md](../relay/README.md).
+   - **Tailscale :** installez [Tailscale](https://tailscale.com/download) sur les deux téléphones et connectez-vous au même compte.
+   - **Un autre VPN :** n’importe lequel, s’il mène au réseau de votre maison.
+4. À la maison, ouvrez encore une fois **Paramètres > Téléphone hôte** dans Zoba Remote. C’est ainsi que votre téléphone apprend le nouveau moyen.
 
 À la maison, rien ne change. Dehors, Zoba Remote passe par l’hôte de lui-même. Déverrouiller, mettre en veille et éteindre demandent alors toujours votre empreinte.
 
@@ -95,7 +100,7 @@ Pour désactiver cette recherche, ouvrez **Paramètres > À propos et mises à j
 - **Chaque demande est signée** par une clé qui ne peut pas quitter le téléphone. La clé de l’empreinte ne signe qu’après votre empreinte, et une demande enregistrée ne vaut plus rien ensuite.
 - **Le téléphone et l’ordinateur se reconnaissent** grâce aux clés échangées avec le code d’association. Tout ce qui passe entre eux est chiffré.
 - **Zoba PC n’écoute que sur le réseau local**, sur le port 47820.
-- **Zoba Host ne peut rien déverrouiller.** Il transmet ce qu’il ne peut pas lire. Sa conception est décrite dans [host.md](host.md).
+- **Ni Zoba Host ni un relais ne peuvent déverrouiller quoi que ce soit.** Ils transmettent ce qu’ils ne peuvent pas lire. Leur conception est décrite dans [host.md](host.md).
 - **Téléphone perdu ?** Retirez-le dans Zoba PC. L’effet est immédiat.
 - **Rien ne se passe en cachette.** Zoba PC montre les dernières demandes, et l’Observateur d’événements les conserve sous `ZobaPc`.
 - **La recherche de mises à jour** ouvre la page de la dernière version sur GitHub, comme le ferait un navigateur. Rien sur vous ni sur vos ordinateurs n’est envoyé.
@@ -117,7 +122,7 @@ Pour désactiver cette recherche, ouvrez **Paramètres > À propos et mises à j
 
 ## Où en est le projet
 
-Zoba est jeune. Le déverrouillage par empreinte fonctionne sur un vrai téléphone et Windows 11 avec un compte local. Pas encore confirmé sur de vrais appareils : l’allumage de l’ordinateur, sa mise en veille, Zoba Host par VPN, Windows 10 et les comptes Microsoft. Si vous essayez l’un d’eux, une issue qui raconte comment cela s’est passé est la bienvenue.
+Zoba est jeune. Le déverrouillage par empreinte fonctionne sur un vrai téléphone et Windows 11 avec un compte local. Pas encore confirmé sur de vrais appareils : l’allumage de l’ordinateur, sa mise en veille, Zoba Host depuis l’extérieur, Windows 10 et les comptes Microsoft. Si vous essayez l’un d’eux, une issue qui raconte comment cela s’est passé est la bienvenue.
 
 Zoba a été écrit en anglais et en arabe. Les dix autres langues n’ont encore été relues par aucune personne dont c’est la langue maternelle, ni dans les applications ni ici. Les corrections sont donc aussi les bienvenues.
 
@@ -147,6 +152,7 @@ GitHub fait tout cela après chaque push, puis installe Zoba PC, l’essaie et l
 | `android/home` | Ce que font les deux applications sur le réseau de la maison |
 | `android/remote` | Zoba Remote |
 | `android/host` | Zoba Host |
+| `relay` | Relais Cloudflare |
 | `shared/wake-on-lan.txt` | Les réglages BIOS de chaque fabricant de cartes mères. Les deux parties lisent ce fichier. Les corrections sont les bienvenues |
 
 ### Ajouter une langue

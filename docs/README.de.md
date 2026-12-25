@@ -18,11 +18,11 @@ Schalte deinen Windows-PC vom Android-Handy aus ein und entsperre ihn mit deinem
 - **Widgets.** Jeder Computer hat seine eigenen: einschalten und entsperren, nur einschalten oder nur entsperren. So klein wie ein App-Symbol oder größer, in der Form, der Farbe und dem Stil, die dir gefallen.
 - **Neben der WLAN-Taste.** Eine Taste in den Schnelleinstellungen des Handys schaltet einen Computer ein und entsperrt ihn, sogar vom Sperrbildschirm aus.
 - **Mehrere Computer.** Kopple einen, indem du einen Code scannst, oder durchsuche das Netzwerk und füge einen hinzu, den das Handy nur einschalten soll.
-- **Von überall.** Ein altes Handy, das zu Hause bleibt, gibt deine Anfragen weiter: über Tailscale, ein anderes VPN oder einen Port an deinem Router. Die App, mit der du den Computer steuerst, kann sich danach von selbst öffnen.
+- **Von überall.** Ein altes Handy, das zu Hause bleibt, gibt deine Anfragen weiter: direkt über deinen Router oder über dein eigenes kostenloses Cloudflare-Relay, Tailscale oder ein anderes VPN. Die App, mit der du den Computer steuerst, kann sich danach von selbst öffnen.
 - **Hilfe bei Wake-on-LAN.** Zoba testet, ob das Signal beim Computer ankommt, nennt dein Mainboard, zeigt seine BIOS-Einstellungen und sagt dir, wenn der Schnellstart im Weg ist.
 - **Dein Aussehen.** Hell, dunkel oder schwarz, in der Farbe deiner Wahl oder in den Farben deines Hintergrundbilds.
 - **12 Sprachen.** Arabisch, Chinesisch, Deutsch, Englisch, Französisch, Hindi, Italienisch, Japanisch, Portugiesisch, Russisch, Spanisch und Türkisch.
-- **Kein Konto und keine Cloud.** Dein Handy spricht nur mit deinen eigenen Geräten. Allein die Suche nach Updates fragt im Internet nach, und die kannst du abschalten.
+- **Kein Konto und keine Cloud.** Zu Hause spricht dein Handy nur mit deinen eigenen Geräten. Allein die Suche nach Updates fragt im Internet nach, und die kannst du abschalten. Von unterwegs nehmen deine Anfragen den Weg, den du wählst, und niemand darauf kann sie lesen.
 
 <img src="images/de/pc.webp" width="830" alt="Zoba PC auf dem Computer, hell und dunkel: Kennwort, Handys, Wake-on-LAN, letzte Anfragen, Farben und Updates">
 
@@ -73,7 +73,12 @@ Er startet nicht? Schalte den Computer von Hand ein und tippe auf derselben Seit
 
 1. Öffne auf dem zweiten Handy **Zoba Host** und schalte ihn ein. Lass das Handy zu Hause, am Ladegerät und im WLAN.
 2. Tippe dort auf **Handy koppeln**. Geh auf deinem eigenen Handy zu **Einstellungen > Host-Handy** und scanne den Code.
-3. Installiere [Tailscale](https://tailscale.com/download) auf beiden Handys und melde dich mit demselben Konto an. Jedes andere VPN geht auch, ebenso ein Port, den dein Router an Port 47830 des Hosts weiterleitet.
+3. Richte in Zoba Host ein, wie dein Handy es von unterwegs findet. Einer dieser vier Wege genügt:
+   - **Direkt über den Router:** niemand dazwischen. Der Router braucht eine eigene öffentliche Adresse und leitet den TCP-Port 47830 an das zweite Handy weiter. [DuckDNS](https://www.duckdns.org) gibt deinem Zuhause einen kostenlosen Namen, und Zoba Host hält ihn aktuell.
+   - **Cloudflare-Relay:** ein kleines Programm in deinem eigenen kostenlosen Cloudflare-Konto. Der Router bleibt, wie er ist. Den Knopf, der es erstellt, findest du in [relay/README.md](../relay/README.md).
+   - **Tailscale:** Installiere [Tailscale](https://tailscale.com/download) auf beiden Handys und melde dich mit demselben Konto an.
+   - **Ein anderes VPN:** jedes, das in dein Heimnetz führt.
+4. Öffne zu Hause noch einmal **Einstellungen > Host-Handy** in Zoba Remote. So lernt dein Handy den neuen Weg kennen.
 
 Zu Hause ändert sich nichts. Unterwegs nimmt Zoba Remote von selbst den Weg über den Host. Entsperren, Energiesparen und Herunterfahren verlangen dann immer deinen Fingerabdruck.
 
@@ -95,7 +100,7 @@ Abschalten kannst du das in Zoba Remote unter **Einstellungen > Info und Updates
 - **Jede Anfrage ist signiert**, mit einem Schlüssel, der das Handy nicht verlassen kann. Der Schlüssel für den Finger signiert erst nach deinem Fingerabdruck, und eine aufgezeichnete Anfrage ist später nichts mehr wert.
 - **Handy und Computer erkennen einander** an den Schlüsseln, die sie über den Kopplungscode getauscht haben. Alles zwischen ihnen ist verschlüsselt.
 - **Zoba PC lauscht nur im lokalen Netzwerk**, auf Port 47820.
-- **Zoba Host kann nichts entsperren.** Er gibt weiter, was er nicht lesen kann. Wie das gedacht ist, steht in [host.md](host.md).
+- **Weder Zoba Host noch ein Relay kann etwas entsperren.** Sie geben weiter, was sie nicht lesen können. Wie das gedacht ist, steht in [host.md](host.md).
 - **Handy verloren?** Entferne es in Zoba PC. Das wirkt sofort.
 - **Nichts geschieht heimlich.** Zoba PC zeigt die letzten Anfragen, und die Ereignisanzeige bewahrt sie unter `ZobaPc` auf.
 - **Die Suche nach Updates** öffnet die Seite der neuesten Version auf GitHub, so wie ein Browser. Über dich oder deine Computer wird nichts mitgeschickt.
@@ -117,7 +122,7 @@ Zu Hause genügt zum Sperren, Energiesparen und Herunterfahren ein Tippen, ohne 
 
 ## Wie weit es ist
 
-Zoba ist jung. Das Entsperren mit dem Fingerabdruck funktioniert auf einem echten Handy und Windows 11 mit einem lokalen Konto. Noch nicht auf echten Geräten bestätigt sind das Einschalten des Computers, der Energiesparmodus, Zoba Host über ein VPN, Windows 10 und Microsoft-Konten. Wenn du etwas davon ausprobierst, ist ein Issue darüber willkommen, wie es lief.
+Zoba ist jung. Das Entsperren mit dem Fingerabdruck funktioniert auf einem echten Handy und Windows 11 mit einem lokalen Konto. Noch nicht auf echten Geräten bestätigt sind das Einschalten des Computers, der Energiesparmodus, Zoba Host von unterwegs, Windows 10 und Microsoft-Konten. Wenn du etwas davon ausprobierst, ist ein Issue darüber willkommen, wie es lief.
 
 Zoba wurde auf Englisch und Arabisch geschrieben. Die anderen zehn Sprachen hat noch kein Muttersprachler geprüft, weder in den Apps noch hier. Auch Korrekturen sind also willkommen.
 
@@ -147,6 +152,7 @@ GitHub macht das alles nach jedem Push, installiert danach Zoba PC, probiert es 
 | `android/home` | Was beide Apps im Heimnetz tun |
 | `android/remote` | Zoba Remote |
 | `android/host` | Zoba Host |
+| `relay` | Cloudflare-Relay |
 | `shared/wake-on-lan.txt` | Die BIOS-Einstellungen der einzelnen Mainboard-Hersteller. Beide Seiten lesen diese Datei. Korrekturen sind willkommen |
 
 ### Eine Sprache hinzufügen

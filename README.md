@@ -20,15 +20,16 @@ Turn on and unlock your Windows PC from your Android phone, with your fingerprin
 - **Next to the Wi-Fi button.** A button in the phone's quick settings turns a computer on and unlocks it, even from the lock
   screen.
 - **Several computers.** Pair one by scanning a code, or search the network to add one that the phone should only turn on.
-- **From anywhere.** An old phone that stays at home passes your requests on, over Tailscale, another VPN or a port on your
-  router. The app you control the computer with can then open by itself.
+- **From anywhere.** An old phone that stays at home passes your requests on: directly through your router, or over your own
+  free Cloudflare relay, Tailscale or another VPN. The app you control the computer with can then open by itself.
 - **Help with Wake-on-LAN.** Zoba tests whether the signal reaches the computer, names your motherboard, shows its BIOS
   settings, and says when Fast Startup is in the way.
 - **Your look.** Light, dark or black, in the color you choose or the colors of your wallpaper.
 - **12 languages.** Arabic, Chinese, English, French, German, Hindi, Italian, Japanese, Portuguese, Russian, Spanish and
   Turkish.
-- **No account and no cloud.** Your phone talks to your own devices. The only thing that asks the internet is the check for
-  updates, and you can turn it off.
+- **No account and no cloud.** At home, your phone talks to your own devices only. The only thing that asks the internet is
+  the check for updates, and you can turn it off. From outside, your requests go the way you choose, and nobody on it can read
+  them.
 
 <img src="docs/images/en/pc.webp" width="830" alt="Zoba PC on the computer, light and dark: password, phones, Wake-on-LAN, recent requests, colors and updates">
 
@@ -83,8 +84,12 @@ whether the signal gets through. **From sleep** and **From off** then try the wh
 
 1. On the second phone, open **Zoba Host** and turn it on. Leave it at home, on its charger and on the home Wi-Fi.
 2. Tap **Pair a phone** there. On your own phone, go to **Settings > Host phone** and scan the code.
-3. Install [Tailscale](https://tailscale.com/download) on both phones and sign in to the same account. Any other VPN works
-   too, and so does a port that your router forwards to port 47830 of the host.
+3. In Zoba Host, set up how your phone finds it from outside. One of these four ways is enough:
+   - **Direct, through the router:** nobody in between. The router needs a public address of its own and forwards TCP port 47830 to the second phone. [DuckDNS](https://www.duckdns.org) gives your home a free name, and Zoba Host keeps it up to date.
+   - **Cloudflare relay:** a small program on your own free Cloudflare account. The router stays as it is. [relay/README.md](relay/README.md) has the button that makes it.
+   - **Tailscale:** install [Tailscale](https://tailscale.com/download) on both phones and sign in to the same account.
+   - **Another VPN:** any that leads to your home network.
+4. At home, open **Settings > Host phone** in Zoba Remote once more. That is how your phone learns the new way.
 
 At home nothing changes. Outside, Zoba Remote goes through the host by itself. Unlocking, sleep and shutting down then always
 ask for your fingerprint.
@@ -113,7 +118,8 @@ To turn this off, open **Settings > About and updates** in Zoba Remote, **About 
 - **Phone and computer know each other** by the keys they swapped through the pairing code. Everything between them is
   encrypted.
 - **Zoba PC listens on the local network only**, on port 47820.
-- **Zoba Host cannot unlock anything.** It passes on what it cannot read. [docs/host.md](docs/host.md) has the design.
+- **Neither Zoba Host nor a relay can unlock anything.** They pass on what they cannot read. [docs/host.md](docs/host.md) has
+  the design.
 - **Lost your phone?** Remove it in Zoba PC. That works at once.
 - **Nothing happens in secret.** Zoba PC shows the latest requests, and the Event Viewer keeps them under `ZobaPc`.
 - **The check for updates** opens the page of the latest release on GitHub, like a browser would. Nothing about you or your
@@ -140,8 +146,8 @@ there too. Then anyone who holds your unlocked phone can unlock the computer.
 ## How far it is
 
 Zoba is young. Unlocking with a fingerprint works on a real phone and Windows 11 with a local account. Not confirmed on real
-devices yet: turning the computer on, putting it to sleep, Zoba Host over a VPN, Windows 10, and Microsoft accounts. If you
-try one of them, an issue about how it went is welcome.
+devices yet: turning the computer on, putting it to sleep, Zoba Host from outside your home, Windows 10, and Microsoft
+accounts. If you try one of them, an issue about how it went is welcome.
 
 Zoba was written in English and Arabic. No native speaker has checked the other ten languages yet, neither in the apps nor
 here, so corrections are welcome too.
@@ -174,6 +180,7 @@ Android emulator. [build-test.yml](.github/workflows/build-test.yml) says how.
 | `android/home` | What both apps do on the home network |
 | `android/remote` | Zoba Remote |
 | `android/host` | Zoba Host |
+| `relay` | Cloudflare relay |
 | `shared/wake-on-lan.txt` | The BIOS settings of each motherboard maker. Both sides read this file. Corrections are welcome |
 
 ### Add a language

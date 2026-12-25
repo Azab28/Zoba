@@ -18,11 +18,11 @@ Ligue e desbloqueie seu PC com Windows pelo celular Android, com sua impressão 
 - **Widgets.** Cada computador tem os seus: ligar e desbloquear, só ligar ou só desbloquear. Pequenos como o ícone de um app ou maiores, na forma, na cor e no estilo que você quiser.
 - **Ao lado do botão de Wi-Fi.** Um botão nas configurações rápidas do celular liga um computador e o desbloqueia, até pela tela de bloqueio.
 - **Vários computadores.** Pareie um escaneando um código, ou procure na rede para adicionar outro que o celular só precise ligar.
-- **De qualquer lugar.** Um celular antigo que fica em casa repassa seus pedidos, pelo Tailscale, por outra VPN ou por uma porta do roteador. Depois, o app que você usa para controlar o computador pode abrir sozinho.
+- **De qualquer lugar.** Um celular antigo que fica em casa repassa seus pedidos: direto pelo roteador, ou pela sua própria ponte gratuita da Cloudflare, pelo Tailscale ou por outra VPN. Depois, o app que você usa para controlar o computador pode abrir sozinho.
 - **Ajuda com Wake-on-LAN.** O Zoba testa se o sinal chega ao computador, reconhece sua placa-mãe, mostra as configurações de BIOS dela e avisa quando a Inicialização rápida atrapalha.
 - **Do seu jeito.** Claro, escuro ou preto, na cor que você escolher ou nas cores do seu papel de parede.
 - **12 idiomas.** Alemão, árabe, chinês, espanhol, francês, hindi, inglês, italiano, japonês, português, russo e turco.
-- **Sem conta e sem nuvem.** Seu celular fala só com os seus próprios aparelhos. A única coisa que consulta a internet é a busca por atualizações, e você pode desativá-la.
+- **Sem conta e sem nuvem.** Em casa, seu celular fala só com os seus próprios aparelhos. A única coisa que consulta a internet é a busca por atualizações, e você pode desativá-la. De fora, seus pedidos seguem pela forma que você escolher, e ninguém no caminho consegue lê-los.
 
 <img src="images/pt-BR/pc.webp" width="830" alt="Zoba PC no computador, claro e escuro: senha, celulares, Wake-on-LAN, últimos pedidos, cores e atualizações">
 
@@ -73,7 +73,12 @@ Ele não liga? Ligue o computador com a mão e toque em **Testar o sinal** na me
 
 1. No segundo celular, abra o **Zoba Host** e ative-o. Deixe-o em casa, no carregador e no Wi-Fi de casa.
 2. Nele, toque em **Parear um celular**. No seu próprio celular, vá em **Configurações > Celular host** e escaneie o código.
-3. Instale o [Tailscale](https://tailscale.com/download) nos dois celulares e entre na mesma conta. Qualquer outra VPN também serve, assim como uma porta que o roteador encaminhe para a porta 47830 do host.
+3. No Zoba Host, configure como o seu celular o encontra de fora. Uma destas quatro formas já basta:
+   - **Direto, pelo roteador:** ninguém no meio. O roteador precisa de um endereço público só dele e encaminha a porta TCP 47830 para o segundo celular. O [DuckDNS](https://www.duckdns.org) dá à sua casa um nome grátis, e o Zoba Host o mantém atualizado.
+   - **Ponte da Cloudflare:** um pequeno programa na sua própria conta gratuita da Cloudflare. O roteador fica como está. O botão que a cria está em [relay/README.md](../relay/README.md).
+   - **Tailscale:** instale o [Tailscale](https://tailscale.com/download) nos dois celulares e entre na mesma conta.
+   - **Outra VPN:** qualquer uma que leve à rede da sua casa.
+4. Em casa, abra mais uma vez **Configurações > Celular host** no Zoba Remote. É assim que o seu celular conhece a nova forma.
 
 Em casa nada muda. Fora dela, o Zoba Remote passa pelo host sozinho. Para desbloquear, suspender e desligar, ele sempre pede sua impressão digital.
 
@@ -95,7 +100,7 @@ Para desativar isso, abra **Configurações > Sobre e atualizações** no Zoba R
 - **Cada pedido é assinado** por uma chave que não pode sair do celular. A chave da impressão digital só assina depois que você usa o dedo, e um pedido gravado não vale nada depois.
 - **O celular e o computador se reconhecem** pelas chaves que trocaram com o código de pareamento. Tudo entre eles é criptografado.
 - **O Zoba PC só escuta na rede local**, na porta 47820.
-- **O Zoba Host não consegue desbloquear nada.** Ele repassa o que não consegue ler. O projeto está em [host.md](host.md).
+- **Nem o Zoba Host nem uma ponte conseguem desbloquear algo.** Eles repassam o que não conseguem ler. O projeto está em [host.md](host.md).
 - **Perdeu o celular?** Remova-o no Zoba PC. O efeito é imediato.
 - **Nada acontece às escondidas.** O Zoba PC mostra os últimos pedidos, e o Visualizador de Eventos os guarda como `ZobaPc`.
 - **A busca por atualizações** abre a página da última versão no GitHub, como um navegador faria. Nada sobre você ou seus computadores é enviado.
@@ -117,7 +122,7 @@ Em casa, bloquear, suspender e desligar pedem só um toque, sem impressão digit
 
 ## Em que pé está
 
-O Zoba é novo. O desbloqueio com impressão digital funciona em um celular de verdade e no Windows 11 com uma conta local. Ainda não confirmado em aparelhos reais: ligar o computador, suspendê-lo, o Zoba Host por VPN, o Windows 10 e as contas da Microsoft. Se você testar algum deles, uma issue contando como foi é bem-vinda.
+O Zoba é novo. O desbloqueio com impressão digital funciona em um celular de verdade e no Windows 11 com uma conta local. Ainda não confirmado em aparelhos reais: ligar o computador, suspendê-lo, o Zoba Host de fora de casa, o Windows 10 e as contas da Microsoft. Se você testar algum deles, uma issue contando como foi é bem-vinda.
 
 O Zoba foi escrito em inglês e árabe. Nenhum falante nativo revisou ainda os outros dez idiomas, nem nos apps nem aqui, então correções também são bem-vindas.
 
@@ -147,6 +152,7 @@ O GitHub faz tudo isso depois de cada push; em seguida instala o Zoba PC, testa 
 | `android/home` | O que os dois apps fazem na rede de casa |
 | `android/remote` | Zoba Remote |
 | `android/host` | Zoba Host |
+| `relay` | Ponte da Cloudflare |
 | `shared/wake-on-lan.txt` | As configurações de BIOS de cada fabricante de placas-mãe. Os dois lados leem este arquivo. Correções são bem-vindas |
 
 ### Adicionar um idioma
