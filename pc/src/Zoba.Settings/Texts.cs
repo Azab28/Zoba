@@ -46,7 +46,8 @@ internal static class Texts
     {
         var words = new ResourceDictionary { Source = new Uri($"/ZobaSettings;component/Languages/{language.Code}.xaml", UriKind.Relative) };
         // The window hands this on to Windows, which then draws Chinese and Japanese characters each in their own way.
-        words["Language"] = XmlLanguage.GetLanguage(language.Code);
+        // It would also take the number in "Pixel 9" for an Arabic one, and draw "9 Pixel".
+        words["Language"] = XmlLanguage.GetLanguage(words["Direction"] is FlowDirection.RightToLeft ? "en" : language.Code);
         var shared = Application.Current.Resources.MergedDictionaries;
         shared.Add(words);
         shared.Remove(Words);
@@ -95,7 +96,4 @@ internal static class Texts
             _ => $"{local.ToString(day, Language.Culture)} {time}",
         };
     }
-
-    /// <summary>Keeps an account name such as DEMO-PC\Demo in one piece inside a right-to-left line.</summary>
-    public static string LeftToRight(string text) => $"\u2066{text}\u2069";
 }

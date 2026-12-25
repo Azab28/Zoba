@@ -3,6 +3,12 @@
     <string name="wake">Accendi</string>
     <string name="unlock">Sblocca</string>
     <string name="wake_and_unlock">Accendi e sblocca</string>
+    <string name="lock">Blocca</string>
+    <string name="sleep">Sospendi</string>
+    <string name="shut_down">Spegni</string>
+    <string name="sleep_question">Sospendere %1$s?</string>
+    <string name="shut_down_question">Spegnere %1$s?</string>
+    <string name="shut_down_detail">Tutto ciò che è aperto verrà chiuso e il lavoro non salvato andrà perso.</string>
     <string name="pc_fallback_name">Il computer</string>
     <string name="edit_pc">Modifica questo computer</string>
     <string name="status_idle">Tocca per accendere il computer</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">In attesa che il computer si avvii…</string>
     <string name="step_waiting_for_finger">In attesa della tua impronta…</string>
     <string name="step_unlocking">Sblocco in corso…</string>
+    <string name="step_locking">Blocco in corso…</string>
+    <string name="step_sleeping">Sospensione del computer…</string>
+    <string name="step_shutting_down">Spegnimento del computer…</string>
+    <string name="step_testing_signal">Invio del segnale, in attesa di risposta…</string>
+    <string name="step_waiting_for_silence">In attesa che il computer smetta di rispondere…</string>
     <string name="step_downloading_scanner">Download dello scanner di codici di Google. Succede una sola volta…</string>
     <string name="step_scanning">Lettura del codice…</string>
     <string name="step_pairing">Associazione al computer…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">Questo non è un indirizzo. Deve essere come home.example.com:47830 o 100.64.0.7</string>
     <string name="host_try">Controlla la connessione</string>
     <string name="host_finger">Fuori casa, per sbloccare viene sempre chiesta l’impronta.</string>
+    <string name="after_unlock">Dopo lo sblocco da fuori</string>
+    <string name="after_unlock_hint">A quel punto può aprirsi da sola un’altra app, per esempio quella con cui controlli il computer.</string>
+    <string name="after_unlock_nothing">Non aprire nulla</string>
+    <string name="after_unlock_choose">Scegli un’app</string>
 
     <string name="wake_help">Aiuto per l’accensione</string>
     <string name="wake_help_detail">Cosa serve in Windows e nel BIOS, per ogni scheda madre</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">Poi prova</string>
     <string name="wake_help_light">Spegni il computer e aspetta mezzo minuto. Se c’è una luce accesa sulla sua porta di rete, è ancora in ascolto. Poi tocca «Accendi».</string>
 
+    <string name="wake_test">Scopri cosa non va</string>
+    <string name="wake_test_hint">Lascia acceso il computer e collega il telefono al Wi-Fi di casa. Zoba, sul computer, dirà se il segnale arriva.</string>
+    <string name="wake_test_signal">Prova il segnale</string>
+    <string name="wake_test_whole">Zoba può anche provare tutto: sospende o spegne il computer, invia il segnale e aspetta che torni.</string>
+    <string name="wake_test_sleep">Da sospeso</string>
+    <string name="wake_test_off">Da spento</string>
+    <string name="outcome_signal_heard">Il segnale arriva al computer, quindi la rete va bene. Se comunque non si avvia, controlla le impostazioni qui sotto</string>
+    <string name="outcome_signal_over_wifi">Il segnale arriva al computer, ma tramite Wi-Fi. La maggior parte dei computer si accende solo tramite cavo di rete</string>
+    <string name="outcome_signal_other_card">Il telefono conosce una scheda di rete diversa da quella che il computer usa ora. Associalo di nuovo al computer</string>
+    <string name="outcome_signal_lost">Il computer è acceso, ma il segnale non gli arriva. Collegalo al router con un cavo e non usare una rete ospiti</string>
+    <string name="outcome_stays_on">Il computer è ancora acceso. Guarda lo schermo: forse qualcosa lo trattiene</string>
+    <string name="outcome_came_back">Funziona. Il segnale ha riacceso il computer</string>
+    <string name="outcome_did_not_come_back">Il segnale non ha riacceso il computer. Accendilo a mano e controlla le impostazioni qui sotto</string>
+
     <string name="outcome_wake_sent">Segnale inviato. Il computer dovrebbe avviarsi ora</string>
     <string name="outcome_wake_sent_here">Il segnale è stato inviato solo su questo Wi-Fi, perché l’host non risponde</string>
     <string name="outcome_wake_failed">Il segnale non è stato inviato. Controlla il Wi-Fi e riprova</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows ha rifiutato la password salvata. Salva quella nuova in Zoba sul computer</string>
     <string name="outcome_windows_refused">Windows ha rifiutato l’accesso. Questa volta sblocca il computer a mano</string>
     <string name="outcome_timed_out">La schermata di blocco non ha risposto. Riprova</string>
+    <string name="outcome_locked">Bloccato</string>
+    <string name="outcome_asleep">Il computer va in sospensione</string>
+    <string name="outcome_shut_down">Il computer si sta spegnendo</string>
+    <string name="outcome_windows_did_not">Windows non l’ha fatto. Il Visualizzatore eventi del computer dice perché, sotto Applicazione</string>
+    <string name="outcome_update_pc">Per questo sul computer serve Zoba 0.6.0 o successivo. Aggiornalo lì e riprova</string>
     <string name="outcome_paired">Il telefono è associato al computer</string>
     <string name="outcome_paired_without_finger">Il telefono è associato, ma sbloccherà senza impronta perché non ne ha nessuna registrata</string>
     <string name="outcome_not_a_code">Questo codice non è di Zoba</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">L’host risponde</string>
     <string name="outcome_host_unreachable">L’host non risponde. Controlla che sia acceso e che la VPN sia attiva su entrambi i telefoni</string>
     <string name="outcome_host_pair_again">Questo telefono non è associato all’host. Associalo di nuovo</string>
-    <string name="outcome_finger_needed">Fuori casa serve un’impronta per sbloccare. Aggiungine una al telefono e associalo di nuovo al computer quando sei a casa</string>
+    <string name="outcome_finger_needed">Fuori casa per questo serve un’impronta. Aggiungine una al telefono e associalo di nuovo al computer quando sei a casa</string>
     <string name="outcome_found">Tocca il computer che vuoi aggiungere</string>
     <string name="outcome_nothing_found">Nessun computer ha risposto. Controlla che sia acceso e su questa rete, oppure associalo con il suo codice</string>
     <string name="outcome_fingers_changed">Le impronte su questo telefono sono cambiate. Per sicurezza, associalo di nuovo al computer</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">Fuori dal Wi-Fi di casa</string>
     <string name="widget_failed">Non inviato</string>
     <string name="widget_open_app">Apri l’app</string>
+
+    <string name="tile">Pulsante nelle impostazioni rapide</string>
+    <string name="tile_hint">Accanto al pulsante Wi-Fi, da qualsiasi schermata</string>
+    <string name="tile_what">Scorri dall’alto dello schermo per trovarlo. Accende il computer e lo sblocca, come il pulsante grande dell’app.</string>
+    <string name="tile_which_pc">Per quale computer è questo pulsante?</string>
+    <string name="tile_add">Aggiungi il pulsante</string>
+    <string name="tile_added">Ora il pulsante è nelle impostazioni rapide.</string>
+    <string name="tile_by_hand">Scorri due volte verso il basso, tocca la matita e trascina «%1$s» tra gli altri pulsanti.</string>
 </resources>

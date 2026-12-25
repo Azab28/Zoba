@@ -218,7 +218,7 @@ internal sealed class MainViewModel(IService service, IComputer computer, IUpdat
         HasPassword = now.Account is not null;
         PasswordText = now.Account is null
             ? Texts.Get("PasswordNotSaved")
-            : Texts.Get("PasswordSaved", Texts.LeftToRight(now.Account));
+            : Texts.Get("PasswordSaved", now.Account);
         CanTest = HasPassword && !now.TestIsRunning;
 
         ShowPhones(now);
@@ -240,7 +240,7 @@ internal sealed class MainViewModel(IService service, IComputer computer, IUpdat
         FastStartupText = Texts.Get(FastStartupIsOn ? "FastStartupOn" : "FastStartupOff");
         // The short name is the one that the phone's guide lists.
         var maker = BiosSettings[0].IsForAnyone ? computer.Maker : BiosSettings[0].Maker;
-        BiosText = Texts.Get("WakeBios", Texts.LeftToRight($"{maker} {computer.Board}"), BiosSettings[0].Key);
+        BiosText = Texts.Get("WakeBios", $"{maker} {computer.Board}", BiosSettings[0].Key);
     }
 
     private void ShowPhones(Overview now)
@@ -302,7 +302,7 @@ internal sealed class LogRow(LogEntry entry)
 {
     public string When { get; } = Texts.When(entry.At);
     public string What { get; } = Texts.Action(entry);
-    public string Who { get; } = Texts.LeftToRight(entry.Who);
+    public string Who { get; } = entry.Who;
     public string Result { get; } = entry.Outcome is { } outcome ? Texts.Outcome(outcome) : "";
     public bool IsBad { get; } = entry.Action == LogAction.Rejected
         || entry.Outcome is UnlockOutcome.WrongPassword or UnlockOutcome.Refused or UnlockOutcome.TimedOut or UnlockOutcome.NoCredential;

@@ -8,6 +8,12 @@
     <string name="wake">Turn on</string>
     <string name="unlock">Unlock</string>
     <string name="wake_and_unlock">Turn on and unlock</string>
+    <string name="lock">Lock</string>
+    <string name="sleep">Sleep</string>
+    <string name="shut_down">Shut down</string>
+    <string name="sleep_question">Put %1$s to sleep?</string>
+    <string name="shut_down_question">Shut down %1$s?</string>
+    <string name="shut_down_detail">Everything that is open on it will be closed, and work that is not saved will be lost.</string>
     <string name="pc_fallback_name">The computer</string>
     <string name="edit_pc">Edit this computer</string>
     <string name="status_idle">Tap to turn on the computer</string>
@@ -29,6 +35,11 @@
     <string name="step_waiting_for_pc">Waiting for the computer to start…</string>
     <string name="step_waiting_for_finger">Waiting for your fingerprint…</string>
     <string name="step_unlocking">Unlocking…</string>
+    <string name="step_locking">Locking…</string>
+    <string name="step_sleeping">Putting the computer to sleep…</string>
+    <string name="step_shutting_down">Shutting the computer down…</string>
+    <string name="step_testing_signal">Sending the signal and waiting for an answer…</string>
+    <string name="step_waiting_for_silence">Waiting until the computer stops answering…</string>
     <string name="step_downloading_scanner">Downloading the code scanner from Google. This happens only once…</string>
     <string name="step_scanning">Reading the code…</string>
     <string name="step_pairing">Pairing with the computer…</string>
@@ -70,6 +81,10 @@
     <string name="host_typed_invalid">This is not an address. It has to look like home.example.com:47830 or 100.64.0.7</string>
     <string name="host_try">Check the connection</string>
     <string name="host_finger">From outside your home, unlocking always asks for your fingerprint.</string>
+    <string name="after_unlock">After unlocking from outside</string>
+    <string name="after_unlock_hint">Another app can then open by itself, such as the one you control the computer with.</string>
+    <string name="after_unlock_nothing">Open nothing</string>
+    <string name="after_unlock_choose">Choose an app</string>
 
     <string name="wake_help">Help with turning on</string>
     <string name="wake_help_detail">What Windows and the BIOS need, for each motherboard</string>
@@ -85,6 +100,20 @@
     <string name="wake_help_try">Then try it</string>
     <string name="wake_help_light">Shut the computer down and wait half a minute. A light at its network port means that it is still listening. Then tap “Turn on”.</string>
 
+    <string name="wake_test">Find out what is wrong</string>
+    <string name="wake_test_hint">Leave the computer on, and connect the phone to the Wi-Fi at home. Zoba on the computer then says whether the signal reaches it.</string>
+    <string name="wake_test_signal">Test the signal</string>
+    <string name="wake_test_whole">Zoba can also try all of it. It puts the computer to sleep or shuts it down, sends the signal, and waits for it to come back.</string>
+    <string name="wake_test_sleep">From sleep</string>
+    <string name="wake_test_off">From off</string>
+    <string name="outcome_signal_heard">The signal reaches the computer, so the network is fine. If it still does not start, check the settings below</string>
+    <string name="outcome_signal_over_wifi">The signal reaches the computer, but over Wi-Fi. Most computers only turn on through a network cable</string>
+    <string name="outcome_signal_other_card">The phone knows another network card than the one the computer uses now. Pair it with the computer again</string>
+    <string name="outcome_signal_lost">The computer is on, but the signal does not reach it. Connect it to the router with a cable, and do not use a guest network</string>
+    <string name="outcome_stays_on">The computer is still on. Look at its screen, because something may be keeping it on</string>
+    <string name="outcome_came_back">It works. The signal turned the computer back on</string>
+    <string name="outcome_did_not_come_back">The signal did not turn the computer back on. Turn it on by hand, and check the settings below</string>
+
     <string name="outcome_wake_sent">The signal was sent. The computer should start now</string>
     <string name="outcome_wake_sent_here">The signal was sent on this Wi-Fi only, because the host does not answer</string>
     <string name="outcome_wake_failed">The signal was not sent. Check the Wi-Fi and try again</string>
@@ -95,6 +124,11 @@
     <string name="outcome_password_refused">Windows refused the saved password. Save the new one in Zoba on the computer</string>
     <string name="outcome_windows_refused">Windows refused the sign-in. Unlock the computer by hand this time</string>
     <string name="outcome_timed_out">The lock screen did not answer. Try again</string>
+    <string name="outcome_locked">Locked</string>
+    <string name="outcome_asleep">The computer is going to sleep</string>
+    <string name="outcome_shut_down">The computer is shutting down</string>
+    <string name="outcome_windows_did_not">Windows did not do it. The Event Viewer on the computer says why, under Application</string>
+    <string name="outcome_update_pc">This needs Zoba 0.6.0 or newer on the computer. Update it there and try again</string>
     <string name="outcome_paired">The phone is paired with the computer</string>
     <string name="outcome_paired_without_finger">The phone is paired, but it will unlock without a fingerprint because none is enrolled on it</string>
     <string name="outcome_not_a_code">This code is not from Zoba</string>
@@ -106,7 +140,7 @@
     <string name="outcome_host_answers">The host answers</string>
     <string name="outcome_host_unreachable">The host does not answer. Check that it is on, and that both phones have their VPN on</string>
     <string name="outcome_host_pair_again">This phone is not paired with the host. Pair it again</string>
-    <string name="outcome_finger_needed">From outside your home, unlocking needs a fingerprint. Add one to the phone, and pair with the computer again when you are home</string>
+    <string name="outcome_finger_needed">From outside your home, this needs a fingerprint. Add one to the phone, and pair with the computer again when you are home</string>
     <string name="outcome_found">Tap the computer that you want to add</string>
     <string name="outcome_nothing_found">No computer answered. Check that it is on and on this network, or pair with its code</string>
     <string name="outcome_fingers_changed">The fingerprints on this phone have changed. For your safety, pair it with the computer again</string>
@@ -162,4 +196,12 @@
     <string name="widget_no_network">Not on home Wi-Fi</string>
     <string name="widget_failed">Not sent</string>
     <string name="widget_open_app">Open the app</string>
+
+    <string name="tile">Quick settings button</string>
+    <string name="tile_hint">Next to the Wi-Fi button, from any screen</string>
+    <string name="tile_what">Swipe down from the top of the screen to find it. It turns the computer on and unlocks it, like the big button in the app.</string>
+    <string name="tile_which_pc">Which computer is this button for?</string>
+    <string name="tile_add">Add the button</string>
+    <string name="tile_added">The button is in the quick settings now.</string>
+    <string name="tile_by_hand">Swipe down twice, tap the pencil, and drag “%1$s” to the other buttons.</string>
 </resources>

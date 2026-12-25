@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">Ohne Fingerabdruck entsperren</s:String>
     <s:String x:Key="ActionUnlockFromOutside">Von unterwegs entsperren, mit Fingerabdruck</s:String>
     <s:String x:Key="ActionUnlockTest">Entsperrtest</s:String>
+    <s:String x:Key="ActionLock">Sperren</s:String>
+    <s:String x:Key="ActionSleep">Energie sparen</s:String>
+    <s:String x:Key="ActionShutDown">Herunterfahren</s:String>
     <s:String x:Key="ActionPhonePaired">Handy gekoppelt</s:String>
     <s:String x:Key="ActionPhoneRemoved">Handy entfernt</s:String>
     <s:String x:Key="ActionPasswordSaved">Kennwort gespeichert</s:String>

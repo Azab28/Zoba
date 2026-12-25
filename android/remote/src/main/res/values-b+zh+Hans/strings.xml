@@ -3,6 +3,12 @@
     <string name="wake">开机</string>
     <string name="unlock">解锁</string>
     <string name="wake_and_unlock">开机并解锁</string>
+    <string name="lock">锁定</string>
+    <string name="sleep">睡眠</string>
+    <string name="shut_down">关机</string>
+    <string name="sleep_question">让 %1$s 进入睡眠状态？</string>
+    <string name="shut_down_question">要关闭 %1$s 吗？</string>
+    <string name="shut_down_detail">电脑上打开的所有内容都会关闭，未保存的工作会丢失。</string>
     <string name="pc_fallback_name">电脑</string>
     <string name="edit_pc">编辑这台电脑</string>
     <string name="status_idle">点按即可开机</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">正在等待电脑启动…</string>
     <string name="step_waiting_for_finger">正在等待您的指纹…</string>
     <string name="step_unlocking">正在解锁…</string>
+    <string name="step_locking">正在锁定…</string>
+    <string name="step_sleeping">正在让电脑进入睡眠…</string>
+    <string name="step_shutting_down">正在关闭电脑…</string>
+    <string name="step_testing_signal">正在发送信号并等待响应…</string>
+    <string name="step_waiting_for_silence">正在等待电脑停止响应…</string>
     <string name="step_downloading_scanner">正在从 Google 下载扫码器，仅需一次…</string>
     <string name="step_scanning">正在读取二维码…</string>
     <string name="step_pairing">正在与电脑配对…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">这不是有效的地址，应类似 home.example.com:47830 或 100.64.0.7</string>
     <string name="host_try">检查连接</string>
     <string name="host_finger">在外面解锁时，始终需要验证指纹。</string>
+    <string name="after_unlock">从外面解锁之后</string>
+    <string name="after_unlock_hint">可以自动打开另一个应用，例如用来控制电脑的应用。</string>
+    <string name="after_unlock_nothing">不打开任何应用</string>
+    <string name="after_unlock_choose">选择应用</string>
 
     <string name="wake_help">开机帮助</string>
     <string name="wake_help_detail">各种主板在 Windows 和 BIOS 中需要的设置</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">然后试一试</string>
     <string name="wake_help_light">关闭电脑，等待半分钟。如果网口的灯还亮着，说明它仍在待命。然后点按“开机”。</string>
 
+    <string name="wake_test">找出问题所在</string>
+    <string name="wake_test_hint">让电脑保持开机，并将手机连接到家里的 Wi-Fi。电脑上的 Zoba 会告诉手机信号是否送达。</string>
+    <string name="wake_test_signal">测试信号</string>
+    <string name="wake_test_whole">Zoba 也可以测试整个过程：让电脑睡眠或关机，发送信号，然后等待它重新启动。</string>
+    <string name="wake_test_sleep">从睡眠唤醒</string>
+    <string name="wake_test_off">从关机启动</string>
+    <string name="outcome_signal_heard">信号能到达电脑，说明网络正常。如果电脑仍然无法启动，请检查下面的设置</string>
+    <string name="outcome_signal_over_wifi">信号能到达电脑，但走的是 Wi-Fi。大多数电脑只能通过网线开机</string>
+    <string name="outcome_signal_other_card">手机记住的网卡不是电脑现在使用的网卡。请重新与电脑配对</string>
+    <string name="outcome_signal_lost">电脑已开机，但信号到不了。请用网线把它连接到路由器，并且不要使用访客网络</string>
+    <string name="outcome_stays_on">电脑仍然开着。请查看它的屏幕，可能有程序阻止了它</string>
+    <string name="outcome_came_back">成功。信号重新启动了电脑</string>
+    <string name="outcome_did_not_come_back">信号没能重新启动电脑。请手动开机，并检查下面的设置</string>
+
     <string name="outcome_wake_sent">信号已发送，电脑应该马上启动</string>
     <string name="outcome_wake_sent_here">中转手机没有响应，信号仅通过当前 Wi-Fi 发送</string>
     <string name="outcome_wake_failed">信号未发送。请检查 Wi-Fi 后重试</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows 拒绝了已保存的密码。请在电脑上的 Zoba 中保存新密码</string>
     <string name="outcome_windows_refused">Windows 拒绝了登录。这次请手动解锁电脑</string>
     <string name="outcome_timed_out">锁屏界面没有响应，请重试</string>
+    <string name="outcome_locked">已锁定</string>
+    <string name="outcome_asleep">电脑正在进入睡眠状态</string>
+    <string name="outcome_shut_down">电脑正在关机</string>
+    <string name="outcome_windows_did_not">Windows 没有执行。原因见电脑上的“事件查看器”，在“应用程序”下</string>
+    <string name="outcome_update_pc">这需要电脑上的 Zoba 为 0.6.0 或更高版本。请在电脑上更新后重试</string>
     <string name="outcome_paired">手机已与电脑配对</string>
     <string name="outcome_paired_without_finger">手机已配对，但由于没有录入指纹，解锁时不会验证指纹</string>
     <string name="outcome_not_a_code">这不是 Zoba 的二维码</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">中转手机有响应</string>
     <string name="outcome_host_unreachable">中转手机没有响应。请检查它是否已开启，以及两部手机的 VPN 是否都已打开</string>
     <string name="outcome_host_pair_again">这部手机尚未与中转手机配对，请重新配对</string>
-    <string name="outcome_finger_needed">在外面解锁需要指纹。请在手机上添加指纹，回家后重新与电脑配对</string>
+    <string name="outcome_finger_needed">在外面进行此操作需要指纹。请在手机上添加指纹，回家后重新与电脑配对</string>
     <string name="outcome_found">点按您要添加的电脑</string>
     <string name="outcome_nothing_found">没有电脑响应。请检查电脑是否已开机并在此网络中，或用二维码配对</string>
     <string name="outcome_fingers_changed">这部手机上的指纹已更改。为了安全，请重新与电脑配对</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">不在家里的 Wi-Fi</string>
     <string name="widget_failed">未发送</string>
     <string name="widget_open_app">请打开应用</string>
+
+    <string name="tile">快捷设置中的按钮</string>
+    <string name="tile_hint">在 Wi-Fi 按钮旁边，任何屏幕都能用</string>
+    <string name="tile_what">从屏幕顶部向下滑动即可找到。它和应用里的大按钮一样，可以让电脑开机并解锁。</string>
+    <string name="tile_which_pc">这个按钮用于哪台电脑？</string>
+    <string name="tile_add">添加按钮</string>
+    <string name="tile_added">按钮已在快捷设置中。</string>
+    <string name="tile_by_hand">向下滑动两次，点按铅笔图标，然后把“%1$s”拖到其他按钮旁边。</string>
 </resources>

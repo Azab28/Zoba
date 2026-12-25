@@ -3,6 +3,12 @@
     <string name="wake">Ligar</string>
     <string name="unlock">Desbloquear</string>
     <string name="wake_and_unlock">Ligar e desbloquear</string>
+    <string name="lock">Bloquear</string>
+    <string name="sleep">Suspender</string>
+    <string name="shut_down">Desligar</string>
+    <string name="sleep_question">Suspender %1$s?</string>
+    <string name="shut_down_question">Desligar %1$s?</string>
+    <string name="shut_down_detail">Tudo o que estiver aberto nele será fechado, e o trabalho que não foi salvo será perdido.</string>
     <string name="pc_fallback_name">O computador</string>
     <string name="edit_pc">Editar este computador</string>
     <string name="status_idle">Toque para ligar o computador</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">Esperando o computador iniciar…</string>
     <string name="step_waiting_for_finger">Esperando sua impressão digital…</string>
     <string name="step_unlocking">Desbloqueando…</string>
+    <string name="step_locking">Bloqueando…</string>
+    <string name="step_sleeping">Suspendendo o computador…</string>
+    <string name="step_shutting_down">Desligando o computador…</string>
+    <string name="step_testing_signal">Enviando o sinal e esperando resposta…</string>
+    <string name="step_waiting_for_silence">Esperando o computador parar de responder…</string>
     <string name="step_downloading_scanner">Baixando o leitor de códigos do Google. Isso só acontece uma vez…</string>
     <string name="step_scanning">Lendo o código…</string>
     <string name="step_pairing">Pareando com o computador…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">Isso não é um endereço. Ele deve ser como home.example.com:47830 ou 100.64.0.7</string>
     <string name="host_try">Verificar a conexão</string>
     <string name="host_finger">Fora de casa, o desbloqueio sempre pede sua impressão digital.</string>
+    <string name="after_unlock">Depois de desbloquear de fora</string>
+    <string name="after_unlock_hint">Outro app pode então abrir sozinho, por exemplo o que você usa para controlar o computador.</string>
+    <string name="after_unlock_nothing">Não abrir nada</string>
+    <string name="after_unlock_choose">Escolha um app</string>
 
     <string name="wake_help">Ajuda para ligar</string>
     <string name="wake_help_detail">O que o Windows e a BIOS precisam, para cada placa-mãe</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">Depois, faça o teste</string>
     <string name="wake_help_light">Desligue o computador e espere meio minuto. Uma luz na porta de rede significa que ele ainda está atento. Então toque em “Ligar”.</string>
 
+    <string name="wake_test">Descubra o que está errado</string>
+    <string name="wake_test_hint">Deixe o computador ligado e conecte o celular ao Wi-Fi de casa. O Zoba no computador diz então se o sinal chega até ele.</string>
+    <string name="wake_test_signal">Testar o sinal</string>
+    <string name="wake_test_whole">O Zoba também pode testar tudo: ele suspende ou desliga o computador, envia o sinal e espera que ele volte.</string>
+    <string name="wake_test_sleep">Suspenso</string>
+    <string name="wake_test_off">Desligado</string>
+    <string name="outcome_signal_heard">O sinal chega ao computador, então a rede está boa. Se mesmo assim ele não iniciar, confira as configurações abaixo</string>
+    <string name="outcome_signal_over_wifi">O sinal chega ao computador, mas pelo Wi-Fi. A maioria dos computadores só liga por cabo de rede</string>
+    <string name="outcome_signal_other_card">O celular conhece outra placa de rede, não a que o computador usa agora. Pareie-o de novo com o computador</string>
+    <string name="outcome_signal_lost">O computador está ligado, mas o sinal não chega até ele. Conecte-o ao roteador com um cabo e não use uma rede de convidados</string>
+    <string name="outcome_stays_on">O computador ainda está ligado. Olhe a tela dele: algo pode estar impedindo</string>
+    <string name="outcome_came_back">Funciona. O sinal ligou o computador de novo</string>
+    <string name="outcome_did_not_come_back">O sinal não ligou o computador de novo. Ligue-o com a mão e confira as configurações abaixo</string>
+
     <string name="outcome_wake_sent">Sinal enviado. O computador deve iniciar agora</string>
     <string name="outcome_wake_sent_here">O sinal foi enviado só por este Wi-Fi, porque o host não responde</string>
     <string name="outcome_wake_failed">O sinal não foi enviado. Verifique o Wi-Fi e tente de novo</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">O Windows recusou a senha salva. Salve a nova no Zoba, no computador</string>
     <string name="outcome_windows_refused">O Windows recusou a entrada. Desta vez, desbloqueie o computador manualmente</string>
     <string name="outcome_timed_out">A tela de bloqueio não respondeu. Tente de novo</string>
+    <string name="outcome_locked">Bloqueado</string>
+    <string name="outcome_asleep">O computador está sendo suspenso</string>
+    <string name="outcome_shut_down">O computador está desligando</string>
+    <string name="outcome_windows_did_not">O Windows não fez isso. O Visualizador de Eventos do computador diz o motivo, em Aplicativo</string>
+    <string name="outcome_update_pc">Para isso, o computador precisa do Zoba 0.6.0 ou mais recente. Atualize-o lá e tente de novo</string>
     <string name="outcome_paired">O celular está pareado com o computador</string>
     <string name="outcome_paired_without_finger">O celular está pareado, mas vai desbloquear sem impressão digital porque não há nenhuma cadastrada nele</string>
     <string name="outcome_not_a_code">Este código não é do Zoba</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">O host responde</string>
     <string name="outcome_host_unreachable">O host não responde. Verifique se ele está ligado e se a VPN está ativa nos dois celulares</string>
     <string name="outcome_host_pair_again">Este celular não está pareado com o host. Pareie-o de novo</string>
-    <string name="outcome_finger_needed">Fora de casa, é preciso uma impressão digital para desbloquear. Adicione uma ao celular e pareie-o de novo com o computador quando estiver em casa</string>
+    <string name="outcome_finger_needed">Fora de casa, isso precisa de uma impressão digital. Adicione uma ao celular e pareie-o de novo com o computador quando estiver em casa</string>
     <string name="outcome_found">Toque no computador que você quer adicionar</string>
     <string name="outcome_nothing_found">Nenhum computador respondeu. Verifique se ele está ligado e nesta rede, ou pareie com o código dele</string>
     <string name="outcome_fingers_changed">As impressões digitais deste celular mudaram. Por segurança, pareie-o de novo com o computador</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">Fora do Wi-Fi de casa</string>
     <string name="widget_failed">Não enviado</string>
     <string name="widget_open_app">Abra o app</string>
+
+    <string name="tile">Botão nas configurações rápidas</string>
+    <string name="tile_hint">Ao lado do botão de Wi-Fi, em qualquer tela</string>
+    <string name="tile_what">Deslize do topo da tela para encontrá-lo. Ele liga o computador e o desbloqueia, como o botão grande do app.</string>
+    <string name="tile_which_pc">Para qual computador é este botão?</string>
+    <string name="tile_add">Adicionar o botão</string>
+    <string name="tile_added">O botão já está nas configurações rápidas.</string>
+    <string name="tile_by_hand">Deslize para baixo duas vezes, toque no lápis e arraste “%1$s” para junto dos outros botões.</string>
 </resources>

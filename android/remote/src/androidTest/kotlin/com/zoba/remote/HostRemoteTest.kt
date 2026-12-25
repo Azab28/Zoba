@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.zoba.core.PairingCode
 import com.zoba.core.PcRefusedException
+import com.zoba.core.PcRequest
 import com.zoba.core.UnlockKey
 import com.zoba.core.UnlockOutcome
 import com.zoba.home.LocalNetworkPermission
@@ -18,6 +19,7 @@ import com.zoba.remote.net.PcConnector
 import com.zoba.remote.unlock.Pairing
 import com.zoba.remote.unlock.PcRemote
 import com.zoba.remote.unlock.PcStatus
+import com.zoba.remote.unlock.PowerAction
 import java.security.KeyPairGenerator
 import java.security.Signature
 import java.security.spec.ECGenParameterSpec
@@ -71,7 +73,10 @@ class HostRemoteTest {
             assertEquals("The host sends it.", Outcome.WAKE_SENT, remote.wake())
             if (paired == Outcome.PAIRED_WITHOUT_FINGER) {
                 assertEquals("A tap is not enough from outside.", Outcome.FINGER_NEEDED, remote.unlock(wakeFirst = false) {})
+                assertEquals("Nor for this.", Outcome.FINGER_NEEDED, remote.tell(PowerAction.SHUT_DOWN) {})
             }
+            assertEquals("Locking needs no finger, and it is locked already.", Outcome.LOCKED, remote.tell(PowerAction.LOCK) {})
+            assertTrue(remote.isAway)
             assertEquals("The host's address is not the computer's.", atHome, pcs.load(id)!!.link!!.host)
 
             withContext(Dispatchers.IO) { unlockWithMadeUpFinger(home, outside, PairingCode.parse(otherCode!!)!!) }
@@ -91,7 +96,7 @@ class HostRemoteTest {
             val nonce = it.hello(phoneId).nonce
             val signature = Signature.getInstance("SHA256withECDSA").run {
                 initSign((if (key == UnlockKey.FINGER) finger else tap).private)
-                update(it.textToSign(phoneId, key, nonce))
+                update(it.textToSign(PcRequest.UNLOCK, phoneId, key, nonce))
                 sign()
             }
             it.unlock(key, signature)

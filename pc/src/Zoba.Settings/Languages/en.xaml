@@ -75,6 +75,9 @@
     <s:String x:Key="ActionUnlockWithTap">Unlock without a fingerprint</s:String>
     <s:String x:Key="ActionUnlockFromOutside">Unlock from outside, with a fingerprint</s:String>
     <s:String x:Key="ActionUnlockTest">Unlock test</s:String>
+    <s:String x:Key="ActionLock">Lock</s:String>
+    <s:String x:Key="ActionSleep">Sleep</s:String>
+    <s:String x:Key="ActionShutDown">Shut down</s:String>
     <s:String x:Key="ActionPhonePaired">Phone paired</s:String>
     <s:String x:Key="ActionPhoneRemoved">Phone removed</s:String>
     <s:String x:Key="ActionPasswordSaved">Password saved</s:String>

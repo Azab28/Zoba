@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -89,9 +90,31 @@ private fun PairedHost(host: HostLink, model: MainViewModel) {
         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
     ) { Text(stringResource(if (typed.trim() == host.typed) R.string.host_try else R.string.save)) }
     Paragraph(R.string.host_finger)
+    AfterUnlock(host, model)
     PairHostButton(model)
     TextButton(onClick = model::removeHost, enabled = model.step == null, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.host_remove), color = MaterialTheme.colorScheme.error)
+    }
+}
+
+/** Somebody who unlocks a computer from outside wants to use it from there, and another app does that. */
+@Composable
+private fun AfterUnlock(host: HostLink, model: MainViewModel) {
+    val packages = LocalContext.current.packageManager
+    val name = remember(host.opens) { InstalledApp.find(packages, host.opens)?.name }
+    var isChoosing by remember { mutableStateOf(false) }
+    Text(stringResource(R.string.after_unlock), style = MaterialTheme.typography.titleMedium)
+    Text(
+        stringResource(R.string.after_unlock_hint),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FilledTonalButton(onClick = { isChoosing = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        Text(name ?: stringResource(R.string.after_unlock_nothing))
+    }
+    if (isChoosing) AppDialog(onDismiss = { isChoosing = false }) {
+        model.chooseApp(it)
+        isChoosing = false
     }
 }
 

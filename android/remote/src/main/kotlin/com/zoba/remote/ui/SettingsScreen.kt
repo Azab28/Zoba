@@ -27,6 +27,9 @@ fun SettingsScreen(model: MainViewModel) {
             SettingRow(stringResource(R.string.add_pc), stringResource(R.string.add_pc_hint)) { model.go(Screen.ADD) }
         }
         SettingRow(stringResource(R.string.host), model.host?.name ?: stringResource(R.string.host_hint)) { model.go(Screen.HOST) }
+        if (model.pcs.any { it.link != null }) {
+            SettingRow(stringResource(R.string.tile), stringResource(R.string.tile_hint)) { model.go(Screen.TILE) }
+        }
         LookRow { model.go(Screen.LOOK) }
         LanguageRow()
         SettingRow(stringResource(R.string.wake_help), stringResource(R.string.wake_help_detail)) { model.go(Screen.WAKE_HELP) }

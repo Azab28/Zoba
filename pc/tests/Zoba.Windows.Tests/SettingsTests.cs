@@ -3,6 +3,8 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -123,6 +125,35 @@ public class SettingsTests
         Texts.Use(Texts.Languages.Single(language => language.Code == "ja"));
         Assert.Equal("ja", window.Language.IetfLanguageTag);
         window.Close();
+        return Task.CompletedTask;
+    });
+
+    /// <summary>In the Arabic window, "Pixel 9" once read "9 Pixel".</summary>
+    [Theory]
+    [InlineData("Pixel 9", "{0}")]
+    [InlineData("Pixel 9", "{0} اتربط")]
+    [InlineData("MSI PRO B660-A DDR4", "الماذر بورد عندك {0}، اعمل Restart")]
+    [InlineData(@"DEMO-PC\Demo 2", "متسجل لحساب {0}")]
+    public Task Names_keep_their_order_in_every_direction(string name, string sentence) => OnWindowThread(() =>
+    {
+        foreach (var language in Texts.Languages)
+        {
+            Texts.Use(language);
+            var window = new MainWindow(new MainViewModel(new DemoService(), new DemoComputer(), new DemoUpdates()));
+            var text = new TextBlock { Text = string.Format(sentence, name), FlowDirection = window.FlowDirection, Language = window.Language };
+            window.Close();
+            text.Measure(new Size(2000, 100));
+            text.Arrange(new Rect(0, 0, 2000, 100));
+
+            var letters = new List<(double X, char Letter)>();
+            for (var at = text.ContentStart; at.CompareTo(text.ContentEnd) < 0; at = at.GetPositionAtOffset(1))
+                if (at.GetPointerContext(LogicalDirection.Forward) == TextPointerContext.Text)
+                    letters.Add((at.GetCharacterRect(LogicalDirection.Forward).X, at.GetTextInRun(LogicalDirection.Forward)[0]));
+            // A right-to-left text is drawn mirrored, so there the first place is the one on the right.
+            var isMirrored = window.FlowDirection == FlowDirection.RightToLeft;
+            var seen = new string([.. letters.OrderBy(letter => isMirrored ? -letter.X : letter.X).Select(letter => letter.Letter)]);
+            Assert.True(seen.Contains(name), $"{language.Code}: {name} looks like {seen}");
+        }
         return Task.CompletedTask;
     });
 

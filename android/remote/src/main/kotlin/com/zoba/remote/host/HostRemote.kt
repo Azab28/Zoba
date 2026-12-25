@@ -53,7 +53,7 @@ class HostRemote(context: Context) {
             }
             HostLink(
                 paired.host.name.ifBlank { code.name }, code.pin, code.port, paired.phoneId, tag,
-                paired.host.addresses.ifEmpty { code.addresses }, before?.typed.orEmpty(),
+                paired.host.addresses.ifEmpty { code.addresses }, before?.typed.orEmpty(), old?.opens.orEmpty(),
             )
         } catch (e: Exception) {
             keys.delete()

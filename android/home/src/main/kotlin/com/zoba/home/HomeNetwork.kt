@@ -28,6 +28,9 @@ class HomeNetwork private constructor(val network: Network, val address: Inet4Ad
     /** Reaches everyone on this network. The subnet address is what routers handle best. */
     val broadcast: InetAddress get() = Ipv4Broadcast.of(address, prefixLength)
 
+    /** Where the wake signal goes: a computer that is off has no address. The global one covers odd subnet masks. */
+    val everyone: Set<InetAddress> get() = setOf(broadcast, InetAddress.getByName("255.255.255.255"))
+
     /** Everyone else who may be on it. */
     val neighbours: List<InetAddress> get() = Ipv4Broadcast.neighbours(address, prefixLength)
 

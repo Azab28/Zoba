@@ -3,6 +3,12 @@
     <string name="wake">شغّل</string>
     <string name="unlock">افتح</string>
     <string name="wake_and_unlock">شغّل وافتح</string>
+    <string name="lock">اقفل الشاشة</string>
+    <string name="sleep">نيّمه</string>
+    <string name="shut_down">اطفيه</string>
+    <string name="sleep_question">تنيّم %1$s؟</string>
+    <string name="shut_down_question">تطفي %1$s؟</string>
+    <string name="shut_down_detail">كل البرامج المفتوحة عليه هتتقفل، والشغل اللي مش محفوظ هيضيع.</string>
     <string name="pc_fallback_name">الكمبيوتر</string>
     <string name="edit_pc">تعديل بيانات الكمبيوتر</string>
     <string name="status_idle">دوس عشان تشغّل الكمبيوتر</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">مستني الكمبيوتر يقوم…</string>
     <string name="step_waiting_for_finger">مستني بصمتك…</string>
     <string name="step_unlocking">بيفتح القفل…</string>
+    <string name="step_locking">بيقفل الشاشة…</string>
+    <string name="step_sleeping">بينيّم الكمبيوتر…</string>
+    <string name="step_shutting_down">بيطفي الكمبيوتر…</string>
+    <string name="step_testing_signal">بيبعت الإشارة ومستني رد…</string>
+    <string name="step_waiting_for_silence">مستني الكمبيوتر يبطّل يرد…</string>
     <string name="step_downloading_scanner">بينزّل قارئ الكود من Google، ودي بتحصل أول مرة بس…</string>
     <string name="step_scanning">بيقرا الكود…</string>
     <string name="step_pairing">بيربط التلفون بالكمبيوتر…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">ده مش عنوان. لازم يبقى زي home.example.com:47830 أو 100.64.0.7</string>
     <string name="host_try">اختبر الاتصال</string>
     <string name="host_finger">من بره البيت، الفتح لازم يطلب بصمتك دايمًا.</string>
+    <string name="after_unlock">بعد الفتح من بره البيت</string>
+    <string name="after_unlock_hint">ممكن ابلكيشن تاني يفتح لوحده، زي اللي بتتحكم بيه في الكمبيوتر.</string>
+    <string name="after_unlock_nothing">ما تفتحش حاجة</string>
+    <string name="after_unlock_choose">اختار ابلكيشن</string>
 
     <string name="wake_help">لو الكمبيوتر ما بيقومش</string>
     <string name="wake_help_detail">اللي محتاجه ويندوز والـ BIOS، حسب الماذر بورد</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">وبعدها جرّب</string>
     <string name="wake_help_light">اقفل الكمبيوتر واستنى نص دقيقة. لو فيه لمبة منوّرة عند كابل النت، يبقى لسه سامع. وبعدها دوس «شغّل».</string>
 
+    <string name="wake_test">اعرف المشكلة فين</string>
+    <string name="wake_test_hint">سيب الكمبيوتر شغال، ووصّل التلفون بـ Wi-Fi البيت. بعدها Zoba اللي على الكمبيوتر هيقول الإشارة وصلته ولا لأ.</string>
+    <string name="wake_test_signal">اختبر الإشارة</string>
+    <string name="wake_test_whole">وممكن Zoba يجرّب كله لوحده: ينيّم الكمبيوتر أو يطفيه، ويبعت الإشارة، ويستناه يقوم.</string>
+    <string name="wake_test_sleep">جرّب من النوم</string>
+    <string name="wake_test_off">جرّب من الإطفاء</string>
+    <string name="outcome_signal_heard">الإشارة بتوصل للكمبيوتر، يعني الشبكة سليمة. لو برضه مش بيقوم، راجع الإعدادات اللي تحت</string>
+    <string name="outcome_signal_over_wifi">الإشارة بتوصل للكمبيوتر بس عن طريق الـ Wi-Fi. أغلب الأجهزة مش بتقوم غير بكابل نت</string>
+    <string name="outcome_signal_other_card">التلفون عنده عنوان كارت نت غير اللي الكمبيوتر شغال بيه دلوقتي. اربطه بالكمبيوتر من تاني</string>
+    <string name="outcome_signal_lost">الكمبيوتر شغال بس الإشارة مش بتوصله. وصّله بالراوتر بكابل، وما تستخدمش شبكة الضيوف</string>
+    <string name="outcome_stays_on">الكمبيوتر لسه شغال. بص على شاشته، ممكن فيه حاجة ماسكاه</string>
+    <string name="outcome_came_back">تمام، الإشارة شغّلت الكمبيوتر تاني</string>
+    <string name="outcome_did_not_come_back">الإشارة ما شغّلتش الكمبيوتر. شغّله بإيدك، وراجع الإعدادات اللي تحت</string>
+
     <string name="outcome_wake_sent">الإشارة اتبعتت، والكمبيوتر المفروض يقوم دلوقتي</string>
     <string name="outcome_wake_sent_here">الإشارة اتبعتت على الـ Wi-Fi ده بس، لأن الهوست مش بيرد</string>
     <string name="outcome_wake_failed">الإشارة ما اتبعتتش. اتأكد من الـ Wi-Fi وجرب تاني</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">ويندوز رفض الباسورد المحفوظ. احفظ الباسورد الجديد من برنامج Zoba على الكمبيوتر</string>
     <string name="outcome_windows_refused">ويندوز رفض الدخول. افتح الكمبيوتر بإيدك المرة دي</string>
     <string name="outcome_timed_out">شاشة القفل ما ردتش. جرب تاني</string>
+    <string name="outcome_locked">الشاشة اتقفلت</string>
+    <string name="outcome_asleep">الكمبيوتر بينام</string>
+    <string name="outcome_shut_down">الكمبيوتر بيطفي</string>
+    <string name="outcome_windows_did_not">ويندوز ما نفّذش الطلب. السبب موجود في Event Viewer على الكمبيوتر، تحت Application</string>
+    <string name="outcome_update_pc">ده محتاج Zoba 0.6.0 أو أحدث على الكمبيوتر. حدّثه هناك وجرب تاني</string>
     <string name="outcome_paired">التلفون اتربط بالكمبيوتر</string>
     <string name="outcome_paired_without_finger">التلفون اتربط، بس الفتح هيبقى من غير بصمة عشان مفيش بصمة متسجلة عليه</string>
     <string name="outcome_not_a_code">الكود ده مش بتاع Zoba</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">الهوست شغال وبيرد</string>
     <string name="outcome_host_unreachable">الهوست مش بيرد. اتأكد إنه شغال، وإن الـ VPN شغال على التلفونين</string>
     <string name="outcome_host_pair_again">التلفون ده مش مربوط بالهوست. اربطه تاني</string>
-    <string name="outcome_finger_needed">من بره البيت، الفتح محتاج بصمة. ضيف بصمة على التلفون، واربط الكمبيوتر تاني لما ترجع البيت</string>
+    <string name="outcome_finger_needed">من بره البيت، ده محتاج بصمة. ضيف بصمة على التلفون، واربط الكمبيوتر تاني لما ترجع البيت</string>
     <string name="outcome_found">دوس على الكمبيوتر اللي عايز تضيفه</string>
     <string name="outcome_nothing_found">مفيش كمبيوتر رد. اتأكد إنه شغال وعلى نفس الشبكة، أو اربطه بالكود</string>
     <string name="outcome_fingers_changed">البصمات المسجلة على التلفون اتغيرت. اربطه بالكمبيوتر من تاني عشان الأمان</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">مش على Wi-Fi البيت</string>
     <string name="widget_failed">ما اتبعتتش</string>
     <string name="widget_open_app">افتح الابلكيشن</string>
+
+    <string name="tile">زرار في الإعدادات السريعة</string>
+    <string name="tile_hint">جنب زرار الـ Wi-Fi، ومن أي شاشة</string>
+    <string name="tile_what">اسحب من فوق الشاشة لتحت وهتلاقيه. بيشغّل الكمبيوتر ويفتحه، زي الزرار الكبير اللي في الابلكيشن.</string>
+    <string name="tile_which_pc">الزرار ده لأنهي كمبيوتر؟</string>
+    <string name="tile_add">ضيف الزرار</string>
+    <string name="tile_added">الزرار بقى في الإعدادات السريعة.</string>
+    <string name="tile_by_hand">اسحب لتحت مرتين، ودوس على القلم، واسحب «%1$s» جنب الزراير التانية.</string>
 </resources>

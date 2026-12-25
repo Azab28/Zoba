@@ -1,11 +1,12 @@
 # Zoba PC
 
-Unlocks the Windows lock screen when a paired phone asks for it. Requests come from the local network only.
+Unlocks the Windows lock screen when a paired phone asks for it, and locks the computer, puts it to sleep or shuts it down. Requests
+come from the local network only.
 
 | Part | What it does |
 |---|---|
 | `src/Zoba.Settings` | The window, `ZobaSettings.exe`: saves the password, pairs and removes phones, helps with Wake-on-LAN, and shows the latest requests. With `--updates` it only looks for a new version, which Windows starts at every sign-in |
-| `src/Zoba.Service` | The Windows service `ZobaPc`. It answers phones, keeps the password encrypted, and hands it over once for each request |
+| `src/Zoba.Service` | The Windows service `ZobaPc`. It answers phones, keeps the password encrypted, and hands it over once for each request. It also has Windows lock, sleep and shut down, and says when the wake signal reaches the computer |
 | `provider` | A DLL that the sign-in screen loads (a credential provider). It shows nothing until there is a request |
 | `src/Zoba.Cli` | `zoba.exe` does the same as the window from a command line, as an administrator |
 | `src/Zoba.Core` | The logic and the messages that the parts share |
@@ -50,8 +51,9 @@ left. Run it as an administrator on a computer that nobody needs, such as Window
 - Everything is inside TLS. The phone knows the computer by the fingerprint of its key, which was in the pairing code.
 - A phone has two keys in the Android Keystore. One works only after a fingerprint, the other after a tap. The computer has the
   public halves only.
-- Every unlock is a signature over a new random number from the computer.
-- A request that came through Zoba Host is signed as one from outside. The computer accepts that only from the fingerprint key.
+- Every request is a signature over what it asks for and a new random number from the computer. It works once, and for nothing else.
+- A request that came through Zoba Host is signed as one from outside. The computer accepts that only from the fingerprint key,
+  except to lock.
 - A pairing code works once and for 3 minutes, and stops after 5 wrong tries.
 - A phone that is removed is out at once, even in the middle of a request.
 
@@ -70,4 +72,6 @@ On a virtual machine first. Turn off Hyper-V's enhanced session, because it has 
 | 7 | Open anything as administrator | The question from Windows (UAC) looks as always |
 | 8 | Start in Safe Mode | Signing in by hand works |
 | 9 | Remove the phone, and unlock from it | It is refused |
-| 10 | Uninstall | No service, files, registry keys, firewall rules or shortcut are left |
+| 10 | Lock from the phone, at the computer itself and over Remote Desktop | The screen locks in a few seconds |
+| 11 | Put it to sleep and shut it down from the phone, and turn it on again | It does both, and answers the phone afterwards |
+| 12 | Uninstall | No service, files, registry keys, firewall rules or shortcut are left |

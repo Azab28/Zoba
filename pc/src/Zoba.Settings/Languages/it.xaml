@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">Sblocco senza impronta</s:String>
     <s:String x:Key="ActionUnlockFromOutside">Sblocco da fuori, con impronta</s:String>
     <s:String x:Key="ActionUnlockTest">Prova di sblocco</s:String>
+    <s:String x:Key="ActionLock">Blocco</s:String>
+    <s:String x:Key="ActionSleep">Sospensione</s:String>
+    <s:String x:Key="ActionShutDown">Spegnimento</s:String>
     <s:String x:Key="ActionPhonePaired">Telefono associato</s:String>
     <s:String x:Key="ActionPhoneRemoved">Telefono rimosso</s:String>
     <s:String x:Key="ActionPasswordSaved">Password salvata</s:String>

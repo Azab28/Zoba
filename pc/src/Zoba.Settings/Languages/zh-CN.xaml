@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">无指纹解锁</s:String>
     <s:String x:Key="ActionUnlockFromOutside">从外面用指纹解锁</s:String>
     <s:String x:Key="ActionUnlockTest">解锁测试</s:String>
+    <s:String x:Key="ActionLock">锁定</s:String>
+    <s:String x:Key="ActionSleep">睡眠</s:String>
+    <s:String x:Key="ActionShutDown">关机</s:String>
     <s:String x:Key="ActionPhonePaired">手机已配对</s:String>
     <s:String x:Key="ActionPhoneRemoved">手机已移除</s:String>
     <s:String x:Key="ActionPasswordSaved">密码已保存</s:String>

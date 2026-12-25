@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">فتح من غير بصمة</s:String>
     <s:String x:Key="ActionUnlockFromOutside">فتح من بره البيت بالبصمة</s:String>
     <s:String x:Key="ActionUnlockTest">تجربة فتح</s:String>
+    <s:String x:Key="ActionLock">قفل الشاشة</s:String>
+    <s:String x:Key="ActionSleep">تنويم</s:String>
+    <s:String x:Key="ActionShutDown">إطفاء</s:String>
     <s:String x:Key="ActionPhonePaired">ربط تلفون</s:String>
     <s:String x:Key="ActionPhoneRemoved">إلغاء تلفون</s:String>
     <s:String x:Key="ActionPasswordSaved">حفظ الباسورد</s:String>

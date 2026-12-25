@@ -3,6 +3,7 @@ package com.zoba.remote
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.service.quicksettings.TileService
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
 
     private fun showWanted(intent: Intent) {
         intent.getStringExtra(EXTRA_PC)?.let(model::show)
+        if (intent.action == TileService.ACTION_QS_TILE_PREFERENCES && model.screen != Screen.TILE) model.go(Screen.TILE)
     }
 
     companion object {

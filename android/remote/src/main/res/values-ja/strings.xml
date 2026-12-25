@@ -3,6 +3,12 @@
     <string name="wake">電源を入れる</string>
     <string name="unlock">ロックを解除</string>
     <string name="wake_and_unlock">電源を入れてロックを解除</string>
+    <string name="lock">ロック</string>
+    <string name="sleep">スリープ</string>
+    <string name="shut_down">シャットダウン</string>
+    <string name="sleep_question">%1$s をスリープにしますか？</string>
+    <string name="shut_down_question">%1$s をシャットダウンしますか？</string>
+    <string name="shut_down_detail">開いているものはすべて閉じられ、保存していない作業は失われます。</string>
     <string name="pc_fallback_name">パソコン</string>
     <string name="edit_pc">このパソコンを編集</string>
     <string name="status_idle">タップするとパソコンの電源が入ります</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">パソコンの起動を待っています…</string>
     <string name="step_waiting_for_finger">指紋認証を待っています…</string>
     <string name="step_unlocking">ロックを解除しています…</string>
+    <string name="step_locking">ロックしています…</string>
+    <string name="step_sleeping">パソコンをスリープにしています…</string>
+    <string name="step_shutting_down">パソコンをシャットダウンしています…</string>
+    <string name="step_testing_signal">信号を送信し、応答を待っています…</string>
+    <string name="step_waiting_for_silence">パソコンが応答しなくなるのを待っています…</string>
     <string name="step_downloading_scanner">Google のコード スキャナーをダウンロードしています。初回のみです…</string>
     <string name="step_scanning">コードを読み取っています…</string>
     <string name="step_pairing">パソコンとペア設定しています…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">アドレスではありません。home.example.com:47830 や 100.64.0.7 のように入力してください</string>
     <string name="host_try">接続を確認</string>
     <string name="host_finger">外出先からのロック解除では、必ず指紋認証を求めます。</string>
+    <string name="after_unlock">外出先からロックを解除した後</string>
+    <string name="after_unlock_hint">パソコンを操作するアプリなど、別のアプリを自動で開けます。</string>
+    <string name="after_unlock_nothing">何も開かない</string>
+    <string name="after_unlock_choose">アプリを選択</string>
 
     <string name="wake_help">電源を入れるためのヘルプ</string>
     <string name="wake_help_detail">マザーボードごとに必要な Windows と BIOS の設定</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">最後に確認</string>
     <string name="wake_help_light">パソコンをシャットダウンして 30 秒待ちます。ネットワーク ポートのランプが点灯していれば、信号を待っています。「電源を入れる」をタップしてください。</string>
 
+    <string name="wake_test">原因を調べる</string>
+    <string name="wake_test_hint">パソコンの電源を入れたまま、スマホを家の Wi-Fi に接続してください。信号が届くかどうかを、パソコンの Zoba が知らせます。</string>
+    <string name="wake_test_signal">信号をテスト</string>
+    <string name="wake_test_whole">すべてをまとめて試すこともできます。Zoba がパソコンをスリープまたはシャットダウンし、信号を送って、戻るのを待ちます。</string>
+    <string name="wake_test_sleep">スリープから</string>
+    <string name="wake_test_off">電源オフから</string>
+    <string name="outcome_signal_heard">信号はパソコンに届いています。ネットワークは正常です。それでも起動しない場合は、下の設定を確認してください</string>
+    <string name="outcome_signal_over_wifi">信号はパソコンに届いていますが、Wi-Fi 経由です。ほとんどのパソコンは、ネットワーク ケーブル経由でしか起動できません</string>
+    <string name="outcome_signal_other_card">スマホが覚えているネットワーク カードは、パソコンが今使っているものと違います。もう一度パソコンとペア設定してください</string>
+    <string name="outcome_signal_lost">パソコンの電源は入っていますが、信号が届きません。ケーブルでルーターに接続し、ゲスト ネットワークは使わないでください</string>
+    <string name="outcome_stays_on">パソコンの電源がまだ入っています。何かが妨げているかもしれないので、画面を確認してください</string>
+    <string name="outcome_came_back">成功です。信号でパソコンがもう一度起動しました</string>
+    <string name="outcome_did_not_come_back">信号ではパソコンが起動しませんでした。手で電源を入れ、下の設定を確認してください</string>
+
     <string name="outcome_wake_sent">信号を送信しました。まもなくパソコンが起動します</string>
     <string name="outcome_wake_sent_here">ホストが応答しないため、この Wi-Fi にだけ信号を送信しました</string>
     <string name="outcome_wake_failed">信号を送信できませんでした。Wi-Fi を確認して、もう一度お試しください</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">保存されているパスワードを Windows が拒否しました。パソコンの Zoba で新しいパスワードを保存してください</string>
     <string name="outcome_windows_refused">Windows がサインインを拒否しました。今回はパソコンのロックを手で解除してください</string>
     <string name="outcome_timed_out">ロック画面が応答しませんでした。もう一度お試しください</string>
+    <string name="outcome_locked">ロックしました</string>
+    <string name="outcome_asleep">パソコンがスリープに入ります</string>
+    <string name="outcome_shut_down">パソコンをシャットダウンします</string>
+    <string name="outcome_windows_did_not">Windows が実行しませんでした。理由はパソコンのイベント ビューアーの「アプリケーション」にあります</string>
+    <string name="outcome_update_pc">パソコンに Zoba 0.6.0 以降が必要です。パソコンで更新して、もう一度お試しください</string>
     <string name="outcome_paired">スマホとパソコンをペア設定しました</string>
     <string name="outcome_paired_without_finger">ペア設定しましたが、スマホに指紋が登録されていないため、指紋なしでロックを解除します</string>
     <string name="outcome_not_a_code">Zoba のコードではありません</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">ホストが応答しました</string>
     <string name="outcome_host_unreachable">ホストが応答しません。ホストがオンで、両方のスマホで VPN がオンになっているか確認してください</string>
     <string name="outcome_host_pair_again">このスマホはホストとペア設定されていません。もう一度ペア設定してください</string>
-    <string name="outcome_finger_needed">外出先からのロック解除には指紋が必要です。スマホに指紋を追加し、家でパソコンともう一度ペア設定してください</string>
+    <string name="outcome_finger_needed">外出先からは、この操作に指紋が必要です。スマホに指紋を追加し、家でパソコンともう一度ペア設定してください</string>
     <string name="outcome_found">追加するパソコンをタップしてください</string>
     <string name="outcome_nothing_found">応答したパソコンはありません。電源が入っていてこのネットワークにあるか確認するか、コードでペア設定してください</string>
     <string name="outcome_fingers_changed">このスマホの指紋が変更されました。安全のため、パソコンともう一度ペア設定してください</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">家の Wi-Fi に未接続</string>
     <string name="widget_failed">未送信</string>
     <string name="widget_open_app">アプリを開く</string>
+
+    <string name="tile">クイック設定のボタン</string>
+    <string name="tile_hint">Wi-Fi ボタンの隣に、どの画面からでも</string>
+    <string name="tile_what">画面の上端から下にスワイプすると表示されます。アプリの大きなボタンと同じように、パソコンの電源を入れてロックを解除します。</string>
+    <string name="tile_which_pc">どのパソコンのボタンですか？</string>
+    <string name="tile_add">ボタンを追加</string>
+    <string name="tile_added">ボタンをクイック設定に追加しました。</string>
+    <string name="tile_by_hand">下に 2 回スワイプし、鉛筆をタップして、「%1$s」をほかのボタンのところへドラッグします。</string>
 </resources>

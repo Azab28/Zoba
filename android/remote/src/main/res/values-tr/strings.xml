@@ -3,6 +3,12 @@
     <string name="wake">Başlat</string>
     <string name="unlock">Kilidi aç</string>
     <string name="wake_and_unlock">Başlat ve kilidi aç</string>
+    <string name="lock">Kilitle</string>
+    <string name="sleep">Uyku</string>
+    <string name="shut_down">Kapat</string>
+    <string name="sleep_question">%1$s uyku moduna alınsın mı?</string>
+    <string name="shut_down_question">%1$s kapatılsın mı?</string>
+    <string name="shut_down_detail">Üzerinde açık olan her şey kapanır ve kaydedilmemiş çalışmalar kaybolur.</string>
     <string name="pc_fallback_name">Bilgisayar</string>
     <string name="edit_pc">Bu bilgisayarı düzenle</string>
     <string name="status_idle">Bilgisayarı başlatmak için dokunun</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">Bilgisayarın başlaması bekleniyor…</string>
     <string name="step_waiting_for_finger">Parmak iziniz bekleniyor…</string>
     <string name="step_unlocking">Kilit açılıyor…</string>
+    <string name="step_locking">Kilitleniyor…</string>
+    <string name="step_sleeping">Bilgisayar uyku moduna alınıyor…</string>
+    <string name="step_shutting_down">Bilgisayar kapatılıyor…</string>
+    <string name="step_testing_signal">Sinyal gönderiliyor, yanıt bekleniyor…</string>
+    <string name="step_waiting_for_silence">Bilgisayarın yanıt vermeyi bırakması bekleniyor…</string>
     <string name="step_downloading_scanner">Kod tarayıcı Google’dan indiriliyor. Bu yalnızca bir kez olur…</string>
     <string name="step_scanning">Kod okunuyor…</string>
     <string name="step_pairing">Bilgisayarla eşleniyor…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">Bu bir adres değil. Şuna benzemeli: home.example.com:47830 veya 100.64.0.7</string>
     <string name="host_try">Bağlantıyı denetle</string>
     <string name="host_finger">Ev dışından kilit açarken her zaman parmak iziniz istenir.</string>
+    <string name="after_unlock">Dışarıdan kilit açtıktan sonra</string>
+    <string name="after_unlock_hint">O zaman başka bir uygulama kendiliğinden açılabilir, örneğin bilgisayarı yönettiğiniz uygulama.</string>
+    <string name="after_unlock_nothing">Hiçbir şey açma</string>
+    <string name="after_unlock_choose">Bir uygulama seçin</string>
 
     <string name="wake_help">Başlatma yardımı</string>
     <string name="wake_help_detail">Her anakart için Windows ve BIOS’ta gerekenler</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">Sonra deneyin</string>
     <string name="wake_help_light">Bilgisayarı kapatıp yarım dakika bekleyin. Ağ girişinde bir ışık yanıyorsa hâlâ dinliyordur. Sonra “Başlat” düğmesine dokunun.</string>
 
+    <string name="wake_test">Sorunun nerede olduğunu bulun</string>
+    <string name="wake_test_hint">Bilgisayarı açık bırakın ve telefonu evdeki Wi-Fi’a bağlayın. Bilgisayardaki Zoba, sinyalin ulaşıp ulaşmadığını söyler.</string>
+    <string name="wake_test_signal">Sinyali test et</string>
+    <string name="wake_test_whole">Zoba hepsini de deneyebilir: Bilgisayarı uyku moduna alır veya kapatır, sinyali gönderir ve geri gelmesini bekler.</string>
+    <string name="wake_test_sleep">Uykudan</string>
+    <string name="wake_test_off">Kapalıyken</string>
+    <string name="outcome_signal_heard">Sinyal bilgisayara ulaşıyor, yani ağ sağlam. Yine de başlamıyorsa aşağıdaki ayarlara bakın</string>
+    <string name="outcome_signal_over_wifi">Sinyal bilgisayara ulaşıyor ama Wi-Fi üzerinden. Çoğu bilgisayar yalnızca ağ kablosuyla başlatılabilir</string>
+    <string name="outcome_signal_other_card">Telefonun bildiği ağ kartı, bilgisayarın şu an kullandığı kart değil. Telefonu bilgisayarla yeniden eşleyin</string>
+    <string name="outcome_signal_lost">Bilgisayar açık ama sinyal ona ulaşmıyor. Onu modeme kabloyla bağlayın ve misafir ağı kullanmayın</string>
+    <string name="outcome_stays_on">Bilgisayar hâlâ açık. Ekranına bakın, bir şey onu açık tutuyor olabilir</string>
+    <string name="outcome_came_back">Çalışıyor. Sinyal bilgisayarı yeniden açtı</string>
+    <string name="outcome_did_not_come_back">Sinyal bilgisayarı yeniden açmadı. Elle açın ve aşağıdaki ayarlara bakın</string>
+
     <string name="outcome_wake_sent">Sinyal gönderildi. Bilgisayar şimdi başlamalı</string>
     <string name="outcome_wake_sent_here">Host yanıt vermediği için sinyal yalnızca bu Wi-Fi üzerinden gönderildi</string>
     <string name="outcome_wake_failed">Sinyal gönderilemedi. Wi-Fi’ı kontrol edip tekrar deneyin</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows kayıtlı parolayı reddetti. Yenisini bilgisayardaki Zoba’da kaydedin</string>
     <string name="outcome_windows_refused">Windows oturum açmayı reddetti. Bu sefer bilgisayarın kilidini elle açın</string>
     <string name="outcome_timed_out">Kilit ekranı yanıt vermedi. Tekrar deneyin</string>
+    <string name="outcome_locked">Kilitlendi</string>
+    <string name="outcome_asleep">Bilgisayar uyku moduna geçiyor</string>
+    <string name="outcome_shut_down">Bilgisayar kapanıyor</string>
+    <string name="outcome_windows_did_not">Windows bunu yapmadı. Nedeni bilgisayardaki Olay Görüntüleyicisi’nde, Uygulama altında yazar</string>
+    <string name="outcome_update_pc">Bunun için bilgisayarda Zoba 0.6.0 veya daha yenisi gerekir. Orada güncelleyip tekrar deneyin</string>
     <string name="outcome_paired">Telefon bilgisayarla eşlendi</string>
     <string name="outcome_paired_without_finger">Telefon eşlendi, ancak kayıtlı parmak izi olmadığı için kilidi parmak izi istemeden açacak</string>
     <string name="outcome_not_a_code">Bu kod Zoba’ya ait değil</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">Host yanıt veriyor</string>
     <string name="outcome_host_unreachable">Host yanıt vermiyor. Açık olduğundan ve VPN’in iki telefonda da açık olduğundan emin olun</string>
     <string name="outcome_host_pair_again">Bu telefon host ile eşlenmemiş. Yeniden eşleyin</string>
-    <string name="outcome_finger_needed">Ev dışından kilit açmak için parmak izi gerekir. Telefona bir parmak izi ekleyin ve eve gelince bilgisayarla yeniden eşleyin</string>
+    <string name="outcome_finger_needed">Ev dışından bunun için parmak izi gerekir. Telefona bir parmak izi ekleyin ve eve gelince bilgisayarla yeniden eşleyin</string>
     <string name="outcome_found">Eklemek istediğiniz bilgisayara dokunun</string>
     <string name="outcome_nothing_found">Hiçbir bilgisayar yanıt vermedi. Açık ve bu ağda olduğundan emin olun veya koduyla eşleyin</string>
     <string name="outcome_fingers_changed">Bu telefondaki parmak izleri değişti. Güvenliğiniz için bilgisayarla yeniden eşleyin</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">Evdeki Wi-Fi’da değil</string>
     <string name="widget_failed">Gönderilemedi</string>
     <string name="widget_open_app">Uygulamayı açın</string>
+
+    <string name="tile">Hızlı ayarlarda düğme</string>
+    <string name="tile_hint">Wi-Fi düğmesinin yanında, her ekrandan</string>
+    <string name="tile_what">Bulmak için ekranın üstünden aşağı kaydırın. Uygulamadaki büyük düğme gibi bilgisayarı başlatır ve kilidini açar.</string>
+    <string name="tile_which_pc">Bu düğme hangi bilgisayar için?</string>
+    <string name="tile_add">Düğmeyi ekle</string>
+    <string name="tile_added">Düğme artık hızlı ayarlarda.</string>
+    <string name="tile_by_hand">İki kez aşağı kaydırın, kaleme dokunun ve “%1$s” düğmesini diğerlerinin yanına sürükleyin.</string>
 </resources>

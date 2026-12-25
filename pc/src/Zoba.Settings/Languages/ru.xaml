@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">Разблокировка без отпечатка</s:String>
     <s:String x:Key="ActionUnlockFromOutside">Разблокировка вне дома, отпечатком</s:String>
     <s:String x:Key="ActionUnlockTest">Проверка разблокировки</s:String>
+    <s:String x:Key="ActionLock">Блокировка</s:String>
+    <s:String x:Key="ActionSleep">Спящий режим</s:String>
+    <s:String x:Key="ActionShutDown">Выключение</s:String>
     <s:String x:Key="ActionPhonePaired">Телефон привязан</s:String>
     <s:String x:Key="ActionPhoneRemoved">Телефон удалён</s:String>
     <s:String x:Key="ActionPasswordSaved">Пароль сохранён</s:String>

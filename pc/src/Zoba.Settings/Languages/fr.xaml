@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">Déverrouillage sans empreinte</s:String>
     <s:String x:Key="ActionUnlockFromOutside">Déverrouillage de l’extérieur, par empreinte</s:String>
     <s:String x:Key="ActionUnlockTest">Test de déverrouillage</s:String>
+    <s:String x:Key="ActionLock">Verrouillage</s:String>
+    <s:String x:Key="ActionSleep">Mise en veille</s:String>
+    <s:String x:Key="ActionShutDown">Arrêt</s:String>
     <s:String x:Key="ActionPhonePaired">Téléphone associé</s:String>
     <s:String x:Key="ActionPhoneRemoved">Téléphone retiré</s:String>
     <s:String x:Key="ActionPasswordSaved">Mot de passe enregistré</s:String>

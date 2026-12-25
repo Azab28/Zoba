@@ -3,6 +3,12 @@
     <string name="wake">चालू करें</string>
     <string name="unlock">अनलॉक करें</string>
     <string name="wake_and_unlock">चालू और अनलॉक करें</string>
+    <string name="lock">लॉक करें</string>
+    <string name="sleep">स्लीप में डालें</string>
+    <string name="shut_down">शट डाउन करें</string>
+    <string name="sleep_question">%1$s को स्लीप में डालें?</string>
+    <string name="shut_down_question">%1$s को शट डाउन करें?</string>
+    <string name="shut_down_detail">उस पर खुला सब कुछ बंद हो जाएगा, और जो काम सेव नहीं है वह खो जाएगा।</string>
     <string name="pc_fallback_name">कंप्यूटर</string>
     <string name="edit_pc">इस कंप्यूटर में बदलाव करें</string>
     <string name="status_idle">कंप्यूटर चालू करने के लिए टैप करें</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">कंप्यूटर के चालू होने का इंतज़ार है…</string>
     <string name="step_waiting_for_finger">आपके फ़िंगरप्रिंट का इंतज़ार है…</string>
     <string name="step_unlocking">अनलॉक किया जा रहा है…</string>
+    <string name="step_locking">लॉक किया जा रहा है…</string>
+    <string name="step_sleeping">कंप्यूटर को स्लीप में डाला जा रहा है…</string>
+    <string name="step_shutting_down">कंप्यूटर शट डाउन किया जा रहा है…</string>
+    <string name="step_testing_signal">सिग्नल भेजा जा रहा है, जवाब का इंतज़ार है…</string>
+    <string name="step_waiting_for_silence">कंप्यूटर के जवाब देना बंद करने का इंतज़ार है…</string>
     <string name="step_downloading_scanner">Google से कोड स्कैनर डाउनलोड हो रहा है। ऐसा सिर्फ़ एक बार होता है…</string>
     <string name="step_scanning">कोड पढ़ा जा रहा है…</string>
     <string name="step_pairing">कंप्यूटर से पेयर किया जा रहा है…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">यह पता नहीं है। यह home.example.com:47830 या 100.64.0.7 जैसा होना चाहिए</string>
     <string name="host_try">कनेक्शन जाँचें</string>
     <string name="host_finger">घर के बाहर से अनलॉक करने पर हमेशा आपका फ़िंगरप्रिंट माँगा जाता है।</string>
+    <string name="after_unlock">बाहर से अनलॉक करने के बाद</string>
+    <string name="after_unlock_hint">तब कोई दूसरा ऐप अपने आप खुल सकता है, जैसे वह जिससे आप कंप्यूटर चलाते हैं।</string>
+    <string name="after_unlock_nothing">कुछ न खोलें</string>
+    <string name="after_unlock_choose">ऐप चुनें</string>
 
     <string name="wake_help">चालू करने में मदद</string>
     <string name="wake_help_detail">हर मदरबोर्ड के लिए Windows और BIOS में क्या चाहिए</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">फिर आज़माएँ</string>
     <string name="wake_help_light">कंप्यूटर को शट डाउन करें और आधा मिनट रुकें। अगर उसके नेटवर्क पोर्ट पर लाइट जल रही है, तो वह अब भी सुन रहा है। फिर “चालू करें” पर टैप करें।</string>
 
+    <string name="wake_test">पता करें कि दिक्कत कहाँ है</string>
+    <string name="wake_test_hint">कंप्यूटर चालू रहने दें और फ़ोन को घर के वाई-फ़ाई से कनेक्ट करें। फिर कंप्यूटर पर Zoba बताएगा कि सिग्नल पहुँचता है या नहीं।</string>
+    <string name="wake_test_signal">सिग्नल जाँचें</string>
+    <string name="wake_test_whole">Zoba पूरा तरीका भी आज़मा सकता है: वह कंप्यूटर को स्लीप में डालता है या शट डाउन करता है, सिग्नल भेजता है और उसके लौटने का इंतज़ार करता है।</string>
+    <string name="wake_test_sleep">स्लीप से</string>
+    <string name="wake_test_off">बंद से</string>
+    <string name="outcome_signal_heard">सिग्नल कंप्यूटर तक पहुँचता है, यानी नेटवर्क ठीक है। अगर वह फिर भी चालू न हो, तो नीचे की सेटिंग जाँचें</string>
+    <string name="outcome_signal_over_wifi">सिग्नल कंप्यूटर तक पहुँचता है, लेकिन वाई-फ़ाई से। ज़्यादातर कंप्यूटर सिर्फ़ नेटवर्क केबल से चालू होते हैं</string>
+    <string name="outcome_signal_other_card">फ़ोन के पास किसी दूसरे नेटवर्क कार्ड का पता है, न कि उसका जो कंप्यूटर अभी इस्तेमाल कर रहा है। इसे कंप्यूटर से दोबारा पेयर करें</string>
+    <string name="outcome_signal_lost">कंप्यूटर चालू है, लेकिन सिग्नल उस तक नहीं पहुँचता। उसे केबल से राउटर से जोड़ें और गेस्ट नेटवर्क इस्तेमाल न करें</string>
+    <string name="outcome_stays_on">कंप्यूटर अब भी चालू है। उसकी स्क्रीन देखें, शायद कोई चीज़ उसे रोक रही है</string>
+    <string name="outcome_came_back">यह काम करता है। सिग्नल ने कंप्यूटर को फिर चालू कर दिया</string>
+    <string name="outcome_did_not_come_back">सिग्नल से कंप्यूटर फिर चालू नहीं हुआ। उसे हाथ से चालू करें और नीचे की सेटिंग जाँचें</string>
+
     <string name="outcome_wake_sent">सिग्नल भेज दिया गया। कंप्यूटर अब चालू होना चाहिए</string>
     <string name="outcome_wake_sent_here">सिग्नल सिर्फ़ इस वाई-फ़ाई पर भेजा गया, क्योंकि होस्ट जवाब नहीं दे रहा</string>
     <string name="outcome_wake_failed">सिग्नल नहीं भेजा जा सका। वाई-फ़ाई देखें और फिर से कोशिश करें</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows ने सेव किया हुआ पासवर्ड ठुकरा दिया। नया पासवर्ड कंप्यूटर पर Zoba में सेव करें</string>
     <string name="outcome_windows_refused">Windows ने साइन इन नहीं होने दिया। इस बार कंप्यूटर को हाथ से अनलॉक करें</string>
     <string name="outcome_timed_out">लॉक स्क्रीन ने जवाब नहीं दिया। फिर से कोशिश करें</string>
+    <string name="outcome_locked">लॉक हो गया</string>
+    <string name="outcome_asleep">कंप्यूटर स्लीप में जा रहा है</string>
+    <string name="outcome_shut_down">कंप्यूटर शट डाउन हो रहा है</string>
+    <string name="outcome_windows_did_not">Windows ने यह नहीं किया। वजह कंप्यूटर के Event Viewer में, Application के नीचे है</string>
+    <string name="outcome_update_pc">इसके लिए कंप्यूटर पर Zoba 0.6.0 या नया चाहिए। उसे वहाँ अपडेट करें और फिर से कोशिश करें</string>
     <string name="outcome_paired">फ़ोन कंप्यूटर से पेयर हो गया</string>
     <string name="outcome_paired_without_finger">फ़ोन पेयर हो गया, लेकिन वह फ़िंगरप्रिंट के बिना अनलॉक करेगा क्योंकि उसमें कोई फ़िंगरप्रिंट नहीं है</string>
     <string name="outcome_not_a_code">यह कोड Zoba का नहीं है</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">होस्ट जवाब दे रहा है</string>
     <string name="outcome_host_unreachable">होस्ट जवाब नहीं दे रहा। देखें कि वह चालू है और दोनों फ़ोन पर VPN चालू है</string>
     <string name="outcome_host_pair_again">यह फ़ोन होस्ट से पेयर नहीं है। इसे दोबारा पेयर करें</string>
-    <string name="outcome_finger_needed">घर के बाहर से अनलॉक करने के लिए फ़िंगरप्रिंट ज़रूरी है। फ़ोन में फ़िंगरप्रिंट जोड़ें और घर पहुँचकर कंप्यूटर से दोबारा पेयर करें</string>
+    <string name="outcome_finger_needed">घर के बाहर से इसके लिए फ़िंगरप्रिंट ज़रूरी है। फ़ोन में फ़िंगरप्रिंट जोड़ें और घर पहुँचकर कंप्यूटर से दोबारा पेयर करें</string>
     <string name="outcome_found">जो कंप्यूटर जोड़ना है उस पर टैप करें</string>
     <string name="outcome_nothing_found">किसी कंप्यूटर ने जवाब नहीं दिया। देखें कि वह चालू है और इसी नेटवर्क पर है, या उसके कोड से पेयर करें</string>
     <string name="outcome_fingers_changed">इस फ़ोन के फ़िंगरप्रिंट बदल गए हैं। सुरक्षा के लिए इसे कंप्यूटर से दोबारा पेयर करें</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">घर का वाई-फ़ाई नहीं</string>
     <string name="widget_failed">नहीं भेजा गया</string>
     <string name="widget_open_app">ऐप खोलें</string>
+
+    <string name="tile">क्विक सेटिंग में बटन</string>
+    <string name="tile_hint">वाई-फ़ाई बटन के पास, किसी भी स्क्रीन से</string>
+    <string name="tile_what">इसे पाने के लिए स्क्रीन के ऊपर से नीचे स्वाइप करें। यह ऐप के बड़े बटन की तरह कंप्यूटर को चालू और अनलॉक करता है।</string>
+    <string name="tile_which_pc">यह बटन किस कंप्यूटर के लिए है?</string>
+    <string name="tile_add">बटन जोड़ें</string>
+    <string name="tile_added">बटन अब क्विक सेटिंग में है।</string>
+    <string name="tile_by_hand">दो बार नीचे स्वाइप करें, पेंसिल पर टैप करें और “%1$s” को बाकी बटनों के पास खींचें।</string>
 </resources>

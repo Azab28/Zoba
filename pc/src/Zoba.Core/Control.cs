@@ -159,9 +159,7 @@ public sealed class ControlHandler(
             try
             {
                 await Task.Delay(TimeSpan.FromSeconds(delaySeconds), serviceLifetime);
-                var deadline = DateTime.UtcNow + WaitForScreen;
-                while (!broker.ScreenIsWaiting && DateTime.UtcNow < deadline)
-                    await Task.Delay(250, serviceLifetime);
+                await broker.WaitForScreenAsync(WaitForScreen, serviceLifetime);
                 log.Add(LogAction.UnlockTest, "", await broker.UnlockAsync("local test", serviceLifetime));
             }
             catch (OperationCanceledException) { }

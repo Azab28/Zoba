@@ -39,6 +39,14 @@ public sealed class UnlockBroker(ICredentialStore store, ILogger<UnlockBroker> l
 
     public bool PasswordRefused => _passwordRefused;
 
+    /// <returns>Whether a sign-in screen came up in time.</returns>
+    public async Task<bool> WaitForScreenAsync(TimeSpan limit, CancellationToken cancel)
+    {
+        var deadline = DateTime.UtcNow + limit;
+        while (!ScreenIsWaiting && DateTime.UtcNow < deadline) await Task.Delay(250, cancel);
+        return ScreenIsWaiting;
+    }
+
     /// <summary>Call after a new credential is saved: the old refusal no longer applies.</summary>
     public void CredentialChanged() => _passwordRefused = false;
 

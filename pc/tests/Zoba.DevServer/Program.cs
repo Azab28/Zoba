@@ -1,10 +1,12 @@
 // The real phone side of the service with a pretend lock screen behind it, to test the phone app
 // against without installing anything. Everything is made up and gone when it stops.
 //
-//   dotnet run --project tests/Zoba.DevServer -- [address the phone uses] [port]
+//   dotnet run --project tests/Zoba.DevServer -- [address the phone uses] [port] [seconds until it locks itself]
 //
 // It prints a pairing code, and a new one each time a phone has paired. The pretend screen locks
 // itself again a few seconds after each unlock. Two of them on different ports are two computers.
+// Asleep or off means that it does not answer for a while. It comes back by itself, because the
+// wake signal does not always get out of an emulator.
 using System.IO.Pipes;
 using System.Net;
 using Microsoft.Extensions.Logging;
@@ -15,7 +17,8 @@ var port = args.Length > 1 ? int.Parse(args[1]) : PhoneServer.DefaultPort;
 // An emulator reaches this computer's loopback as 10.0.2.2. Listening only there keeps the Windows
 // firewall from asking about it; a real phone needs the network, and the question.
 var listenOn = IPAddress.IsLoopback(address) || address.Equals(IPAddress.Parse("10.0.2.2")) ? IPAddress.Loopback : IPAddress.Any;
-var lockAgainAfter = TimeSpan.FromSeconds(5);
+var lockAgainAfter = TimeSpan.FromSeconds(args.Length > 2 ? int.Parse(args[2]) : 5);
+var awayFor = TimeSpan.FromSeconds(15);
 
 using var stop = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) =>
@@ -32,11 +35,25 @@ var identity = PcIdentity.LoadOrCreate(secrets);
 var phones = new PhoneBook(secrets);
 var desk = new PairingDesk(TimeSpan.FromHours(1));
 var broker = new UnlockBroker(credentials, logging.CreateLogger<UnlockBroker>());
-var session = new PhoneSession(identity, phones, desk, broker, credentials, new RequestLog(secrets), logging.CreateLogger<PhoneSession>());
+var power = new PretendPower();
+var session = new PhoneSession(identity, phones, desk, broker, credentials, new RequestLog(secrets), power, logging.CreateLogger<PhoneSession>());
 var here = new HomeAddress(address, $"02000000{port:X4}");
 var server = new PhoneServer(identity, session, logging.CreateLogger<PhoneServer>(), () => here, $"DEV-PC-{port}");
 
-await Task.WhenAll(server.RunAsync(listenOn, port, stop.Token), OfferCodesAsync(), PretendScreenAsync());
+await Task.WhenAll(ServeWhileAwakeAsync(), OfferCodesAsync(), PretendScreenAsync());
+
+async Task ServeWhileAwakeAsync()
+{
+    while (!stop.IsCancellationRequested)
+    {
+        using var awake = CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
+        // Time for the answer to reach the phone.
+        power.OnAway = () => awake.CancelAfter(TimeSpan.FromSeconds(1));
+        await server.RunAsync(listenOn, port, awake.Token);
+        await Task.Delay(awayFor, stop.Token).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+        Console.WriteLine("POWER on");
+    }
+}
 
 async Task OfferCodesAsync()
 {
@@ -69,9 +86,28 @@ async Task PretendScreenAsync()
             }
             screen.Dispose();
             await serving;
-            await Task.Delay(lockAgainAfter, stop.Token);
+            using var untilLocked = CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
+            power.OnLock = untilLocked.Cancel;
+            await Task.Delay(lockAgainAfter, untilLocked.Token).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+            power.OnLock = () => { };
         }
         catch (OperationCanceledException) { }
+    }
+}
+
+internal sealed class PretendPower : IPower
+{
+    public Action OnLock { get; set; } = () => { };
+    public Action OnAway { get; set; } = () => { };
+    public bool CanSleep => true;
+    public void Lock() => Do("lock", OnLock);
+    public void Sleep() => Do("sleep", OnAway);
+    public void ShutDown() => Do("off", OnAway);
+
+    private static void Do(string what, Action then)
+    {
+        Console.WriteLine("POWER " + what);
+        then();
     }
 }
 

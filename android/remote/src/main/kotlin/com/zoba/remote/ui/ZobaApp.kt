@@ -52,6 +52,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -87,6 +89,7 @@ import com.zoba.remote.Screen
 import com.zoba.remote.data.Pc
 import com.zoba.remote.unlock.PcCheck
 import com.zoba.remote.unlock.PcStatus
+import com.zoba.remote.unlock.PowerAction
 import com.zoba.remote.unlock.Step
 import com.zoba.remote.widget.PcWidgets
 import com.zoba.remote.widget.WidgetSize
@@ -104,6 +107,7 @@ fun ZobaApp(model: MainViewModel) {
                 Screen.WAKE_HELP -> WakeHelpScreen(model)
                 Screen.HOST -> HostScreen(model)
                 Screen.WIDGET -> model.pc?.let { NewWidget(it, model::back) }
+                Screen.TILE -> TileScreen(model)
                 Screen.LOOK -> LookPage(model::back)
                 Screen.ABOUT -> AboutPage(model::back)
             }
@@ -157,6 +161,8 @@ private fun HomeScreen(pc: Pc, model: MainViewModel) {
                     SmallButton(R.string.wake, model.step == null) { whenAllowed(model::wake) }
                     SmallButton(R.string.unlock, model.step == null) { whenAllowed { model.unlock(wakeFirst = false) } }
                 }
+                Spacer(Modifier.size(20.dp))
+                PowerRow(pc, model, whenAllowed)
                 Spacer(Modifier.size(20.dp))
             }
             StatusText(model.step, outcome, idle = if (paired) R.string.status_ready else R.string.status_idle)
@@ -276,8 +282,65 @@ private fun PowerButton(label: String, busy: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** What the computer can be told while it is on. It keeps its place while it is off, so that nothing moves under a finger. */
 @Composable
-private fun RowScope.SmallButton(@StringRes text: Int, enabled: Boolean, onClick: () -> Unit) {
+private fun PowerRow(pc: Pc, model: MainViewModel, whenAllowed: (() -> Unit) -> Unit) {
+    val check = model.check
+    var isAsking by remember { mutableStateOf(false) }
+    Row(Modifier.widthIn(max = 360.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (action in PowerAction.entries) {
+            // A computer that cannot do anything has an old version, and hears about that when it is asked.
+            val isPossible = check != null && check.status != PcStatus.OFFLINE && (check.can.isEmpty() || action.request in check.can) &&
+                !(action == PowerAction.LOCK && check.status == PcStatus.LOCKED)
+            ActionButton(action, isPossible && model.step == null) {
+                if (action == PowerAction.SHUT_DOWN) isAsking = true else whenAllowed { model.tell(action) }
+            }
+        }
+    }
+    if (isAsking) ShutDownDialog(pc, onDismiss = { isAsking = false }) { whenAllowed { model.tell(PowerAction.SHUT_DOWN) } }
+}
+
+@Composable
+private fun RowScope.ActionButton(action: PowerAction, enabled: Boolean, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier
+            .weight(1f)
+            .clip(MaterialTheme.shapes.large)
+            .clickable(enabled, role = Role.Button, onClick = onClick)
+            .padding(vertical = 8.dp)
+            .alpha(if (enabled) 1f else 0.38f),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(Modifier.size(48.dp).background(colors.secondaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+            Icon(painterResource(action.symbol), contentDescription = null, Modifier.size(24.dp), tint = colors.onSecondaryContainer)
+        }
+        val style = MaterialTheme.typography.labelLarge
+        Text(
+            stringResource(action.title), style = style, color = colors.onSurfaceVariant, textAlign = TextAlign.Center,
+            autoSize = WholeWords(style.fontSize), maxLines = 1,
+        )
+    }
+}
+
+/** Asks first: whatever is open on the computer is closed without a question there. */
+@Composable
+fun ShutDownDialog(pc: Pc, onDismiss: () -> Unit, onConfirm: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(stringResource(R.string.shut_down_question, pcName(pc))) },
+    text = { Text(stringResource(R.string.shut_down_detail)) },
+    confirmButton = {
+        TextButton(onClick = {
+            onDismiss()
+            onConfirm()
+        }) { Text(stringResource(R.string.shut_down), color = MaterialTheme.colorScheme.error) }
+    },
+    dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
+)
+
+@Composable
+internal fun RowScope.SmallButton(@StringRes text: Int, enabled: Boolean, onClick: () -> Unit) {
     FilledTonalButton(
         onClick = onClick,
         enabled = enabled,

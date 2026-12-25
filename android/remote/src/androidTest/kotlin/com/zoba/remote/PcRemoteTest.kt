@@ -2,10 +2,12 @@ package com.zoba.remote
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.zoba.core.PcRequest
 import com.zoba.remote.data.PcStore
 import com.zoba.remote.unlock.Pairing
 import com.zoba.remote.unlock.PcRemote
 import com.zoba.remote.unlock.PcStatus
+import com.zoba.remote.unlock.PowerAction
 import java.util.Base64
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -17,8 +19,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Pairs with pc/tests/Zoba.DevServer and unlocks its pretend screen. The phone stays paired, so the
- * app can be tried by hand against the same server afterwards.
+ * Pairs with pc/tests/Zoba.DevServer, and unlocks and locks its pretend screen. The phone stays paired, so
+ * the app can be tried by hand against the same server afterwards.
  *
  * Skipped without a pairing code. The code is what DevServer prints after "CODE ", in base64url. The
  * code of a second one on another port is `code2`:
@@ -27,7 +29,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class PcRemoteTest {
     @Test
-    fun pairsAndUnlocksWithATap() {
+    fun pairsAndUnlocksAndLocksWithATap() {
         val codes = listOf("code", "code2").mapNotNull { InstrumentationRegistry.getArguments().getString(it) }
         assumeTrue("No pairing code was given.", codes.isNotEmpty())
         val context = contextWithNetwork()
@@ -51,6 +53,10 @@ class PcRemoteTest {
                 waitFor(remote, PcStatus.LOCKED)
                 assertEquals(Outcome.UNLOCKED, remote.unlock(wakeFirst = false) {})
                 assertEquals(PcStatus.OPEN, remote.check().status)
+                assertEquals(setOf(PcRequest.LOCK, PcRequest.SLEEP, PcRequest.SHUT_DOWN), remote.check().can)
+                // Long before the server would do that by itself.
+                assertEquals(Outcome.LOCKED, remote.tell(PowerAction.LOCK) {})
+                assertEquals(PcStatus.LOCKED, remote.check().status)
                 store.save(store.load(pc.id)!!.copy(useFinger = pc.useFinger))
             }
         }

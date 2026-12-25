@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.IO;
 using System.IO.Pipes;
 using System.Security.AccessControl;
@@ -86,6 +87,15 @@ public class WindowsTests
         await using var client = Client();
         await client.ConnectAsync(5000);
         Assert.Throws<UnauthorizedAccessException>(() => ControlClient.ThrowUnlessTrusted(client));
+    }
+
+    /// <summary>Only that Windows knows the calls. As SYSTEM the second one would lock the screen.</summary>
+    [Fact]
+    public void Only_SYSTEM_may_lock_the_screen_of_somebody_else()
+    {
+        var power = new WindowsPower(NullLogger<WindowsPower>.Instance);
+        _ = power.CanSleep;
+        Assert.Equal(1314, Assert.Throws<Win32Exception>(power.Lock).NativeErrorCode);
     }
 
     [Fact]

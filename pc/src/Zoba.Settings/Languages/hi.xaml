@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">फ़िंगरप्रिंट के बिना अनलॉक</s:String>
     <s:String x:Key="ActionUnlockFromOutside">बाहर से फ़िंगरप्रिंट से अनलॉक</s:String>
     <s:String x:Key="ActionUnlockTest">अनलॉक की जाँच</s:String>
+    <s:String x:Key="ActionLock">लॉक</s:String>
+    <s:String x:Key="ActionSleep">स्लीप</s:String>
+    <s:String x:Key="ActionShutDown">शट डाउन</s:String>
     <s:String x:Key="ActionPhonePaired">फ़ोन पेयर किया गया</s:String>
     <s:String x:Key="ActionPhoneRemoved">फ़ोन हटाया गया</s:String>
     <s:String x:Key="ActionPasswordSaved">पासवर्ड सेव किया गया</s:String>

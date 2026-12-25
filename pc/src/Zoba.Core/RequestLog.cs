@@ -3,7 +3,7 @@ namespace Zoba.Core;
 public enum LogAction
 {
     UnlockWithFinger, UnlockWithTap, UnlockTest, PhonePaired, PhoneRemoved, PasswordSaved, PasswordDeleted, Rejected,
-    UnlockFromOutside,
+    UnlockFromOutside, Lock, Sleep, ShutDown,
 }
 
 /// <param name="Outcome">Only for the unlock actions.</param>

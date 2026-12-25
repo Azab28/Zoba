@@ -14,6 +14,7 @@ builder.Logging.AddFilter<EventLogLoggerProvider>("Zoba", LogLevel.Information);
 builder.Services.AddSingleton<ISecretStore, RegistrySecretStore>();
 builder.Services.AddSingleton<ICredentialStore, CredentialStore>();
 builder.Services.AddSingleton<ICredentialValidator, WindowsCredentialValidator>();
+builder.Services.AddSingleton<IPower, WindowsPower>();
 builder.Services.AddSingleton(services => new UnlockBroker(
     services.GetRequiredService<ICredentialStore>(), services.GetRequiredService<ILogger<UnlockBroker>>()));
 builder.Services.AddSingleton(services => PcIdentity.LoadOrCreate(services.GetRequiredService<ISecretStore>()));

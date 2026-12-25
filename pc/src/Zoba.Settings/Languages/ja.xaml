@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">指紋なしでロックを解除</s:String>
     <s:String x:Key="ActionUnlockFromOutside">外出先から指紋でロックを解除</s:String>
     <s:String x:Key="ActionUnlockTest">ロック解除のテスト</s:String>
+    <s:String x:Key="ActionLock">ロック</s:String>
+    <s:String x:Key="ActionSleep">スリープ</s:String>
+    <s:String x:Key="ActionShutDown">シャットダウン</s:String>
     <s:String x:Key="ActionPhonePaired">スマホをペア設定</s:String>
     <s:String x:Key="ActionPhoneRemoved">スマホを削除</s:String>
     <s:String x:Key="ActionPasswordSaved">パスワードを保存</s:String>

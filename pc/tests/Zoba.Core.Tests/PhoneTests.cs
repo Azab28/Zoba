@@ -35,6 +35,7 @@ public sealed class PhoneTests : IDisposable
     private readonly PhoneBook _phones;
     private readonly PairingDesk _desk = new();
     private readonly RequestLog _log;
+    private readonly FakePower _power = new();
     private readonly PhoneSession _session;
     private readonly PhoneKey _tap = new();
     private readonly PhoneKey _finger = new();
@@ -46,7 +47,8 @@ public sealed class PhoneTests : IDisposable
         _identity = PcIdentity.LoadOrCreate(_secrets);
         _phones = new PhoneBook(_secrets);
         _log = new RequestLog(_secrets);
-        _session = new PhoneSession(_identity, _phones, _desk, _broker, _credentials, _log, NullLogger<PhoneSession>.Instance);
+        _session = new PhoneSession(
+            _identity, _phones, _desk, _broker, _credentials, _log, _power, NullLogger<PhoneSession>.Instance, TimeSpan.FromSeconds(2));
         using var credential = new Credential("S-1-5-21-1-2-3-1001", "DEMO-PC", "Demo", "secret");
         _credentials.Save(credential);
     }
@@ -90,13 +92,19 @@ public sealed class PhoneTests : IDisposable
 
     private Task<PhoneMessage> UnlockAsync(
         string phoneId, PhoneKey signer, string key, string path = "home", Func<string, string>? changeNonce = null) =>
+        RequestAsync("unlock", phoneId, signer, key, path, changeNonce);
+
+    /// <param name="signed">What the signature is for, when that is not the same.</param>
+    private Task<PhoneMessage> RequestAsync(
+        string what, string phoneId, PhoneKey signer, string key, string path = "home", Func<string, string>? changeNonce = null,
+        string? signed = null) =>
         TalkAsync(async pc =>
         {
             var state = await AskAsync(pc, new PhoneMessage("hello", ("phone", phoneId)));
             if (state.Type != "state") return state;
             var nonce = changeNonce?.Invoke(state["nonce"]) ?? state["nonce"];
-            var signature = signer.Sign(PhoneSession.SignedText(_identity.Pin, phoneId, key, path, nonce));
-            return await AskAsync(pc, new PhoneMessage("unlock", ("key", key), ("path", path), ("sig", signature)));
+            var signature = signer.Sign(PhoneSession.SignedText(signed ?? what, _identity.Pin, phoneId, key, path, nonce));
+            return await AskAsync(pc, new PhoneMessage(what, ("key", key), ("path", path), ("sig", signature)));
         });
 
     [Fact]
@@ -152,6 +160,69 @@ public sealed class PhoneTests : IDisposable
     }
 
     [Fact]
+    public async Task A_paired_phone_locks_the_computer_puts_it_to_sleep_and_shuts_it_down()
+    {
+        var id = (await PairAsync(_desk.Open()))["phone"];
+        _power.OnLock = () => _ = FakeScreen.ConnectAsync(_broker);
+
+        Assert.Equal("done", (await RequestAsync("lock", id, _tap, "tap"))["outcome"]);
+        Assert.True(_broker.ScreenIsWaiting);
+        // Nothing is left to do then, and that is fine.
+        Assert.Equal("done", (await RequestAsync("lock", id, _tap, "tap"))["outcome"]);
+        Assert.Equal("done", (await RequestAsync("sleep", id, _tap, "tap"))["outcome"]);
+        Assert.Equal("done", (await RequestAsync("off", id, _tap, "tap"))["outcome"]);
+
+        Assert.Equal(["lock", "sleep", "off"], _power.Done);
+        Assert.Equal(
+            [LogAction.ShutDown, LogAction.Sleep, LogAction.Lock, LogAction.Lock, LogAction.PhonePaired],
+            _log.Entries.Select(entry => entry.Action));
+        Assert.All(_log.Entries, entry => Assert.Equal("تلفون الشغل", entry.Who));
+        Assert.NotNull(_phones.All[0].LastUsed);
+    }
+
+    [Fact]
+    public async Task From_outside_a_tap_locks_and_does_nothing_else()
+    {
+        var id = (await PairAsync(_desk.Open()))["phone"];
+        _power.OnLock = () => _ = FakeScreen.ConnectAsync(_broker);
+        Assert.Equal("done", (await RequestAsync("lock", id, _tap, "tap", path: "away"))["outcome"]);
+        Assert.Equal("signature", (await RequestAsync("sleep", id, _tap, "tap", path: "away"))["why"]);
+        Assert.Equal("signature", (await RequestAsync("off", id, _tap, "tap", path: "away"))["why"]);
+        Assert.Equal(["lock"], _power.Done);
+
+        Assert.Equal("done", (await RequestAsync("sleep", id, _finger, "finger", path: "away"))["outcome"]);
+        Assert.Equal("done", (await RequestAsync("off", id, _finger, "finger", path: "away"))["outcome"]);
+    }
+
+    [Fact]
+    public async Task A_signature_for_one_thing_is_worth_nothing_for_another()
+    {
+        var id = (await PairAsync(_desk.Open()))["phone"];
+        using var screen = await FakeScreen.ConnectAsync(_broker);
+        foreach (var (asked, signed) in new[] { ("unlock", "lock"), ("off", "lock"), ("sleep", "off"), ("lock", "unlock") })
+            Assert.Equal("signature", (await RequestAsync(asked, id, _tap, "tap", signed: signed))["why"]);
+        Assert.Empty(_power.Done);
+        Assert.True(_broker.ScreenIsWaiting);
+    }
+
+    [Fact]
+    public async Task The_phone_hears_what_Windows_did_not_do()
+    {
+        var id = (await PairAsync(_desk.Open()))["phone"];
+        // Windows took it, but no sign-in screen came up.
+        Assert.Equal("failed", (await RequestAsync("lock", id, _tap, "tap"))["outcome"]);
+        _power.CanSleep = false;
+        Assert.Equal("failed", (await RequestAsync("sleep", id, _tap, "tap"))["outcome"]);
+        Assert.Equal(["lock"], _power.Done);
+
+        (_power.Refuses, _power.CanSleep) = (true, true);
+        foreach (var what in new[] { "lock", "sleep", "off" })
+            Assert.Equal("failed", (await RequestAsync(what, id, _tap, "tap"))["outcome"]);
+        // The window only shows what did happen. The event log has the rest.
+        Assert.Equal(LogAction.PhonePaired, Assert.Single(_log.Entries).Action);
+    }
+
+    [Fact]
     public async Task A_removed_phone_is_refused()
     {
         var id = (await PairAsync(_desk.Open()))["phone"];
@@ -167,7 +238,7 @@ public sealed class PhoneTests : IDisposable
         {
             var state = await AskAsync(pc, new PhoneMessage("hello", ("phone", id)));
             Assert.True(_phones.Remove(id));
-            var signature = _finger.Sign(PhoneSession.SignedText(_identity.Pin, id, "finger", "home", state["nonce"]));
+            var signature = _finger.Sign(PhoneSession.SignedText("unlock", _identity.Pin, id, "finger", "home", state["nonce"]));
             return await AskAsync(pc, new PhoneMessage("unlock", ("key", "finger"), ("path", "home"), ("sig", signature)));
         });
         Assert.Equal("refused", answer.Type);
@@ -220,7 +291,12 @@ public sealed class PhoneTests : IDisposable
         });
         Assert.Equal(("open", "yes"), await StateAsync());
         // Older versions do not say this, and refuse the way in from outside.
-        Assert.Equal("finger", await TalkAsync(async pc => (await AskAsync(pc, new PhoneMessage("hello", ("phone", id))))["away"]));
+        Task<string> SaysAsync(string field) => TalkAsync(async pc => (await AskAsync(pc, new PhoneMessage("hello", ("phone", id))))[field]);
+        Assert.Equal("finger", await SaysAsync("away"));
+        // What the phone may offer besides unlocking. Older versions do not say this either.
+        Assert.Equal("hear,lock,off,sleep", await SaysAsync("can"));
+        _power.CanSleep = false;
+        Assert.Equal("hear,lock,off", await SaysAsync("can"));
         using var screen = await FakeScreen.ConnectAsync(_broker);
         _credentials.Delete();
         Assert.Equal(("locked", "no-password"), await StateAsync());
@@ -243,7 +319,9 @@ public sealed class PhoneTests : IDisposable
         Assert.Equal("zoba1 hello\nphone=a=b\nname=تلفون\n",
             Encoding.UTF8.GetString(new PhoneMessage("hello", ("phone", "a=b"), ("name", "تلفون")).Encode()));
         Assert.Equal("zoba1 unlock\npc=P\nphone=I\nkey=tap\npath=home\nnonce=N\n",
-            Encoding.UTF8.GetString(PhoneSession.SignedText("P", "I", "tap", "home", "N")));
+            Encoding.UTF8.GetString(PhoneSession.SignedText("unlock", "P", "I", "tap", "home", "N")));
+        Assert.Equal("zoba1 off\npc=P\nphone=I\nkey=finger\npath=away\nnonce=N\n",
+            Encoding.UTF8.GetString(PhoneSession.SignedText("off", "P", "I", "finger", "away", "N")));
         Assert.Equal("ZOBA1?n=Demo%20%26%20PC&a=192.168.1.9&p=47820&m=001A2B3C4D5E&k=PIN&s=SECRET",
             PairingCode.Build("Demo & PC", new HomeAddress(IPAddress.Parse("192.168.1.9"), "001A2B3C4D5E"), 47820, "PIN", "SECRET"));
     }
@@ -288,6 +366,52 @@ public sealed class PhoneTests : IDisposable
 
         await stop.CancelAsync();
         await running.WaitAsync(TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
+    public async Task It_tells_the_phone_that_it_heard_the_wake_signal()
+    {
+        using var stop = new CancellationTokenSource();
+        var port = FreePort();
+        var here = new HomeAddress(IPAddress.Loopback, "001A2B3C4D5E");
+        var running = new PhoneServer(_identity, _session, NullLogger<PhoneServer>.Instance, () => here, "DEMO-PC")
+            .RunAsync(IPAddress.Loopback, port, stop.Token);
+        using (await ConnectAsync(port)) { }
+        using var phone = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+
+        async Task<(string, string, string)> SignalAsync(string card)
+        {
+            await phone.SendAsync(Signal(card), new IPEndPoint(IPAddress.Loopback, port));
+            var answer = PhoneMessage.Decode((await phone.ReceiveAsync().WaitAsync(TimeSpan.FromSeconds(5))).Buffer);
+            return (answer.Type, answer["pc"], answer["card"]);
+        }
+        Assert.Equal(("heard", _identity.Pin, "cable"), await SignalAsync("001A2B3C4D5E"));
+        Assert.Equal(("heard", _identity.Pin, "other"), await SignalAsync("001A2B3C4D5F"));
+        // Few computers can be turned on that way.
+        here = here with { IsWired = false };
+        Assert.Equal(("heard", _identity.Pin, "wifi"), await SignalAsync("001A2B3C4D5E"));
+
+        await stop.CancelAsync();
+        await running.WaitAsync(TimeSpan.FromSeconds(5));
+    }
+
+    private static byte[] Signal(string card) =>
+        [.. Enumerable.Repeat((byte)0xFF, 6), .. Enumerable.Repeat(Convert.FromHexString(card), 16).SelectMany(mac => mac)];
+
+    [Fact]
+    public void Only_a_whole_wake_signal_counts()
+    {
+        var signal = Signal("001A2B3C4D5E");
+        Assert.Equal("001A2B3C4D5E", MagicPacket.Target(signal));
+        Assert.Null(MagicPacket.Target(signal.AsSpan(0, 101)));
+        Assert.Null(MagicPacket.Target([.. signal, 0]));
+        Assert.Null(MagicPacket.Target([]));
+        for (var i = 0; i < signal.Length; i += 5)
+        {
+            byte[] broken = [.. signal];
+            broken[i] ^= 1;
+            Assert.Null(MagicPacket.Target(broken));
+        }
     }
 
     private static async Task<TcpClient> ConnectAsync(int port)

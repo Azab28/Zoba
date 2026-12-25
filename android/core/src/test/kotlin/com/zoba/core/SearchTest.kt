@@ -17,6 +17,17 @@ class SearchTest {
     }
 
     @Test
+    fun `a computer that is on says that it heard the wake signal`() {
+        fun heard(text: String) = PcSearch.heard(text.toByteArray(), "P")
+        assertEquals(WokenCard.CABLE, heard("zoba1 heard\npc=P\ncard=cable\n"))
+        assertEquals(WokenCard.WIFI, heard("zoba1 heard\npc=P\ncard=wifi\n"))
+        assertEquals(WokenCard.OTHER, heard("zoba1 heard\npc=P\ncard=other\n"))
+        // Everyone on the network hears it, so another computer may answer too.
+        for (text in listOf("zoba1 heard\npc=Q\ncard=cable\n", "zoba1 here\npc=P\ncard=cable\n", "zoba1 heard\npc=P\ncard=new\n", "rubbish"))
+            assertNull(text, heard(text))
+    }
+
+    @Test
     fun `reads the name and the network card from a Windows answer`() {
         val question = NameQuery.question
         assertEquals(50, question.size)

@@ -3,6 +3,12 @@
     <string name="wake">Einschalten</string>
     <string name="unlock">Entsperren</string>
     <string name="wake_and_unlock">Einschalten und entsperren</string>
+    <string name="lock">Sperren</string>
+    <string name="sleep">Energie sparen</string>
+    <string name="shut_down">Herunterfahren</string>
+    <string name="sleep_question">%1$s in den Energiesparmodus versetzen?</string>
+    <string name="shut_down_question">%1$s herunterfahren?</string>
+    <string name="shut_down_detail">Alles, was darauf geöffnet ist, wird geschlossen. Nicht gespeicherte Arbeit geht verloren.</string>
     <string name="pc_fallback_name">Der Computer</string>
     <string name="edit_pc">Diesen Computer bearbeiten</string>
     <string name="status_idle">Tippe, um den Computer einzuschalten</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">Warten, bis der Computer startet…</string>
     <string name="step_waiting_for_finger">Warten auf deinen Fingerabdruck…</string>
     <string name="step_unlocking">Wird entsperrt…</string>
+    <string name="step_locking">Wird gesperrt…</string>
+    <string name="step_sleeping">Computer geht in den Energiesparmodus…</string>
+    <string name="step_shutting_down">Computer wird heruntergefahren…</string>
+    <string name="step_testing_signal">Signal wird gesendet, warte auf Antwort…</string>
+    <string name="step_waiting_for_silence">Warte, bis der Computer nicht mehr antwortet…</string>
     <string name="step_downloading_scanner">Der Code-Scanner von Google wird geladen. Das passiert nur einmal…</string>
     <string name="step_scanning">Code wird gelesen…</string>
     <string name="step_pairing">Wird mit dem Computer gekoppelt…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">Das ist keine Adresse. Sie muss aussehen wie home.example.com:47830 oder 100.64.0.7</string>
     <string name="host_try">Verbindung prüfen</string>
     <string name="host_finger">Von unterwegs wird zum Entsperren immer dein Fingerabdruck verlangt.</string>
+    <string name="after_unlock">Nach dem Entsperren von unterwegs</string>
+    <string name="after_unlock_hint">Dann kann sich von selbst eine andere App öffnen, zum Beispiel die, mit der du den Computer steuerst.</string>
+    <string name="after_unlock_nothing">Nichts öffnen</string>
+    <string name="after_unlock_choose">App auswählen</string>
 
     <string name="wake_help">Hilfe beim Einschalten</string>
     <string name="wake_help_detail">Was Windows und das BIOS brauchen, für jedes Mainboard</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">Dann ausprobieren</string>
     <string name="wake_help_light">Fahre den Computer herunter und warte eine halbe Minute. Leuchtet ein Licht an seinem Netzwerkanschluss, hört er noch zu. Tippe dann auf „Einschalten“.</string>
 
+    <string name="wake_test">Herausfinden, woran es liegt</string>
+    <string name="wake_test_hint">Lass den Computer an und verbinde das Handy mit dem WLAN zu Hause. Zoba auf dem Computer sagt dann, ob das Signal ankommt.</string>
+    <string name="wake_test_signal">Signal testen</string>
+    <string name="wake_test_whole">Zoba kann auch alles ausprobieren: Es versetzt den Computer in den Energiesparmodus oder fährt ihn herunter, sendet das Signal und wartet, bis er wieder da ist.</string>
+    <string name="wake_test_sleep">Aus dem Standby</string>
+    <string name="wake_test_off">Ausgeschaltet</string>
+    <string name="outcome_signal_heard">Das Signal kommt beim Computer an, das Netzwerk ist also in Ordnung. Startet er trotzdem nicht, prüfe die Einstellungen unten</string>
+    <string name="outcome_signal_over_wifi">Das Signal kommt beim Computer an, aber über WLAN. Die meisten Computer lassen sich nur über ein Netzwerkkabel einschalten</string>
+    <string name="outcome_signal_other_card">Das Handy kennt eine andere Netzwerkkarte als die, die der Computer jetzt benutzt. Kopple es neu mit dem Computer</string>
+    <string name="outcome_signal_lost">Der Computer ist an, aber das Signal kommt nicht an. Verbinde ihn per Kabel mit dem Router und benutze kein Gastnetz</string>
+    <string name="outcome_stays_on">Der Computer ist noch an. Sieh auf seinen Bildschirm, vielleicht hält ihn etwas auf</string>
+    <string name="outcome_came_back">Es funktioniert. Das Signal hat den Computer wieder eingeschaltet</string>
+    <string name="outcome_did_not_come_back">Das Signal hat den Computer nicht wieder eingeschaltet. Schalte ihn von Hand ein und prüfe die Einstellungen unten</string>
+
     <string name="outcome_wake_sent">Signal gesendet. Der Computer sollte jetzt starten</string>
     <string name="outcome_wake_sent_here">Das Signal ging nur über dieses WLAN, weil der Host nicht antwortet</string>
     <string name="outcome_wake_failed">Das Signal wurde nicht gesendet. Prüfe das WLAN und versuche es noch einmal</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows hat das gespeicherte Kennwort abgelehnt. Speichere das neue in Zoba auf dem Computer</string>
     <string name="outcome_windows_refused">Windows hat die Anmeldung abgelehnt. Entsperre den Computer diesmal von Hand</string>
     <string name="outcome_timed_out">Der Sperrbildschirm hat nicht geantwortet. Versuche es noch einmal</string>
+    <string name="outcome_locked">Gesperrt</string>
+    <string name="outcome_asleep">Der Computer geht in den Energiesparmodus</string>
+    <string name="outcome_shut_down">Der Computer fährt herunter</string>
+    <string name="outcome_windows_did_not">Windows hat es nicht getan. Den Grund nennt die Ereignisanzeige auf dem Computer unter „Anwendung“</string>
+    <string name="outcome_update_pc">Dafür braucht der Computer Zoba 0.6.0 oder neuer. Aktualisiere es dort und versuche es noch einmal</string>
     <string name="outcome_paired">Das Handy ist mit dem Computer gekoppelt</string>
     <string name="outcome_paired_without_finger">Das Handy ist gekoppelt, entsperrt aber ohne Fingerabdruck, weil darauf keiner eingerichtet ist</string>
     <string name="outcome_not_a_code">Dieser Code ist nicht von Zoba</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">Der Host antwortet</string>
     <string name="outcome_host_unreachable">Der Host antwortet nicht. Prüfe, ob er an ist und ob das VPN auf beiden Handys an ist</string>
     <string name="outcome_host_pair_again">Dieses Handy ist nicht mit dem Host gekoppelt. Kopple es neu</string>
-    <string name="outcome_finger_needed">Von unterwegs geht das Entsperren nur mit Fingerabdruck. Füge dem Handy einen hinzu und kopple es zu Hause neu mit dem Computer</string>
+    <string name="outcome_finger_needed">Von unterwegs geht das nur mit Fingerabdruck. Füge dem Handy einen hinzu und kopple es zu Hause neu mit dem Computer</string>
     <string name="outcome_found">Tippe auf den Computer, den du hinzufügen möchtest</string>
     <string name="outcome_nothing_found">Kein Computer hat geantwortet. Prüfe, ob er an und in diesem Netzwerk ist, oder kopple ihn mit seinem Code</string>
     <string name="outcome_fingers_changed">Die Fingerabdrücke auf diesem Handy haben sich geändert. Kopple es zu deiner Sicherheit neu mit dem Computer</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">Nicht im WLAN zu Hause</string>
     <string name="widget_failed">Nicht gesendet</string>
     <string name="widget_open_app">Öffne die App</string>
+
+    <string name="tile">Taste in den Schnelleinstellungen</string>
+    <string name="tile_hint">Neben der WLAN-Taste, von jedem Bildschirm aus</string>
+    <string name="tile_what">Wische vom oberen Bildschirmrand nach unten, dort findest du sie. Sie schaltet den Computer ein und entsperrt ihn, wie die große Taste in der App.</string>
+    <string name="tile_which_pc">Für welchen Computer ist diese Taste?</string>
+    <string name="tile_add">Taste hinzufügen</string>
+    <string name="tile_added">Die Taste ist jetzt in den Schnelleinstellungen.</string>
+    <string name="tile_by_hand">Wische zweimal nach unten, tippe auf den Stift und ziehe „%1$s“ zu den anderen Tasten.</string>
 </resources>

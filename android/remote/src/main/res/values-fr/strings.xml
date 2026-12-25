@@ -3,6 +3,12 @@
     <string name="wake">Allumer</string>
     <string name="unlock">Déverrouiller</string>
     <string name="wake_and_unlock">Allumer et déverrouiller</string>
+    <string name="lock">Verrouiller</string>
+    <string name="sleep">Mettre en veille</string>
+    <string name="shut_down">Éteindre</string>
+    <string name="sleep_question">Mettre %1$s en veille\u00A0?</string>
+    <string name="shut_down_question">Éteindre %1$s\u00A0?</string>
+    <string name="shut_down_detail">Tout ce qui y est ouvert sera fermé, et le travail non enregistré sera perdu.</string>
     <string name="pc_fallback_name">L’ordinateur</string>
     <string name="edit_pc">Modifier cet ordinateur</string>
     <string name="status_idle">Touchez pour allumer l’ordinateur</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">En attente du démarrage de l’ordinateur…</string>
     <string name="step_waiting_for_finger">En attente de votre empreinte…</string>
     <string name="step_unlocking">Déverrouillage…</string>
+    <string name="step_locking">Verrouillage…</string>
+    <string name="step_sleeping">Mise en veille de l’ordinateur…</string>
+    <string name="step_shutting_down">Arrêt de l’ordinateur…</string>
+    <string name="step_testing_signal">Envoi du signal, en attente d’une réponse…</string>
+    <string name="step_waiting_for_silence">En attente que l’ordinateur ne réponde plus…</string>
     <string name="step_downloading_scanner">Téléchargement du lecteur de codes de Google. Une seule fois suffit…</string>
     <string name="step_scanning">Lecture du code…</string>
     <string name="step_pairing">Association avec l’ordinateur…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">Ce n’est pas une adresse. Elle doit ressembler à home.example.com:47830 ou 100.64.0.7</string>
     <string name="host_try">Vérifier la connexion</string>
     <string name="host_finger">Hors de chez vous, le déverrouillage demande toujours votre empreinte.</string>
+    <string name="after_unlock">Après un déverrouillage de l’extérieur</string>
+    <string name="after_unlock_hint">Une autre application peut alors s’ouvrir d’elle-même, par exemple celle avec laquelle vous contrôlez l’ordinateur.</string>
+    <string name="after_unlock_nothing">Ne rien ouvrir</string>
+    <string name="after_unlock_choose">Choisissez une application</string>
 
     <string name="wake_help">Aide pour l’allumage</string>
     <string name="wake_help_detail">Ce qu’il faut dans Windows et le BIOS, pour chaque carte mère</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">Puis essayez</string>
     <string name="wake_help_light">Éteignez l’ordinateur et attendez une demi-minute. Si un voyant est allumé sur son port réseau, il écoute encore. Touchez alors «\u00A0Allumer\u00A0».</string>
 
+    <string name="wake_test">Trouver ce qui bloque</string>
+    <string name="wake_test_hint">Laissez l’ordinateur allumé et connectez le téléphone au Wi-Fi de chez vous. Zoba, sur l’ordinateur, dit alors si le signal lui parvient.</string>
+    <string name="wake_test_signal">Tester le signal</string>
+    <string name="wake_test_whole">Zoba peut aussi tout essayer\u00A0: il met l’ordinateur en veille ou l’éteint, envoie le signal et attend qu’il revienne.</string>
+    <string name="wake_test_sleep">Depuis la veille</string>
+    <string name="wake_test_off">Depuis l’arrêt</string>
+    <string name="outcome_signal_heard">Le signal parvient à l’ordinateur, donc le réseau va bien. S’il ne démarre toujours pas, vérifiez les réglages ci-dessous</string>
+    <string name="outcome_signal_over_wifi">Le signal parvient à l’ordinateur, mais par Wi-Fi. La plupart des ordinateurs ne s’allument que par un câble réseau</string>
+    <string name="outcome_signal_other_card">Le téléphone connaît une autre carte réseau que celle que l’ordinateur utilise maintenant. Associez-le de nouveau à l’ordinateur</string>
+    <string name="outcome_signal_lost">L’ordinateur est allumé, mais le signal ne lui parvient pas. Reliez-le au routeur par un câble et n’utilisez pas un réseau invité</string>
+    <string name="outcome_stays_on">L’ordinateur est toujours allumé. Regardez son écran\u00A0: quelque chose le retient peut-être</string>
+    <string name="outcome_came_back">Ça marche. Le signal a rallumé l’ordinateur</string>
+    <string name="outcome_did_not_come_back">Le signal n’a pas rallumé l’ordinateur. Allumez-le à la main et vérifiez les réglages ci-dessous</string>
+
     <string name="outcome_wake_sent">Signal envoyé. L’ordinateur devrait démarrer</string>
     <string name="outcome_wake_sent_here">Le signal n’a été envoyé que sur ce Wi-Fi, car l’hôte ne répond pas</string>
     <string name="outcome_wake_failed">Le signal n’a pas été envoyé. Vérifiez le Wi-Fi et réessayez</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows a refusé le mot de passe enregistré. Enregistrez le nouveau dans Zoba sur l’ordinateur</string>
     <string name="outcome_windows_refused">Windows a refusé la connexion. Déverrouillez l’ordinateur à la main cette fois-ci</string>
     <string name="outcome_timed_out">L’écran de verrouillage n’a pas répondu. Réessayez</string>
+    <string name="outcome_locked">Verrouillé</string>
+    <string name="outcome_asleep">L’ordinateur se met en veille</string>
+    <string name="outcome_shut_down">L’ordinateur s’éteint</string>
+    <string name="outcome_windows_did_not">Windows ne l’a pas fait. L’Observateur d’événements de l’ordinateur dit pourquoi, sous Application</string>
+    <string name="outcome_update_pc">Il faut Zoba 0.6.0 ou plus récent sur l’ordinateur. Mettez-le à jour là-bas et réessayez</string>
     <string name="outcome_paired">Le téléphone est associé à l’ordinateur</string>
     <string name="outcome_paired_without_finger">Le téléphone est associé, mais il déverrouillera sans empreinte, car aucune n’y est enregistrée</string>
     <string name="outcome_not_a_code">Ce code ne vient pas de Zoba</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">L’hôte répond</string>
     <string name="outcome_host_unreachable">L’hôte ne répond pas. Vérifiez qu’il est allumé et que le VPN est actif sur les deux téléphones</string>
     <string name="outcome_host_pair_again">Ce téléphone n’est pas associé à l’hôte. Associez-le de nouveau</string>
-    <string name="outcome_finger_needed">Hors de chez vous, il faut une empreinte pour déverrouiller. Ajoutez-en une au téléphone, puis associez-le de nouveau à l’ordinateur une fois chez vous</string>
+    <string name="outcome_finger_needed">Hors de chez vous, il faut une empreinte pour cela. Ajoutez-en une au téléphone, puis associez-le de nouveau à l’ordinateur une fois chez vous</string>
     <string name="outcome_found">Touchez l’ordinateur à ajouter</string>
     <string name="outcome_nothing_found">Aucun ordinateur n’a répondu. Vérifiez qu’il est allumé et sur ce réseau, ou associez-le avec son code</string>
     <string name="outcome_fingers_changed">Les empreintes de ce téléphone ont changé. Pour votre sécurité, associez-le de nouveau à l’ordinateur</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">Hors du Wi-Fi de chez vous</string>
     <string name="widget_failed">Non envoyé</string>
     <string name="widget_open_app">Ouvrez l’appli</string>
+
+    <string name="tile">Bouton dans les réglages rapides</string>
+    <string name="tile_hint">À côté du bouton Wi-Fi, depuis n’importe quel écran</string>
+    <string name="tile_what">Balayez depuis le haut de l’écran pour le trouver. Il allume l’ordinateur et le déverrouille, comme le grand bouton de l’application.</string>
+    <string name="tile_which_pc">Pour quel ordinateur est ce bouton\u00A0?</string>
+    <string name="tile_add">Ajouter le bouton</string>
+    <string name="tile_added">Le bouton est maintenant dans les réglages rapides.</string>
+    <string name="tile_by_hand">Balayez deux fois vers le bas, touchez le crayon et faites glisser «\u00A0%1$s\u00A0» vers les autres boutons.</string>
 </resources>

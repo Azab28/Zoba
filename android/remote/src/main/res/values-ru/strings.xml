@@ -3,6 +3,12 @@
     <string name="wake">Включить</string>
     <string name="unlock">Разблокировать</string>
     <string name="wake_and_unlock">Включить и разблокировать</string>
+    <string name="lock">Заблокировать</string>
+    <string name="sleep">Спящий режим</string>
+    <string name="shut_down">Выключить</string>
+    <string name="sleep_question">Перевести %1$s в спящий режим?</string>
+    <string name="shut_down_question">Выключить %1$s?</string>
+    <string name="shut_down_detail">Всё, что на нём открыто, закроется, а несохранённая работа пропадёт.</string>
     <string name="pc_fallback_name">Компьютер</string>
     <string name="edit_pc">Изменить этот компьютер</string>
     <string name="status_idle">Нажмите, чтобы включить компьютер</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">Ожидание запуска компьютера…</string>
     <string name="step_waiting_for_finger">Ожидание вашего отпечатка…</string>
     <string name="step_unlocking">Разблокировка…</string>
+    <string name="step_locking">Блокировка…</string>
+    <string name="step_sleeping">Компьютер переходит в спящий режим…</string>
+    <string name="step_shutting_down">Выключение компьютера…</string>
+    <string name="step_testing_signal">Отправка сигнала, ждём ответа…</string>
+    <string name="step_waiting_for_silence">Ждём, пока компьютер перестанет отвечать…</string>
     <string name="step_downloading_scanner">Загрузка сканера кодов от Google. Это нужно только один раз…</string>
     <string name="step_scanning">Чтение кода…</string>
     <string name="step_pairing">Привязка к компьютеру…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">Это не адрес. Он должен выглядеть как home.example.com:47830 или 100.64.0.7</string>
     <string name="host_try">Проверить связь</string>
     <string name="host_finger">Вне дома для разблокировки всегда нужен ваш отпечаток.</string>
+    <string name="after_unlock">После разблокировки вне дома</string>
+    <string name="after_unlock_hint">Тогда может само открыться другое приложение, например то, через которое вы управляете компьютером.</string>
+    <string name="after_unlock_nothing">Ничего не открывать</string>
+    <string name="after_unlock_choose">Выберите приложение</string>
 
     <string name="wake_help">Помощь с включением</string>
     <string name="wake_help_detail">Что нужно в Windows и BIOS для каждой материнской платы</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">Затем проверьте</string>
     <string name="wake_help_light">Выключите компьютер и подождите полминуты. Если у его сетевого порта горит огонёк, он всё ещё ждёт сигнала. Затем нажмите «Включить».</string>
 
+    <string name="wake_test">Узнать, в чём причина</string>
+    <string name="wake_test_hint">Оставьте компьютер включённым и подключите телефон к домашнему Wi-Fi. Тогда Zoba на компьютере скажет, доходит ли до него сигнал.</string>
+    <string name="wake_test_signal">Проверить сигнал</string>
+    <string name="wake_test_whole">Zoba может проверить и всё целиком: переведёт компьютер в спящий режим или выключит его, отправит сигнал и подождёт, пока он вернётся.</string>
+    <string name="wake_test_sleep">Из сна</string>
+    <string name="wake_test_off">Из выключенного</string>
+    <string name="outcome_signal_heard">Сигнал доходит до компьютера, значит, с сетью всё в порядке. Если он всё равно не включается, проверьте настройки ниже</string>
+    <string name="outcome_signal_over_wifi">Сигнал доходит до компьютера, но по Wi-Fi. Большинство компьютеров включаются только через сетевой кабель</string>
+    <string name="outcome_signal_other_card">Телефон знает другую сетевую карту, а не ту, которую компьютер использует сейчас. Привяжите его к компьютеру заново</string>
+    <string name="outcome_signal_lost">Компьютер включён, но сигнал до него не доходит. Подключите его к роутеру кабелем и не используйте гостевую сеть</string>
+    <string name="outcome_stays_on">Компьютер всё ещё включён. Посмотрите на его экран: возможно, что-то его держит</string>
+    <string name="outcome_came_back">Работает. Сигнал снова включил компьютер</string>
+    <string name="outcome_did_not_come_back">Сигнал не включил компьютер. Включите его вручную и проверьте настройки ниже</string>
+
     <string name="outcome_wake_sent">Сигнал отправлен. Компьютер должен сейчас включиться</string>
     <string name="outcome_wake_sent_here">Сигнал отправлен только по этой сети Wi-Fi, потому что хост не отвечает</string>
     <string name="outcome_wake_failed">Сигнал не отправлен. Проверьте Wi-Fi и попробуйте ещё раз</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows отклонила сохранённый пароль. Сохраните новый в Zoba на компьютере</string>
     <string name="outcome_windows_refused">Windows отклонила вход. В этот раз разблокируйте компьютер вручную</string>
     <string name="outcome_timed_out">Экран блокировки не ответил. Попробуйте ещё раз</string>
+    <string name="outcome_locked">Заблокирован</string>
+    <string name="outcome_asleep">Компьютер переходит в спящий режим</string>
+    <string name="outcome_shut_down">Компьютер выключается</string>
+    <string name="outcome_windows_did_not">Windows этого не сделала. Причину покажет «Просмотр событий» на компьютере, раздел «Приложение»</string>
+    <string name="outcome_update_pc">Для этого на компьютере нужна Zoba 0.6.0 или новее. Обновите её там и попробуйте ещё раз</string>
     <string name="outcome_paired">Телефон привязан к компьютеру</string>
     <string name="outcome_paired_without_finger">Телефон привязан, но будет разблокировать без отпечатка, потому что на нём нет ни одного</string>
     <string name="outcome_not_a_code">Этот код не от Zoba</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">Хост отвечает</string>
     <string name="outcome_host_unreachable">Хост не отвечает. Проверьте, что он включён и что VPN включён на обоих телефонах</string>
     <string name="outcome_host_pair_again">Этот телефон не привязан к хосту. Привяжите его заново</string>
-    <string name="outcome_finger_needed">Вне дома для разблокировки нужен отпечаток. Добавьте его на телефон и, когда будете дома, привяжите телефон к компьютеру заново</string>
+    <string name="outcome_finger_needed">Вне дома для этого нужен отпечаток. Добавьте его на телефон и, когда будете дома, привяжите телефон к компьютеру заново</string>
     <string name="outcome_found">Нажмите на компьютер, который хотите добавить</string>
     <string name="outcome_nothing_found">Ни один компьютер не ответил. Проверьте, что он включён и находится в этой сети, или привяжите его по коду</string>
     <string name="outcome_fingers_changed">Отпечатки на этом телефоне изменились. Для безопасности привяжите его к компьютеру заново</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">Нет домашнего Wi-Fi</string>
     <string name="widget_failed">Не отправлено</string>
     <string name="widget_open_app">Откройте приложение</string>
+
+    <string name="tile">Кнопка в быстрых настройках</string>
+    <string name="tile_hint">Рядом с кнопкой Wi-Fi, с любого экрана</string>
+    <string name="tile_what">Проведите вниз от верхнего края экрана, и вы её найдёте. Она включает компьютер и разблокирует его, как большая кнопка в приложении.</string>
+    <string name="tile_which_pc">Для какого компьютера эта кнопка?</string>
+    <string name="tile_add">Добавить кнопку</string>
+    <string name="tile_added">Кнопка теперь в быстрых настройках.</string>
+    <string name="tile_by_hand">Дважды проведите вниз, нажмите на карандаш и перетащите «%1$s» к остальным кнопкам.</string>
 </resources>

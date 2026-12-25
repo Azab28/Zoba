@@ -7,7 +7,6 @@ import com.zoba.core.MagicPacket
 import java.io.IOException
 import java.net.DatagramPacket
 import java.net.DatagramSocket
-import java.net.InetAddress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -32,8 +31,6 @@ class WakeSender(context: Context) {
     }
 
     private suspend fun broadcast(home: HomeNetwork, payload: ByteArray, ports: List<Int>) {
-        // The global address covers odd subnet masks.
-        val targets = setOf(home.broadcast, InetAddress.getByName("255.255.255.255"))
         var delivered = 0
         try {
             DatagramSocket().use { socket ->
@@ -41,7 +38,7 @@ class WakeSender(context: Context) {
                 home.network.bindSocket(socket)
                 repeat(ROUNDS) { round ->
                     if (round > 0) delay(ROUND_GAP_MS)
-                    for (target in targets) for (port in ports) {
+                    for (target in home.everyone) for (port in ports) {
                         try {
                             socket.send(DatagramPacket(payload, payload.size, target, port))
                             delivered++

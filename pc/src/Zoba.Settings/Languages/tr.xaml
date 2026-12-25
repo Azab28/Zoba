@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">Parmak izi olmadan kilit açma</s:String>
     <s:String x:Key="ActionUnlockFromOutside">Dışarıdan, parmak iziyle kilit açma</s:String>
     <s:String x:Key="ActionUnlockTest">Kilit açma denemesi</s:String>
+    <s:String x:Key="ActionLock">Kilitleme</s:String>
+    <s:String x:Key="ActionSleep">Uyku</s:String>
+    <s:String x:Key="ActionShutDown">Kapatma</s:String>
     <s:String x:Key="ActionPhonePaired">Telefon eşlendi</s:String>
     <s:String x:Key="ActionPhoneRemoved">Telefon kaldırıldı</s:String>
     <s:String x:Key="ActionPasswordSaved">Parola kaydedildi</s:String>

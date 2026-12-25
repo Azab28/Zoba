@@ -22,8 +22,13 @@ class PhoneProtocolTest {
         )
         assertEquals(
             "zoba1 unlock\npc=P\nphone=I\nkey=tap\npath=home\nnonce=N\n",
-            PcConversation.signedText("P", "I", UnlockKey.TAP, "home", "N").decodeToString(),
+            PcConversation.signedText(PcRequest.UNLOCK, "P", "I", UnlockKey.TAP, "home", "N").decodeToString(),
         )
+        assertEquals(
+            "zoba1 off\npc=P\nphone=I\nkey=finger\npath=away\nnonce=N\n",
+            PcConversation.signedText(PcRequest.SHUT_DOWN, "P", "I", UnlockKey.FINGER, "away", "N").decodeToString(),
+        )
+        assertEquals("unlock lock sleep off", PcRequest.entries.joinToString(" ") { it.word })
     }
 
     @Test

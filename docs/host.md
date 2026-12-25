@@ -19,7 +19,7 @@ Two things, and only for phones that were paired with it:
 
 What it passes on is the same encrypted conversation that Zoba Remote has with the computer at home. The
 host cannot read it, change it or start one: the computer proves itself with the key from its own pairing
-code, and an unlock needs a signature that only the owner's phone can make. **A stolen host cannot unlock
+code, and every request needs a signature that only the owner's phone can make. **A stolen host cannot unlock
 anything.**
 
 ## How the phones find each other
@@ -35,7 +35,7 @@ Zoba Remote asks the home network first. It goes through the host when the compu
 
 | Rule | Where it is kept |
 |---|---|
-| From outside, an unlock always needs a fingerprint, even when the app does not ask for one at home | Zoba Remote signs `path=away` with the finger key; Zoba PC refuses that path with the other key and writes down that it came from outside |
+| From outside, unlocking, sleep and shutting down always need a fingerprint, even when the app does not ask for one at home. Locking does not, because it only makes the computer safer | Zoba Remote signs `path=away` with the finger key; Zoba PC refuses that path with the other key for everything but locking, and writes down that an unlock came from outside |
 | Only paired phones can use the host | One code, valid once and for 3 minutes. Later, each connection signs a new random number with a key from the phone's Keystore |
 | Nobody can pretend to be the host | TLS, and Zoba Remote accepts one public key only |
 | The host is no way into the rest of the network | It connects only to a computer that answers to its key on the home network |

@@ -12,10 +12,11 @@ import com.zoba.core.HostAddress
  * @property keyTag which key in the Keystore belongs to this pairing.
  * @property addresses what the host said about itself when it was last heard.
  * @property typed one more address, from the owner. Empty when there is none.
+ * @property opens the package name of the app that comes up after an unlock from outside. Empty when none does.
  */
 data class HostLink(
     val name: String, val pin: String, val port: Int, val phoneId: String, val keyTag: String, val addresses: List<String>,
-    val typed: String = "",
+    val typed: String = "", val opens: String = "",
 ) {
     val everywhere: List<HostAddress>
         get() = (addresses.map { HostAddress(it, port) } + listOfNotNull(HostAddress.parse(typed, port))).distinct()
@@ -33,6 +34,7 @@ class HostStore(context: Context) {
         keyTag = file.getString(KEY_TAG, null) ?: return null,
         addresses = file.getString(ADDRESSES, "")!!.split(',').filter(String::isNotEmpty),
         typed = file.getString(TYPED, "")!!,
+        opens = file.getString(OPENS, "")!!,
     )
 
     fun save(host: HostLink) = file.edit(commit = true) {
@@ -43,6 +45,7 @@ class HostStore(context: Context) {
         putString(KEY_TAG, host.keyTag)
         putString(ADDRESSES, host.addresses.joinToString(","))
         putString(TYPED, host.typed)
+        putString(OPENS, host.opens)
     }
 
     fun remove() = file.edit(commit = true) { clear() }
@@ -55,5 +58,6 @@ class HostStore(context: Context) {
         const val KEY_TAG = "key_tag"
         const val ADDRESSES = "addresses"
         const val TYPED = "typed"
+        const val OPENS = "opens"
     }
 }

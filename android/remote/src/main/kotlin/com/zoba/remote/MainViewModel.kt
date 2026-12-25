@@ -23,13 +23,14 @@ import com.zoba.remote.unlock.Pairing
 import com.zoba.remote.unlock.PcCheck
 import com.zoba.remote.unlock.PcRemote
 import com.zoba.remote.unlock.PcStatus
+import com.zoba.remote.unlock.PowerAction
 import com.zoba.remote.unlock.Step
 import com.zoba.remote.widget.PcWidgets
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-enum class Screen { HOME, EDIT, ADD, SETTINGS, WAKE_HELP, HOST, WIDGET, LOOK, ABOUT }
+enum class Screen { HOME, EDIT, ADD, SETTINGS, WAKE_HELP, HOST, WIDGET, TILE, LOOK, ABOUT }
 
 /** Behind the app's screens, and behind the small one that a widget opens. */
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -79,7 +80,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun back() {
-        if (canGoBack) screens.removeAt(screens.lastIndex)
+        if (!canGoBack) return
+        screens.removeAt(screens.lastIndex)
+        // It was about something on the page that is gone now.
+        outcome = null
     }
 
     /** Puts a computer on the screen. Returns false when it is not here any more. */
@@ -127,7 +131,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun unlock(wakeFirst: Boolean) {
         val remote = remote()
-        run(Step.CONNECTING) { remote.unlock(wakeFirst) { step = it } }
+        run(Step.CONNECTING) {
+            remote.unlock(wakeFirst) { step = it }.also {
+                if (remote.isAway && (it == Outcome.UNLOCKED || it == Outcome.NOT_LOCKED)) openChosenApp()
+            }
+        }
+    }
+
+    /** Locks the computer, puts it to sleep or shuts it down. */
+    fun tell(action: PowerAction) {
+        val remote = remote()
+        run(action.step) { remote.tell(action) { step = it } }
+    }
+
+    fun testSignal() {
+        val remote = remote()
+        run(Step.TESTING_SIGNAL) { remote.testSignal() }
+    }
+
+    /** Puts the computer to sleep or shuts it down, and tries to bring it back. */
+    fun testWaking(off: PowerAction) {
+        val remote = remote()
+        run(Step.TESTING_SIGNAL) { remote.testWaking(off) { step = it } }
     }
 
     /** Looks for computers, so nobody has to type a network address. */
@@ -162,6 +187,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         hostStore.save(known.copy(typed = typed.trim()))
         host = hostStore.load()
         checkHost()
+    }
+
+    /** @param app the package name of what opens after an unlock from outside, or empty for nothing. */
+    fun chooseApp(app: String) {
+        val known: HostLink = host ?: return
+        hostStore.save(known.copy(opens = app))
+        host = hostStore.load()
     }
 
     fun removeHost() {
@@ -204,6 +236,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun remote() = PcRemote(getApplication(), pc!!.id)
 
+    /** From outside, an unlocked computer is only good for somebody who then sees its screen. */
+    private fun openChosenApp() {
+        val app = getApplication<Application>()
+        val chosen = hostStore.load()?.opens?.ifEmpty { null } ?: return
+        // Null when it is not on the phone any more.
+        app.packageManager.getLaunchIntentForPackage(chosen)?.let(app::startActivity)
+    }
+
     private fun run(first: Step, what: suspend () -> Outcome) {
         if (step != null) return
         runs++
@@ -212,7 +252,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val result = what()
-                if (result == Outcome.UNLOCKED) check = PcCheck(PcStatus.OPEN)
+                when (result) {
+                    Outcome.UNLOCKED -> check = (check ?: PcCheck(PcStatus.OPEN)).copy(status = PcStatus.OPEN)
+                    Outcome.LOCKED -> check = check?.copy(status = PcStatus.LOCKED)
+                    else -> {}
+                }
                 show(result)
             } finally {
                 step = null
@@ -223,8 +267,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun show(result: Outcome) {
         outcome = result
-        // Good news gets old: the computer may be locked again soon. A problem stays until something is done.
-        if (result.isGood) viewModelScope.launch {
+        // Good news about the computer gets old: it may be locked again soon. A problem stays until something is done,
+        // and what a page was opened for stays with the page.
+        if (result.isGood && screen == Screen.HOME) viewModelScope.launch {
             delay(GOOD_NEWS_MS)
             if (outcome == result && step == null) outcome = null
         }

@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.ComponentModel;
 using System.IO.Pipes;
 using Zoba.Core;
 
@@ -30,6 +31,30 @@ internal sealed class FakeValidator(string goodPassword) : ICredentialValidator
 {
     public string? FindSid(string domain, string user, ReadOnlySpan<char> password) =>
         password.SequenceEqual(goodPassword) ? "S-1-5-21-1-2-3-1001" : null;
+}
+
+/// <summary>Writes down what it was told to do.</summary>
+internal sealed class FakePower : IPower
+{
+    public List<string> Done { get; } = [];
+    public bool CanSleep { get; set; } = true;
+    public bool Refuses { get; set; }
+    /// <summary>What makes the sign-in screen come up.</summary>
+    public Action OnLock { get; set; } = () => { };
+
+    public void Lock()
+    {
+        Do("lock");
+        OnLock();
+    }
+    public void Sleep() => Do("sleep");
+    public void ShutDown() => Do("off");
+
+    private void Do(string what)
+    {
+        if (Refuses) throw new Win32Exception(5);
+        Done.Add(what);
+    }
 }
 
 /// <summary>Two connected streams, standing in for the Windows named pipe.</summary>

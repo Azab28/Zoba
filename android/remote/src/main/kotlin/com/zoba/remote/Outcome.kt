@@ -24,6 +24,21 @@ enum class Outcome(@param:StringRes val text: Int, val isGood: Boolean = false) 
     WINDOWS_REFUSED(R.string.outcome_windows_refused),
     TIMED_OUT(R.string.outcome_timed_out),
 
+    LOCKED(R.string.outcome_locked, isGood = true),
+    ASLEEP(R.string.outcome_asleep, isGood = true),
+    SHUT_DOWN(R.string.outcome_shut_down, isGood = true),
+    WINDOWS_DID_NOT(R.string.outcome_windows_did_not),
+    /** The Zoba on the computer is from before 0.6.0. */
+    UPDATE_PC(R.string.outcome_update_pc),
+
+    SIGNAL_HEARD(R.string.outcome_signal_heard, isGood = true),
+    SIGNAL_OVER_WIFI(R.string.outcome_signal_over_wifi),
+    SIGNAL_FOR_OTHER_CARD(R.string.outcome_signal_other_card),
+    SIGNAL_LOST(R.string.outcome_signal_lost),
+    STAYS_ON(R.string.outcome_stays_on),
+    CAME_BACK(R.string.outcome_came_back, isGood = true),
+    DID_NOT_COME_BACK(R.string.outcome_did_not_come_back),
+
     PAIRED(R.string.outcome_paired, isGood = true),
     PAIRED_WITHOUT_FINGER(R.string.outcome_paired_without_finger, isGood = true),
     NOT_A_CODE(R.string.outcome_not_a_code),

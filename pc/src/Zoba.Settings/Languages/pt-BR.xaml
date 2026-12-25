@@ -73,6 +73,9 @@
     <s:String x:Key="ActionUnlockWithTap">Desbloqueio sem impressão digital</s:String>
     <s:String x:Key="ActionUnlockFromOutside">Desbloqueio de fora, com impressão digital</s:String>
     <s:String x:Key="ActionUnlockTest">Teste de desbloqueio</s:String>
+    <s:String x:Key="ActionLock">Bloqueio</s:String>
+    <s:String x:Key="ActionSleep">Suspensão</s:String>
+    <s:String x:Key="ActionShutDown">Desligamento</s:String>
     <s:String x:Key="ActionPhonePaired">Celular pareado</s:String>
     <s:String x:Key="ActionPhoneRemoved">Celular removido</s:String>
     <s:String x:Key="ActionPasswordSaved">Senha salva</s:String>

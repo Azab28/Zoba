@@ -21,6 +21,7 @@ public sealed class PhoneServer(
     private static readonly TimeSpan HandshakeLimit = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(5);
 
+    private readonly Func<HomeAddress?> _findAddress = findAddress ?? HomeAddress.Find;
     private readonly SemaphoreSlim _places = new(MaxClients, MaxClients);
     private readonly SslServerAuthenticationOptions _tls = new()
     {
@@ -91,6 +92,9 @@ public sealed class PhoneServer(
     /// The router may give this computer a new address, so phones that cannot find it shout its name. A
     /// phone that looks for computers to add shouts no name, and hears what it needs to turn this one on.
     /// Answering proves nothing by itself; the phone checks the key when it connects.
+    ///
+    /// The signal that wakes this computer arrives here too while it is on. Saying so tells the phone that the
+    /// network lets it through, so that whatever keeps the computer from waking up is in Windows or the BIOS.
     /// </summary>
     private async Task AnswerSearchesAsync(IPAddress address, int port, CancellationToken cancel)
     {
@@ -100,9 +104,9 @@ public sealed class PhoneServer(
             try
             {
                 var question = await socket.ReceiveAsync(cancel);
-                var message = PhoneMessage.Decode(question.Buffer);
-                if (message.Type == "find" && AnswerTo(message["pc"]) is { } answer)
-                    await socket.SendAsync(answer.Encode(), question.RemoteEndPoint, cancel);
+                var answer = MagicPacket.Target(question.Buffer) is { } card ? Heard(card)
+                    : PhoneMessage.Decode(question.Buffer) is { Type: "find" } message ? AnswerTo(message["pc"]) : null;
+                if (answer is not null) await socket.SendAsync(answer.Encode(), question.RemoteEndPoint, cancel);
             }
             catch (InvalidDataException) { }
             // Windows reports here that an earlier answer did not arrive.
@@ -113,9 +117,14 @@ public sealed class PhoneServer(
     private PhoneMessage? AnswerTo(string wanted)
     {
         if (wanted == identity.Pin) return new PhoneMessage("here", ("pc", identity.Pin));
-        if (wanted.Length > 0 || (findAddress ?? HomeAddress.Find)() is not { } address) return null;
+        if (wanted.Length > 0 || _findAddress() is not { } address) return null;
         return new PhoneMessage("here", ("pc", identity.Pin), ("name", name ?? Environment.MachineName), ("mac", address.Mac));
     }
+
+    /// <summary>Tells whether the signal is for the card that this computer is on the network with.</summary>
+    private PhoneMessage Heard(string card) => new(
+        "heard", ("pc", identity.Pin),
+        ("card", _findAddress() is not { } address || address.Mac != card ? "other" : address.IsWired ? "cable" : "wifi"));
 
     private async Task KeepTryingAsync(string what, Func<Task> run, CancellationToken cancel)
     {

@@ -4,11 +4,14 @@ import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -23,10 +26,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zoba.core.PcRequest
 import com.zoba.home.TitleWithBack
 import com.zoba.remote.MainViewModel
 import com.zoba.remote.R
+import com.zoba.remote.data.Pc
+import com.zoba.remote.unlock.PowerAction
 
 /** One line of shared/wake-on-lan.txt. */
 class BiosSetting(val maker: String, val key: String, val page: String, val name: String, val value: String)
@@ -51,6 +58,8 @@ fun WakeHelpScreen(model: MainViewModel) {
             Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            model.pc?.takeIf { it.link != null }?.let { WakeTest(it, model) }
+
             Heading(stringResource(R.string.wake_help_computer))
             Text(stringResource(R.string.wake_help_cable))
             Text(stringResource(R.string.wake_help_fast_startup))
@@ -77,6 +86,33 @@ fun WakeHelpScreen(model: MainViewModel) {
             Text(stringResource(R.string.wake_help_light))
         }
     }
+}
+
+/**
+ * Finds out whether the network or the computer itself is in the way. Only Zoba on the computer can say so,
+ * which is why this is here for paired computers only.
+ */
+@Composable
+private fun WakeTest(pc: Pc, model: MainViewModel) {
+    val whenAllowed = rememberPermissionGate(model)
+    val can = model.check?.can.orEmpty()
+    var isAsking by remember { mutableStateOf(false) }
+    Heading(stringResource(R.string.wake_test))
+    Text(stringResource(R.string.wake_test_hint))
+    FilledTonalButton(
+        onClick = { whenAllowed(model::testSignal) },
+        enabled = model.step == null,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) { Text(stringResource(R.string.wake_test_signal)) }
+    Text(stringResource(R.string.wake_test_whole))
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        SmallButton(R.string.wake_test_sleep, model.step == null && PcRequest.SLEEP in can) {
+            whenAllowed { model.testWaking(PowerAction.SLEEP) }
+        }
+        SmallButton(R.string.wake_test_off, model.step == null && PcRequest.SHUT_DOWN in can) { isAsking = true }
+    }
+    StatusText(model.step, model.outcome, idle = null, TextAlign.Start)
+    if (isAsking) ShutDownDialog(pc, onDismiss = { isAsking = false }) { whenAllowed { model.testWaking(PowerAction.SHUT_DOWN) } }
 }
 
 @Composable

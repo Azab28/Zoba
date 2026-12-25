@@ -3,6 +3,12 @@
     <string name="wake">Encender</string>
     <string name="unlock">Desbloquear</string>
     <string name="wake_and_unlock">Encender y desbloquear</string>
+    <string name="lock">Bloquear</string>
+    <string name="sleep">Suspender</string>
+    <string name="shut_down">Apagar</string>
+    <string name="sleep_question">¿Suspender %1$s?</string>
+    <string name="shut_down_question">¿Apagar %1$s?</string>
+    <string name="shut_down_detail">Se cerrará todo lo que esté abierto en él y se perderá el trabajo que no se haya guardado.</string>
     <string name="pc_fallback_name">El equipo</string>
     <string name="edit_pc">Editar este equipo</string>
     <string name="status_idle">Toca para encender el equipo</string>
@@ -24,6 +30,11 @@
     <string name="step_waiting_for_pc">Esperando a que arranque el equipo…</string>
     <string name="step_waiting_for_finger">Esperando tu huella…</string>
     <string name="step_unlocking">Desbloqueando…</string>
+    <string name="step_locking">Bloqueando…</string>
+    <string name="step_sleeping">Suspendiendo el equipo…</string>
+    <string name="step_shutting_down">Apagando el equipo…</string>
+    <string name="step_testing_signal">Enviando la señal y esperando respuesta…</string>
+    <string name="step_waiting_for_silence">Esperando a que el equipo deje de responder…</string>
     <string name="step_downloading_scanner">Descargando el escáner de códigos de Google. Solo ocurre una vez…</string>
     <string name="step_scanning">Leyendo el código…</string>
     <string name="step_pairing">Vinculando con el equipo…</string>
@@ -65,6 +76,10 @@
     <string name="host_typed_invalid">Esto no es una dirección. Debe ser como home.example.com:47830 o 100.64.0.7</string>
     <string name="host_try">Comprobar la conexión</string>
     <string name="host_finger">Fuera de casa, siempre se pide tu huella para desbloquear.</string>
+    <string name="after_unlock">Después de desbloquear desde fuera</string>
+    <string name="after_unlock_hint">Entonces se puede abrir sola otra aplicación, por ejemplo la que usas para controlar el equipo.</string>
+    <string name="after_unlock_nothing">No abrir nada</string>
+    <string name="after_unlock_choose">Elige una aplicación</string>
 
     <string name="wake_help">Ayuda con el encendido</string>
     <string name="wake_help_detail">Lo que necesitan Windows y la BIOS, para cada placa base</string>
@@ -80,6 +95,20 @@
     <string name="wake_help_try">Después, pruébalo</string>
     <string name="wake_help_light">Apaga el equipo y espera medio minuto. Si hay una luz en su puerto de red, sigue escuchando. Entonces toca «Encender».</string>
 
+    <string name="wake_test">Averigua qué falla</string>
+    <string name="wake_test_hint">Deja el equipo encendido y conecta el teléfono al Wi-Fi de casa. Zoba, en el equipo, dirá si le llega la señal.</string>
+    <string name="wake_test_signal">Probar la señal</string>
+    <string name="wake_test_whole">Zoba también puede probarlo todo: suspende o apaga el equipo, envía la señal y espera a que vuelva.</string>
+    <string name="wake_test_sleep">Desde suspensión</string>
+    <string name="wake_test_off">Desde apagado</string>
+    <string name="outcome_signal_heard">La señal llega al equipo, así que la red está bien. Si aun así no arranca, revisa los ajustes de abajo</string>
+    <string name="outcome_signal_over_wifi">La señal llega al equipo, pero por Wi-Fi. La mayoría de los equipos solo se encienden por cable de red</string>
+    <string name="outcome_signal_other_card">El teléfono conoce otra tarjeta de red, no la que el equipo usa ahora. Vuelve a vincularlo con el equipo</string>
+    <string name="outcome_signal_lost">El equipo está encendido, pero la señal no le llega. Conéctalo al router con un cable y no uses una red de invitados</string>
+    <string name="outcome_stays_on">El equipo sigue encendido. Mira su pantalla: puede que algo lo esté reteniendo</string>
+    <string name="outcome_came_back">Funciona. La señal ha vuelto a encender el equipo</string>
+    <string name="outcome_did_not_come_back">La señal no ha vuelto a encender el equipo. Enciéndelo a mano y revisa los ajustes de abajo</string>
+
     <string name="outcome_wake_sent">Señal enviada. El equipo debería arrancar ahora</string>
     <string name="outcome_wake_sent_here">La señal solo se envió por esta red Wi-Fi, porque el host no responde</string>
     <string name="outcome_wake_failed">La señal no se envió. Revisa el Wi-Fi e inténtalo de nuevo</string>
@@ -90,6 +119,11 @@
     <string name="outcome_password_refused">Windows rechazó la contraseña guardada. Guarda la nueva en Zoba, en el equipo</string>
     <string name="outcome_windows_refused">Windows rechazó el inicio de sesión. Esta vez, desbloquea el equipo a mano</string>
     <string name="outcome_timed_out">La pantalla de bloqueo no respondió. Inténtalo de nuevo</string>
+    <string name="outcome_locked">Bloqueado</string>
+    <string name="outcome_asleep">El equipo se está suspendiendo</string>
+    <string name="outcome_shut_down">El equipo se está apagando</string>
+    <string name="outcome_windows_did_not">Windows no lo ha hecho. El Visor de eventos del equipo dice por qué, en Aplicación</string>
+    <string name="outcome_update_pc">Para esto, el equipo necesita Zoba 0.6.0 o posterior. Actualízalo allí e inténtalo de nuevo</string>
     <string name="outcome_paired">El teléfono está vinculado con el equipo</string>
     <string name="outcome_paired_without_finger">El teléfono está vinculado, pero desbloqueará sin huella porque no tiene ninguna registrada</string>
     <string name="outcome_not_a_code">Este código no es de Zoba</string>
@@ -101,7 +135,7 @@
     <string name="outcome_host_answers">El host responde</string>
     <string name="outcome_host_unreachable">El host no responde. Comprueba que esté encendido y que la VPN esté activa en los dos teléfonos</string>
     <string name="outcome_host_pair_again">Este teléfono no está vinculado con el host. Vuelve a vincularlo</string>
-    <string name="outcome_finger_needed">Fuera de casa se necesita una huella para desbloquear. Añade una al teléfono y vuelve a vincularlo con el equipo cuando estés en casa</string>
+    <string name="outcome_finger_needed">Fuera de casa, esto necesita una huella. Añade una al teléfono y vuelve a vincularlo con el equipo cuando estés en casa</string>
     <string name="outcome_found">Toca el equipo que quieras añadir</string>
     <string name="outcome_nothing_found">No respondió ningún equipo. Comprueba que esté encendido y en esta red, o vincúlalo con su código</string>
     <string name="outcome_fingers_changed">Las huellas de este teléfono han cambiado. Por seguridad, vuelve a vincularlo con el equipo</string>
@@ -156,4 +190,12 @@
     <string name="widget_no_network">Fuera del Wi-Fi de casa</string>
     <string name="widget_failed">No enviada</string>
     <string name="widget_open_app">Abre la app</string>
+
+    <string name="tile">Botón en los ajustes rápidos</string>
+    <string name="tile_hint">Junto al botón de Wi-Fi, desde cualquier pantalla</string>
+    <string name="tile_what">Desliza desde la parte superior de la pantalla y lo encontrarás. Enciende el equipo y lo desbloquea, como el botón grande de la aplicación.</string>
+    <string name="tile_which_pc">¿Para qué equipo es este botón?</string>
+    <string name="tile_add">Añadir el botón</string>
+    <string name="tile_added">El botón ya está en los ajustes rápidos.</string>
+    <string name="tile_by_hand">Desliza hacia abajo dos veces, toca el lápiz y arrastra «%1$s» hasta los demás botones.</string>
 </resources>
