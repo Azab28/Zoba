@@ -2,25 +2,31 @@
 
 [![Build test](https://github.com/Azab28/Zoba/actions/workflows/build-test.yml/badge.svg)](https://github.com/Azab28/Zoba/actions/workflows/build-test.yml)
 
+**English** · [العربية](docs/README.ar.md) · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [हिन्दी](docs/README.hi.md) · [Italiano](docs/README.it.md) · [日本語](docs/README.ja.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Русский](docs/README.ru.md) · [Türkçe](docs/README.tr.md) · [简体中文](docs/README.zh-CN.md)
+
 Turn on and unlock your Windows PC from your Android phone, with your fingerprint.
 
 <p>
-  <img src="docs/images/remote-home.png" width="200" alt="Zoba Remote: one big button that turns the computer on and unlocks it">
-  <img src="docs/images/widgets.png" width="200" alt="Zoba widgets in different sizes, shapes and colors on the home screen">
-  <img src="docs/images/widget-page.png" width="200" alt="Choosing the size, shape, color and style of a widget">
-  <img src="docs/images/host.png" width="200" alt="Zoba Host on a second phone, with a pairing code">
+  <img src="docs/images/en/home.webp" width="200" alt="Zoba Remote: one big button that turns the computer on and unlocks it">
+  <img src="docs/images/en/widgets.webp" width="200" alt="Zoba widgets in different sizes, shapes and colors on the home screen">
+  <img src="docs/images/en/widget-page.webp" width="200" alt="Choosing the size, shape, color and style of a widget">
+  <img src="docs/images/en/looks.webp" width="200" alt="The same page in blue, violet, orange and rose, light, dark and black">
 </p>
 
 - **One tap.** The phone turns the computer on, waits for the lock screen, asks for your fingerprint, and Windows signs in.
-- **Widgets.** Each computer has its own: turn on and unlock, only turn on, or only unlock. As small as an app icon or
-  larger, in the shape, color and style you like.
+- **Widgets.** Each computer has its own: turn on and unlock, only turn on, or only unlock. As small as an app icon or larger,
+  in the shape, color and style you like.
 - **Several computers.** Pair one by scanning a code, or search the network to add one that the phone should only turn on.
-- **From anywhere.** An old phone that stays at home passes your requests on, over Tailscale, another VPN or a port on your router.
+- **From anywhere.** An old phone that stays at home passes your requests on, over Tailscale, another VPN or a port on your
+  router.
 - **Help with Wake-on-LAN.** Zoba names your motherboard, shows its BIOS settings, and says when Fast Startup is in the way.
 - **Your look.** Light, dark or black, in the color you choose or the colors of your wallpaper.
-- **12 languages.** Arabic, Chinese, English, French, German, Hindi, Italian, Japanese, Portuguese, Russian, Spanish and Turkish.
+- **12 languages.** Arabic, Chinese, English, French, German, Hindi, Italian, Japanese, Portuguese, Russian, Spanish and
+  Turkish.
 - **No account and no cloud.** Your phone talks to your own devices. The only thing that asks the internet is the check for
   updates, and you can turn it off.
+
+<img src="docs/images/en/pc.webp" width="830" alt="Zoba PC on the computer, light and dark: password, phones, Wake-on-LAN, recent requests, colors and updates">
 
 ## What you need
 
@@ -36,18 +42,18 @@ Get the files from [Releases](https://github.com/Azab28/Zoba/releases):
 
 | File | Where it goes |
 |---|---|
-| `ZobaPC-Setup-0.5.0.exe` | The computer |
-| `ZobaPC-0.5.0.msi` | The same as a Windows Installer package, for example for `msiexec /i ZobaPC-0.5.0.msi /qn` |
-| `ZobaRemote-0.5.0.apk` | Your phone |
-| `ZobaHost-0.5.0.apk` | The second phone |
+| `ZobaPC-Setup-….exe` | The computer |
+| `ZobaPC-….msi` | The same as a Windows Installer package, for example for `msiexec /qn` |
+| `ZobaRemote-….apk` | Your phone |
+| `ZobaHost-….apk` | The second phone |
 
-The files are not signed with a paid certificate. Windows says "Windows protected your PC": click **More info**, then
-**Run anyway**. A computer with Smart App Control turned on does not run such programs at all. Android asks you to allow
-apps from the browser or file manager that you open the APK with.
+The files are not signed with a paid certificate. Windows says "Windows protected your PC": click **More info**, then **Run
+anyway**. A computer with Smart App Control turned on does not run such programs at all. Android asks you to allow apps from
+the browser or file manager that you open the APK with.
 
 ### Pair and unlock
 
-<img src="docs/images/pc-pairing.png" width="260" align="right" alt="Zoba PC showing a pairing code">
+<img src="docs/images/en/pc-pairing.webp" width="260" align="right" alt="Zoba PC showing a pairing code">
 
 1. On the computer, open **Zoba PC** from the Start menu, and save your Windows password.
 2. Click **Pair a phone**. On the phone, open Zoba Remote, tap **Pair with the computer**, and scan the code.
@@ -59,25 +65,24 @@ The password and PIN sign-in of Windows stay where they are. Zoba is one more wa
 
 ### Turn it on from the phone
 
-Wake-on-LAN needs Windows and the BIOS to agree. Zoba Remote explains it under **Settings > Help with turning on**, and
-Zoba PC shows it for your own motherboard, with a button that turns Fast Startup off.
+Wake-on-LAN needs Windows and the BIOS to agree. Zoba Remote explains it under **Settings > Help with turning on**, and Zoba
+PC shows it for your own motherboard, with a button that turns Fast Startup off.
 
 To see whether the computer is listening, shut it down and wait half a minute. A light at its network port is a good sign.
 
 ### Use it from outside your home
 
-<img src="docs/images/remote-away.png" width="200" align="right" alt="Zoba Remote reaching the computer through the host">
+<img src="docs/images/en/host.webp" width="200" align="right" alt="Zoba Host on a second phone, with a pairing code">
 
 1. On the second phone, open **Zoba Host** and turn it on. Leave it at home, on its charger and on the home Wi-Fi.
 2. Tap **Pair a phone** there. On your own phone, go to **Settings > Host phone** and scan the code.
 3. Install [Tailscale](https://tailscale.com/download) on both phones and sign in to the same account. Any other VPN works
    too, and so does a port that your router forwards to port 47830 of the host.
 
-At home nothing changes. Outside, Zoba Remote goes through the host by itself, and unlocking always asks for your
-fingerprint.
+At home nothing changes. Outside, Zoba Remote goes through the host by itself, and unlocking always asks for your fingerprint.
 
-Two tips for the second phone: without a screen lock it comes back by itself after a restart, and some makers stop apps
-in the background, which [dontkillmyapp.com](https://dontkillmyapp.com) helps with.
+Two tips for the second phone: without a screen lock it comes back by itself after a restart, and some makers stop apps in the
+background, which [dontkillmyapp.com](https://dontkillmyapp.com) helps with.
 
 <br clear="right">
 
@@ -92,8 +97,8 @@ To turn this off, open **Settings > About and updates** in Zoba Remote, **About 
 
 - **Your password** never leaves the computer. It is encrypted with a key of the Windows service, in a place that only the
   SYSTEM account opens. Someone who is an administrator on the computer can get to it.
-- **Every unlock is signed** by a key that cannot leave the phone. The fingerprint key signs only after your
-  fingerprint, and a recorded request is worth nothing later.
+- **Every unlock is signed** by a key that cannot leave the phone. The fingerprint key signs only after your fingerprint, and
+  a recorded request is worth nothing later.
 - **Phone and computer know each other** by the keys they swapped through the pairing code. Everything between them is
   encrypted.
 - **Zoba PC listens on the local network only**, on port 47820.
@@ -112,7 +117,7 @@ You can turn the fingerprint off for use at home. Then anyone who holds your unl
 - **You want it gone:** uninstall Zoba PC under **Settings > Apps**. It takes the password and the paired phones with it.
 - **The sign-in screen itself misbehaves:** start Windows in Safe Mode, sign in with your password, and delete this registry
   key. It is the only link between Zoba and the sign-in screen. To get to Safe Mode, hold Shift while you click Restart on the
-  sign-in screen, then choose Troubleshoot > Advanced options > Startup Settings.
+  sign-in screen, then choose **Troubleshoot > Advanced options > Startup Settings**.
 
   ```text
   HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\{FDBBD106-9417-481A-BB45-92E84580FD81}
@@ -126,8 +131,8 @@ Zoba is young. Unlocking with a fingerprint works on a real phone and Windows 11
 devices yet: turning the computer on, Zoba Host over a VPN, Windows 10, and Microsoft accounts. If you try one of them, an
 issue about how it went is welcome.
 
-Zoba was written in English and Arabic. No native speaker has checked the other ten languages yet, so corrections are welcome
-too.
+Zoba was written in English and Arabic. No native speaker has checked the other ten languages yet, neither in the apps nor
+here, so corrections are welcome too.
 
 ## Build it
 
@@ -163,15 +168,17 @@ Android emulator. [build-test.yml](.github/workflows/build-test.yml) says how.
 
 - **Both apps:** translate `src/main/res/values/strings.xml` of `android/home`, `android/remote` and `android/host` into
   `values-xx/strings.xml`, where `xx` is the code of the language. It then appears in the phone's settings by itself.
-- **Zoba PC:** translate `pc/src/Zoba.Settings/Languages/en.xaml` into `xx.xaml` next to it, and add a line for it at the top of
-  `Texts.cs`.
+- **Zoba PC:** translate `pc/src/Zoba.Settings/Languages/en.xaml` into `xx.xaml` next to it, and add a line for it at the top
+  of `Texts.cs`.
+- **This page:** translate `README.md` into `docs/README.xx.md`, and add it to the list of languages at the top of each one.
 
 `.\gradlew lint` and the tests of Zoba PC say when a sentence is missing.
 
 ## Made with
 
-[.NET](https://github.com/dotnet/runtime) and [QRCoder](https://github.com/Shane32/QRCoder) (MIT), [Kotlin](https://kotlinlang.org),
-[Jetpack Compose](https://developer.android.com/compose) and [ZXing](https://github.com/zxing/zxing) (Apache 2.0), Google's code
-scanner, and the [WiX Toolset](https://wixtoolset.org) (MS-RL).
+[.NET](https://github.com/dotnet/runtime) and [QRCoder](https://github.com/Shane32/QRCoder) (MIT),
+[Kotlin](https://kotlinlang.org), [Jetpack Compose](https://developer.android.com/compose) and
+[ZXing](https://github.com/zxing/zxing) (Apache 2.0), Google's code scanner, and the [WiX Toolset](https://wixtoolset.org)
+(MS-RL).
 
 Designed by [Azab](https://github.com/Azab28).
