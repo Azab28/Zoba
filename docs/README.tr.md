@@ -14,10 +14,12 @@ Windows bilgisayarınızı Android telefonunuzdan başlatın ve parmak izinizle 
 </p>
 
 - **Tek dokunuş.** Telefon bilgisayarı başlatır, kilit ekranını bekler, parmak izinizi ister ve Windows oturumu açar.
+- **Kilitleme, uyku ve kapatma.** Bunları da aynı telefon yapar, evde ya da her yerden.
 - **Widget’lar.** Her bilgisayarın kendi widget’ları vardır: başlatıp kilidini açan, yalnızca başlatan ya da yalnızca kilidini açan. Bir uygulama simgesi kadar küçük ya da daha büyük; şekli, rengi ve stili size kalmış.
+- **Wi-Fi düğmesinin yanında.** Telefonun hızlı ayarlarındaki bir düğme, kilit ekranından bile bilgisayarı başlatır ve kilidini açar.
 - **Birden fazla bilgisayar.** Kod tarayarak bir bilgisayarı eşleyin ya da telefonun yalnızca başlatacağı bir bilgisayarı ağda arayıp ekleyin.
-- **Her yerden.** Evde kalan eski bir telefon, isteklerinizi Tailscale, başka bir VPN ya da modeminizdeki bir bağlantı noktası üzerinden iletir.
-- **Wake-on-LAN için yardım.** Zoba anakartınızı tanır, BIOS ayarlarını gösterir ve Hızlı başlatma engel olduğunda söyler.
+- **Her yerden.** Evde kalan eski bir telefon, isteklerinizi Tailscale, başka bir VPN ya da modeminizdeki bir bağlantı noktası üzerinden iletir. Ardından bilgisayarı yönettiğiniz uygulama kendiliğinden açılabilir.
+- **Wake-on-LAN için yardım.** Zoba sinyalin bilgisayara ulaşıp ulaşmadığını test eder, anakartınızı tanır, BIOS ayarlarını gösterir ve Hızlı başlatma engel olduğunda söyler.
 - **Sizin görünümünüz.** Açık, koyu ya da siyah; seçtiğiniz renkte ya da duvar kâğıdınızın renklerinde.
 - **12 dil.** Almanca, Arapça, Çince, Fransızca, Hintçe, İngilizce, İspanyolca, İtalyanca, Japonca, Portekizce, Rusça ve Türkçe.
 - **Hesap yok, bulut yok.** Telefonunuz yalnızca kendi cihazlarınızla konuşur. İnternete soran tek şey güncelleme denetimidir ve onu kapatabilirsiniz.
@@ -63,6 +65,8 @@ Wake-on-LAN için hem Windows’un hem BIOS’un ayarlanması gerekir. Zoba Remo
 
 Bilgisayarın sinyal bekleyip beklemediğini görmek için onu kapatın ve yarım dakika bekleyin. Ağ girişinin yanında yanan bir ışık iyi bir işarettir.
 
+Başlamıyor mu? Bilgisayarı elle açın ve Zoba Remote’un aynı sayfasında **Sinyali test et** düğmesine dokunun. Sinyalin ulaşıp ulaşmadığını söyler. Ardından **Uykudan** ve **Kapalıyken** bütün yolu kendiliğinden dener.
+
 ### Ev dışında kullanma
 
 <img src="images/tr/host.webp" width="200" align="right" alt="İkinci bir telefonda, eşleme koduyla Zoba Host">
@@ -71,7 +75,9 @@ Bilgisayarın sinyal bekleyip beklemediğini görmek için onu kapatın ve yarı
 2. Orada **Telefon eşle** düğmesine dokunun. Kendi telefonunuzda **Ayarlar > Host telefonu** bölümüne gidin ve kodu tarayın.
 3. İki telefona da [Tailscale](https://tailscale.com/download) kurun ve aynı hesapla giriş yapın. Başka bir VPN de olur; modeminizin host’un 47830 numaralı bağlantı noktasına yönlendirdiği bir bağlantı noktası da olur.
 
-Evde hiçbir şey değişmez. Dışarıda Zoba Remote kendiliğinden host üzerinden gider ve kilit açmak için her zaman parmak izinizi ister.
+Evde hiçbir şey değişmez. Dışarıda Zoba Remote kendiliğinden host üzerinden gider. Kilit açmak, uykuya almak ve kapatmak için o zaman her zaman parmak izinizi ister.
+
+Bilgisayarı dışarıdan kullanmak da isterseniz **Ayarlar > Host telefonu** altında AnyDesk gibi bir uygulama seçin. Kilit açıldıktan sonra kendiliğinden açılır.
 
 İkinci telefon için iki öneri: ekran kilidi yoksa yeniden başlatıldıktan sonra kendiliğinden çalışmaya devam eder. Bazı üreticiler arka plandaki uygulamaları durdurur; bu konuda [dontkillmyapp.com](https://dontkillmyapp.com) yardımcı olur.
 
@@ -86,7 +92,7 @@ Bunu kapatmak için Zoba Remote’ta **Ayarlar > Hakkında ve güncellemeler**, 
 ## Güvenli mi?
 
 - **Parolanız** bilgisayardan asla çıkmaz. Windows hizmetinin bir anahtarıyla şifrelenir ve yalnızca SYSTEM hesabının açtığı bir yerde durur. O bilgisayarda yönetici olan biri ona ulaşabilir.
-- **Her kilit açma isteği imzalıdır** ve imza anahtarı telefondan çıkamaz. Parmak izi anahtarı ancak parmak izinizden sonra imzalar; kaydedilmiş bir istek de sonradan işe yaramaz.
+- **Her istek imzalıdır** ve imza anahtarı telefondan çıkamaz. Parmak izi anahtarı ancak parmak izinizden sonra imzalar; kaydedilmiş bir istek de sonradan işe yaramaz.
 - **Telefon ve bilgisayar birbirini tanır**, çünkü eşleme koduyla anahtarlarını değiştirmişlerdir. Aralarındaki her şey şifrelidir.
 - **Zoba PC yalnızca yerel ağı dinler**, 47820 numaralı bağlantı noktasında.
 - **Zoba Host hiçbir kilidi açamaz.** Okuyamadığı şeyi iletir. Tasarımı [host.md](host.md) dosyasında.
@@ -94,7 +100,7 @@ Bunu kapatmak için Zoba Remote’ta **Ayarlar > Hakkında ve güncellemeler**, 
 - **Hiçbir şey gizlice olmaz.** Zoba PC son istekleri gösterir, Olay Görüntüleyicisi de onları `ZobaPc` adıyla saklar.
 - **Güncelleme denetimi**, GitHub’daki en son sürümün sayfasını bir tarayıcı gibi açar. Sizinle ya da bilgisayarlarınızla ilgili hiçbir şey gönderilmez.
 
-Evde kullanım için parmak izini kapatabilirsiniz. O zaman kilidi açık telefonunuzu elinde tutan herkes bilgisayarın kilidini açabilir.
+Evde kilitlemek, uykuya almak ve kapatmak için parmak izi gerekmez, tek dokunuş yeter. Kilit açmak için de parmak izini orada kapatabilirsiniz. O zaman kilidi açık telefonunuzu elinde tutan herkes bilgisayarın kilidini açabilir.
 
 ## Bir sorun çıkarsa
 
@@ -111,7 +117,7 @@ Evde kullanım için parmak izini kapatabilirsiniz. O zaman kilidi açık telefo
 
 ## Ne durumda
 
-Zoba henüz genç. Parmak iziyle kilit açma, gerçek bir telefonda ve yerel hesaplı Windows 11’de çalışıyor. Gerçek cihazlarda henüz doğrulanmayanlar: bilgisayarı başlatma, VPN üzerinden Zoba Host, Windows 10 ve Microsoft hesapları. Bunlardan birini denerseniz nasıl gittiğini anlatan bir issue açmanız bizi sevindirir.
+Zoba henüz genç. Parmak iziyle kilit açma, gerçek bir telefonda ve yerel hesaplı Windows 11’de çalışıyor. Gerçek cihazlarda henüz doğrulanmayanlar: bilgisayarı başlatma, uykuya alma, VPN üzerinden Zoba Host, Windows 10 ve Microsoft hesapları. Bunlardan birini denerseniz nasıl gittiğini anlatan bir issue açmanız bizi sevindirir.
 
 Zoba İngilizce ve Arapça yazıldı. Diğer on dili henüz ana dili o olan kimse gözden geçirmedi, ne uygulamalarda ne de burada. Düzeltmelere de açığız.
 
@@ -156,3 +162,7 @@ Bir cümle eksikse `.\gradlew lint` ve Zoba PC’nin testleri bunu söyler.
 [.NET](https://github.com/dotnet/runtime) ve [QRCoder](https://github.com/Shane32/QRCoder) (MIT), [Kotlin](https://kotlinlang.org), [Jetpack Compose](https://developer.android.com/compose) ve [ZXing](https://github.com/zxing/zxing) (Apache 2.0), Google’ın kod tarayıcısı ve [WiX Toolset](https://wixtoolset.org) (MS-RL).
 
 Tasarlayan: [Azab](https://github.com/Azab28).
+
+## Lisans
+
+[MIT](../LICENSE). Lisansı yanında kaldığı sürece Zoba’yı kullanabilir, değiştirebilir ve paylaşabilirsiniz.

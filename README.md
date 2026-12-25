@@ -14,12 +14,16 @@ Turn on and unlock your Windows PC from your Android phone, with your fingerprin
 </p>
 
 - **One tap.** The phone turns the computer on, waits for the lock screen, asks for your fingerprint, and Windows signs in.
+- **Lock, sleep and shut down.** The same phone does that too, at home or from anywhere.
 - **Widgets.** Each computer has its own: turn on and unlock, only turn on, or only unlock. As small as an app icon or larger,
   in the shape, color and style you like.
+- **Next to the Wi-Fi button.** A button in the phone's quick settings turns a computer on and unlocks it, even from the lock
+  screen.
 - **Several computers.** Pair one by scanning a code, or search the network to add one that the phone should only turn on.
 - **From anywhere.** An old phone that stays at home passes your requests on, over Tailscale, another VPN or a port on your
-  router.
-- **Help with Wake-on-LAN.** Zoba names your motherboard, shows its BIOS settings, and says when Fast Startup is in the way.
+  router. The app you control the computer with can then open by itself.
+- **Help with Wake-on-LAN.** Zoba tests whether the signal reaches the computer, names your motherboard, shows its BIOS
+  settings, and says when Fast Startup is in the way.
 - **Your look.** Light, dark or black, in the color you choose or the colors of your wallpaper.
 - **12 languages.** Arabic, Chinese, English, French, German, Hindi, Italian, Japanese, Portuguese, Russian, Spanish and
   Turkish.
@@ -70,6 +74,9 @@ PC shows it for your own motherboard, with a button that turns Fast Startup off.
 
 To see whether the computer is listening, shut it down and wait half a minute. A light at its network port is a good sign.
 
+Does it not start? Turn the computer on by hand, and tap **Test the signal** on the same page of Zoba Remote. It tells you
+whether the signal gets through. **From sleep** and **From off** then try the whole way by themselves.
+
 ### Use it from outside your home
 
 <img src="docs/images/en/host.webp" width="200" align="right" alt="Zoba Host on a second phone, with a pairing code">
@@ -79,7 +86,11 @@ To see whether the computer is listening, shut it down and wait half a minute. A
 3. Install [Tailscale](https://tailscale.com/download) on both phones and sign in to the same account. Any other VPN works
    too, and so does a port that your router forwards to port 47830 of the host.
 
-At home nothing changes. Outside, Zoba Remote goes through the host by itself, and unlocking always asks for your fingerprint.
+At home nothing changes. Outside, Zoba Remote goes through the host by itself. Unlocking, sleep and shutting down then always
+ask for your fingerprint.
+
+To use the computer from outside as well, choose an app such as AnyDesk under **Settings > Host phone**. It opens by itself
+after the unlock.
 
 Two tips for the second phone: without a screen lock it comes back by itself after a restart, and some makers stop apps in the
 background, which [dontkillmyapp.com](https://dontkillmyapp.com) helps with.
@@ -97,7 +108,7 @@ To turn this off, open **Settings > About and updates** in Zoba Remote, **About 
 
 - **Your password** never leaves the computer. It is encrypted with a key of the Windows service, in a place that only the
   SYSTEM account opens. Someone who is an administrator on the computer can get to it.
-- **Every unlock is signed** by a key that cannot leave the phone. The fingerprint key signs only after your fingerprint, and
+- **Every request is signed** by a key that cannot leave the phone. The fingerprint key signs only after your fingerprint, and
   a recorded request is worth nothing later.
 - **Phone and computer know each other** by the keys they swapped through the pairing code. Everything between them is
   encrypted.
@@ -108,7 +119,8 @@ To turn this off, open **Settings > About and updates** in Zoba Remote, **About 
 - **The check for updates** opens the page of the latest release on GitHub, like a browser would. Nothing about you or your
   computers goes with it.
 
-You can turn the fingerprint off for use at home. Then anyone who holds your unlocked phone can unlock the computer.
+At home, locking, sleep and shutting down take one tap, without a fingerprint. You can turn the fingerprint for unlocking off
+there too. Then anyone who holds your unlocked phone can unlock the computer.
 
 ## If something goes wrong
 
@@ -128,8 +140,8 @@ You can turn the fingerprint off for use at home. Then anyone who holds your unl
 ## How far it is
 
 Zoba is young. Unlocking with a fingerprint works on a real phone and Windows 11 with a local account. Not confirmed on real
-devices yet: turning the computer on, Zoba Host over a VPN, Windows 10, and Microsoft accounts. If you try one of them, an
-issue about how it went is welcome.
+devices yet: turning the computer on, putting it to sleep, Zoba Host over a VPN, Windows 10, and Microsoft accounts. If you
+try one of them, an issue about how it went is welcome.
 
 Zoba was written in English and Arabic. No native speaker has checked the other ten languages yet, neither in the apps nor
 here, so corrections are welcome too.
@@ -182,3 +194,7 @@ Android emulator. [build-test.yml](.github/workflows/build-test.yml) says how.
 (MS-RL).
 
 Designed by [Azab](https://github.com/Azab28).
+
+## License
+
+[MIT](LICENSE). Use Zoba, change it and pass it on, as long as its license stays with it.

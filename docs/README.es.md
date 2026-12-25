@@ -14,10 +14,12 @@ Enciende y desbloquea tu PC con Windows desde tu teléfono Android, con tu huell
 </p>
 
 - **Un toque.** El teléfono enciende el equipo, espera a la pantalla de bloqueo, te pide la huella y Windows inicia sesión.
+- **Bloquear, suspender y apagar.** El mismo teléfono también lo hace, en casa o desde cualquier lugar.
 - **Widgets.** Cada equipo tiene los suyos: encender y desbloquear, solo encender o solo desbloquear. Tan pequeños como el icono de una app o más grandes, con la forma, el color y el estilo que quieras.
+- **Junto al botón de Wi-Fi.** Un botón en los ajustes rápidos del teléfono enciende un equipo y lo desbloquea, incluso desde la pantalla de bloqueo.
 - **Varios equipos.** Vincula uno escaneando un código, o busca en la red para añadir otro que el teléfono solo tenga que encender.
-- **Desde cualquier lugar.** Un teléfono viejo que se queda en casa transmite tus solicitudes, por Tailscale, otra VPN o un puerto de tu router.
-- **Ayuda con Wake-on-LAN.** Zoba reconoce tu placa base, muestra sus ajustes de BIOS y avisa cuando el Inicio rápido estorba.
+- **Desde cualquier lugar.** Un teléfono viejo que se queda en casa transmite tus solicitudes, por Tailscale, otra VPN o un puerto de tu router. Después, la aplicación con la que controlas el equipo puede abrirse sola.
+- **Ayuda con Wake-on-LAN.** Zoba prueba si la señal llega al equipo, reconoce tu placa base, muestra sus ajustes de BIOS y avisa cuando el Inicio rápido estorba.
 - **A tu gusto.** Claro, oscuro o negro, en el color que elijas o en los colores de tu fondo de pantalla.
 - **12 idiomas.** Alemán, árabe, chino, español, francés, hindi, inglés, italiano, japonés, portugués, ruso y turco.
 - **Sin cuenta y sin nube.** Tu teléfono habla solo con tus propios dispositivos. Lo único que consulta internet es la búsqueda de actualizaciones, y puedes desactivarla.
@@ -63,6 +65,8 @@ Para Wake-on-LAN, Windows y la BIOS tienen que estar de acuerdo. Zoba Remote lo 
 
 Para saber si el equipo está a la escucha, apágalo y espera medio minuto. Una luz en su puerto de red es buena señal.
 
+¿No arranca? Enciende el equipo a mano y toca **Probar la señal** en la misma página de Zoba Remote. Te dirá si la señal llega. **Desde suspensión** y **Desde apagado** prueban después todo el camino por sí solos.
+
 ### Usarlo fuera de casa
 
 <img src="images/es/host.webp" width="200" align="right" alt="Zoba Host en un segundo teléfono, con un código de vinculación">
@@ -71,7 +75,9 @@ Para saber si el equipo está a la escucha, apágalo y espera medio minuto. Una 
 2. Toca allí **Vincular un teléfono**. En tu propio teléfono, ve a **Ajustes > Teléfono host** y escanea el código.
 3. Instala [Tailscale](https://tailscale.com/download) en los dos teléfonos e inicia sesión con la misma cuenta. También sirve cualquier otra VPN, o un puerto que tu router reenvíe al puerto 47830 del host.
 
-En casa no cambia nada. Fuera, Zoba Remote pasa por el host sin que hagas nada, y para desbloquear siempre te pide la huella.
+En casa no cambia nada. Fuera, Zoba Remote pasa por el host sin que hagas nada. Para desbloquear, suspender o apagar siempre te pide la huella.
+
+Para usar también el equipo desde fuera, elige una aplicación como AnyDesk en **Ajustes > Teléfono host**. Se abre sola después del desbloqueo.
 
 Dos consejos para el segundo teléfono: sin bloqueo de pantalla vuelve a funcionar por sí solo después de reiniciarse, y algunos fabricantes detienen las apps en segundo plano, algo con lo que ayuda [dontkillmyapp.com](https://dontkillmyapp.com).
 
@@ -86,7 +92,7 @@ Para desactivarlo, abre **Ajustes > Información y actualizaciones** en Zoba Rem
 ## ¿Es seguro?
 
 - **Tu contraseña** nunca sale del equipo. Está cifrada con una clave del servicio de Windows, en un lugar que solo abre la cuenta SYSTEM. Quien sea administrador del equipo puede llegar a ella.
-- **Cada desbloqueo va firmado** con una clave que no puede salir del teléfono. La clave de la huella solo firma después de que pongas el dedo, y una solicitud grabada no sirve de nada más tarde.
+- **Cada solicitud va firmada** con una clave que no puede salir del teléfono. La clave de la huella solo firma después de que pongas el dedo, y una solicitud grabada no sirve de nada más tarde.
 - **El teléfono y el equipo se conocen** por las claves que intercambiaron con el código de vinculación. Todo lo que hablan va cifrado.
 - **Zoba PC solo escucha en la red local**, en el puerto 47820.
 - **Zoba Host no puede desbloquear nada.** Transmite lo que no puede leer. El diseño está en [host.md](host.md).
@@ -94,7 +100,7 @@ Para desactivarlo, abre **Ajustes > Información y actualizaciones** en Zoba Rem
 - **Nada ocurre en secreto.** Zoba PC muestra las últimas solicitudes, y el Visor de eventos las guarda como `ZobaPc`.
 - **La búsqueda de actualizaciones** abre la página de la última versión en GitHub, como haría un navegador. No envía nada sobre ti ni sobre tus equipos.
 
-Puedes desactivar la huella para usarlo en casa. Entonces, cualquiera que tenga en la mano tu teléfono desbloqueado puede desbloquear el equipo.
+En casa, bloquear, suspender y apagar solo requieren un toque, sin huella. Allí también puedes desactivar la huella para desbloquear. Entonces, cualquiera que tenga en la mano tu teléfono desbloqueado puede desbloquear el equipo.
 
 ## Si algo va mal
 
@@ -111,7 +117,7 @@ Puedes desactivar la huella para usarlo en casa. Entonces, cualquiera que tenga 
 
 ## En qué punto está
 
-Zoba es joven. El desbloqueo con huella funciona en un teléfono real y Windows 11 con una cuenta local. Todavía sin confirmar en dispositivos reales: encender el equipo, Zoba Host a través de una VPN, Windows 10 y las cuentas de Microsoft. Si pruebas algo de esto, será bienvenida una issue que cuente cómo te fue.
+Zoba es joven. El desbloqueo con huella funciona en un teléfono real y Windows 11 con una cuenta local. Todavía sin confirmar en dispositivos reales: encender el equipo, suspenderlo, Zoba Host a través de una VPN, Windows 10 y las cuentas de Microsoft. Si pruebas algo de esto, será bienvenida una issue que cuente cómo te fue.
 
 Zoba se escribió en inglés y árabe. Ningún hablante nativo ha revisado todavía los otros diez idiomas, ni en las apps ni aquí, así que las correcciones también son bienvenidas.
 
@@ -156,3 +162,7 @@ GitHub hace todo esto después de cada push; luego instala Zoba PC, lo prueba y 
 [.NET](https://github.com/dotnet/runtime) y [QRCoder](https://github.com/Shane32/QRCoder) (MIT), [Kotlin](https://kotlinlang.org), [Jetpack Compose](https://developer.android.com/compose) y [ZXing](https://github.com/zxing/zxing) (Apache 2.0), el escáner de códigos de Google y [WiX Toolset](https://wixtoolset.org) (MS-RL).
 
 Diseñado por [Azab](https://github.com/Azab28).
+
+## Licencia
+
+[MIT](../LICENSE). Puedes usar Zoba, modificarlo y compartirlo, siempre que la licencia lo acompañe.

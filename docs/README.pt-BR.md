@@ -14,10 +14,12 @@ Ligue e desbloqueie seu PC com Windows pelo celular Android, com sua impressão 
 </p>
 
 - **Um toque.** O celular liga o computador, espera a tela de bloqueio, pede sua impressão digital, e o Windows entra na sua conta.
+- **Bloquear, suspender e desligar.** O mesmo celular também faz isso, em casa ou de qualquer lugar.
 - **Widgets.** Cada computador tem os seus: ligar e desbloquear, só ligar ou só desbloquear. Pequenos como o ícone de um app ou maiores, na forma, na cor e no estilo que você quiser.
+- **Ao lado do botão de Wi-Fi.** Um botão nas configurações rápidas do celular liga um computador e o desbloqueia, até pela tela de bloqueio.
 - **Vários computadores.** Pareie um escaneando um código, ou procure na rede para adicionar outro que o celular só precise ligar.
-- **De qualquer lugar.** Um celular antigo que fica em casa repassa seus pedidos, pelo Tailscale, por outra VPN ou por uma porta do roteador.
-- **Ajuda com Wake-on-LAN.** O Zoba reconhece sua placa-mãe, mostra as configurações de BIOS dela e avisa quando a Inicialização rápida atrapalha.
+- **De qualquer lugar.** Um celular antigo que fica em casa repassa seus pedidos, pelo Tailscale, por outra VPN ou por uma porta do roteador. Depois, o app que você usa para controlar o computador pode abrir sozinho.
+- **Ajuda com Wake-on-LAN.** O Zoba testa se o sinal chega ao computador, reconhece sua placa-mãe, mostra as configurações de BIOS dela e avisa quando a Inicialização rápida atrapalha.
 - **Do seu jeito.** Claro, escuro ou preto, na cor que você escolher ou nas cores do seu papel de parede.
 - **12 idiomas.** Alemão, árabe, chinês, espanhol, francês, hindi, inglês, italiano, japonês, português, russo e turco.
 - **Sem conta e sem nuvem.** Seu celular fala só com os seus próprios aparelhos. A única coisa que consulta a internet é a busca por atualizações, e você pode desativá-la.
@@ -63,6 +65,8 @@ Para o Wake-on-LAN, o Windows e a BIOS precisam estar de acordo. O Zoba Remote e
 
 Para saber se o computador está à escuta, desligue-o e espere meio minuto. Uma luz na porta de rede é um bom sinal.
 
+Ele não liga? Ligue o computador com a mão e toque em **Testar o sinal** na mesma página do Zoba Remote. Ele diz se o sinal chega. **Suspenso** e **Desligado** testam depois o caminho inteiro sozinhos.
+
 ### Usar fora de casa
 
 <img src="images/pt-BR/host.webp" width="200" align="right" alt="Zoba Host em um segundo celular, com um código de pareamento">
@@ -71,7 +75,9 @@ Para saber se o computador está à escuta, desligue-o e espere meio minuto. Uma
 2. Nele, toque em **Parear um celular**. No seu próprio celular, vá em **Configurações > Celular host** e escaneie o código.
 3. Instale o [Tailscale](https://tailscale.com/download) nos dois celulares e entre na mesma conta. Qualquer outra VPN também serve, assim como uma porta que o roteador encaminhe para a porta 47830 do host.
 
-Em casa nada muda. Fora dela, o Zoba Remote passa pelo host sozinho, e para desbloquear ele sempre pede sua impressão digital.
+Em casa nada muda. Fora dela, o Zoba Remote passa pelo host sozinho. Para desbloquear, suspender e desligar, ele sempre pede sua impressão digital.
+
+Para também usar o computador de fora, escolha um app como o AnyDesk em **Configurações > Celular host**. Ele abre sozinho depois do desbloqueio.
 
 Duas dicas para o segundo celular: sem bloqueio de tela, ele volta a funcionar sozinho depois de reiniciar, e alguns fabricantes encerram apps em segundo plano, algo em que o [dontkillmyapp.com](https://dontkillmyapp.com) ajuda.
 
@@ -86,7 +92,7 @@ Para desativar isso, abra **Configurações > Sobre e atualizações** no Zoba R
 ## É seguro?
 
 - **Sua senha** nunca sai do computador. Ela é criptografada com uma chave do serviço do Windows, em um lugar que só a conta SYSTEM abre. Quem é administrador do computador consegue chegar até ela.
-- **Cada desbloqueio é assinado** por uma chave que não pode sair do celular. A chave da impressão digital só assina depois que você usa o dedo, e um pedido gravado não vale nada depois.
+- **Cada pedido é assinado** por uma chave que não pode sair do celular. A chave da impressão digital só assina depois que você usa o dedo, e um pedido gravado não vale nada depois.
 - **O celular e o computador se reconhecem** pelas chaves que trocaram com o código de pareamento. Tudo entre eles é criptografado.
 - **O Zoba PC só escuta na rede local**, na porta 47820.
 - **O Zoba Host não consegue desbloquear nada.** Ele repassa o que não consegue ler. O projeto está em [host.md](host.md).
@@ -94,7 +100,7 @@ Para desativar isso, abra **Configurações > Sobre e atualizações** no Zoba R
 - **Nada acontece às escondidas.** O Zoba PC mostra os últimos pedidos, e o Visualizador de Eventos os guarda como `ZobaPc`.
 - **A busca por atualizações** abre a página da última versão no GitHub, como um navegador faria. Nada sobre você ou seus computadores é enviado.
 
-Você pode desativar a impressão digital para usar em casa. Nesse caso, qualquer pessoa com seu celular desbloqueado na mão pode desbloquear o computador.
+Em casa, bloquear, suspender e desligar pedem só um toque, sem impressão digital. Ali você também pode desativar a impressão digital para desbloquear. Nesse caso, qualquer pessoa com seu celular desbloqueado na mão pode desbloquear o computador.
 
 ## Se algo der errado
 
@@ -111,7 +117,7 @@ Você pode desativar a impressão digital para usar em casa. Nesse caso, qualque
 
 ## Em que pé está
 
-O Zoba é novo. O desbloqueio com impressão digital funciona em um celular de verdade e no Windows 11 com uma conta local. Ainda não confirmado em aparelhos reais: ligar o computador, o Zoba Host por VPN, o Windows 10 e as contas da Microsoft. Se você testar algum deles, uma issue contando como foi é bem-vinda.
+O Zoba é novo. O desbloqueio com impressão digital funciona em um celular de verdade e no Windows 11 com uma conta local. Ainda não confirmado em aparelhos reais: ligar o computador, suspendê-lo, o Zoba Host por VPN, o Windows 10 e as contas da Microsoft. Se você testar algum deles, uma issue contando como foi é bem-vinda.
 
 O Zoba foi escrito em inglês e árabe. Nenhum falante nativo revisou ainda os outros dez idiomas, nem nos apps nem aqui, então correções também são bem-vindas.
 
@@ -156,3 +162,7 @@ O GitHub faz tudo isso depois de cada push; em seguida instala o Zoba PC, testa 
 [.NET](https://github.com/dotnet/runtime) e [QRCoder](https://github.com/Shane32/QRCoder) (MIT), [Kotlin](https://kotlinlang.org), [Jetpack Compose](https://developer.android.com/compose) e [ZXing](https://github.com/zxing/zxing) (Apache 2.0), o leitor de códigos do Google e o [WiX Toolset](https://wixtoolset.org) (MS-RL).
 
 Projetado por [Azab](https://github.com/Azab28).
+
+## Licença
+
+[MIT](../LICENSE). Você pode usar, modificar e compartilhar o Zoba, desde que a licença o acompanhe.

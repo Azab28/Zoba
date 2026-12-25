@@ -14,10 +14,12 @@ Allumez et déverrouillez votre PC Windows depuis votre téléphone Android, ave
 </p>
 
 - **Un seul geste.** Le téléphone allume l’ordinateur, attend l’écran de verrouillage, demande votre empreinte, et Windows ouvre votre session.
+- **Verrouiller, mettre en veille, éteindre.** Le même téléphone le fait aussi, à la maison ou de n’importe où.
 - **Des widgets.** Chaque ordinateur a les siens : allumer et déverrouiller, seulement allumer ou seulement déverrouiller. Aussi petits qu’une icône d’application ou plus grands, avec la forme, la couleur et le style que vous aimez.
+- **À côté du bouton Wi-Fi.** Un bouton dans les réglages rapides du téléphone allume un ordinateur et le déverrouille, même depuis l’écran de verrouillage.
 - **Plusieurs ordinateurs.** Associez-en un en scannant un code, ou cherchez sur le réseau pour en ajouter un que le téléphone doit seulement allumer.
-- **De n’importe où.** Un vieux téléphone qui reste à la maison transmet vos demandes, par Tailscale, un autre VPN ou un port de votre box.
-- **De l’aide pour Wake-on-LAN.** Zoba reconnaît votre carte mère, montre ses réglages BIOS et signale quand le Démarrage rapide gêne.
+- **De n’importe où.** Un vieux téléphone qui reste à la maison transmet vos demandes, par Tailscale, un autre VPN ou un port de votre box. L’application avec laquelle vous contrôlez l’ordinateur peut ensuite s’ouvrir d’elle-même.
+- **De l’aide pour Wake-on-LAN.** Zoba vérifie si le signal parvient à l’ordinateur, reconnaît votre carte mère, montre ses réglages BIOS et signale quand le Démarrage rapide gêne.
 - **À votre goût.** Clair, sombre ou noir, dans la couleur de votre choix ou celles de votre fond d’écran.
 - **12 langues.** Allemand, anglais, arabe, chinois, espagnol, français, hindi, italien, japonais, portugais, russe et turc.
 - **Ni compte ni cloud.** Votre téléphone ne parle qu’à vos propres appareils. Seule la recherche de mises à jour interroge Internet, et vous pouvez la désactiver.
@@ -63,6 +65,8 @@ Pour Wake-on-LAN, Windows et le BIOS doivent être d’accord. Zoba Remote l’e
 
 Pour savoir si l’ordinateur est à l’écoute, éteignez-le et attendez une demi-minute. Un voyant allumé près de sa prise réseau est bon signe.
 
+Il ne démarre pas ? Allumez l’ordinateur à la main et touchez **Tester le signal** sur la même page de Zoba Remote. Vous saurez si le signal lui parvient. **Depuis la veille** et **Depuis l’arrêt** essaient ensuite tout le parcours d’eux-mêmes.
+
 ### L’utiliser hors de chez vous
 
 <img src="images/fr/host.webp" width="200" align="right" alt="Zoba Host sur un second téléphone, avec un code d’association">
@@ -71,7 +75,9 @@ Pour savoir si l’ordinateur est à l’écoute, éteignez-le et attendez une d
 2. Touchez-y **Associer un téléphone**. Sur votre propre téléphone, allez dans **Paramètres > Téléphone hôte** et scannez le code.
 3. Installez [Tailscale](https://tailscale.com/download) sur les deux téléphones et connectez-vous au même compte. Tout autre VPN convient aussi, de même qu’un port que votre box redirige vers le port 47830 de l’hôte.
 
-À la maison, rien ne change. Dehors, Zoba Remote passe par l’hôte de lui-même, et le déverrouillage demande toujours votre empreinte.
+À la maison, rien ne change. Dehors, Zoba Remote passe par l’hôte de lui-même. Déverrouiller, mettre en veille et éteindre demandent alors toujours votre empreinte.
+
+Pour utiliser aussi l’ordinateur à distance, choisissez une application comme AnyDesk dans **Paramètres > Téléphone hôte**. Elle s’ouvre d’elle-même après le déverrouillage.
 
 Deux conseils pour le second téléphone : sans verrouillage de l’écran, il se remet en service tout seul après un redémarrage, et certains fabricants arrêtent les applications en arrière-plan, ce à quoi [dontkillmyapp.com](https://dontkillmyapp.com) peut aider.
 
@@ -86,7 +92,7 @@ Pour désactiver cette recherche, ouvrez **Paramètres > À propos et mises à j
 ## Est-ce sûr ?
 
 - **Votre mot de passe** ne quitte jamais l’ordinateur. Il est chiffré avec une clé du service Windows, à un endroit que seul le compte SYSTEM ouvre. Une personne administratrice de l’ordinateur peut y accéder.
-- **Chaque déverrouillage est signé** par une clé qui ne peut pas quitter le téléphone. La clé de l’empreinte ne signe qu’après votre empreinte, et une demande enregistrée ne vaut plus rien ensuite.
+- **Chaque demande est signée** par une clé qui ne peut pas quitter le téléphone. La clé de l’empreinte ne signe qu’après votre empreinte, et une demande enregistrée ne vaut plus rien ensuite.
 - **Le téléphone et l’ordinateur se reconnaissent** grâce aux clés échangées avec le code d’association. Tout ce qui passe entre eux est chiffré.
 - **Zoba PC n’écoute que sur le réseau local**, sur le port 47820.
 - **Zoba Host ne peut rien déverrouiller.** Il transmet ce qu’il ne peut pas lire. Sa conception est décrite dans [host.md](host.md).
@@ -94,7 +100,7 @@ Pour désactiver cette recherche, ouvrez **Paramètres > À propos et mises à j
 - **Rien ne se passe en cachette.** Zoba PC montre les dernières demandes, et l’Observateur d’événements les conserve sous `ZobaPc`.
 - **La recherche de mises à jour** ouvre la page de la dernière version sur GitHub, comme le ferait un navigateur. Rien sur vous ni sur vos ordinateurs n’est envoyé.
 
-Vous pouvez désactiver l’empreinte pour l’usage à la maison. Toute personne qui tient votre téléphone déverrouillé peut alors déverrouiller l’ordinateur.
+À la maison, verrouiller, mettre en veille et éteindre ne demandent qu’une touche, sans empreinte. Vous pouvez aussi y désactiver l’empreinte pour le déverrouillage. Toute personne qui tient votre téléphone déverrouillé peut alors déverrouiller l’ordinateur.
 
 ## En cas de problème
 
@@ -111,7 +117,7 @@ Vous pouvez désactiver l’empreinte pour l’usage à la maison. Toute personn
 
 ## Où en est le projet
 
-Zoba est jeune. Le déverrouillage par empreinte fonctionne sur un vrai téléphone et Windows 11 avec un compte local. Pas encore confirmé sur de vrais appareils : l’allumage de l’ordinateur, Zoba Host par VPN, Windows 10 et les comptes Microsoft. Si vous essayez l’un d’eux, une issue qui raconte comment cela s’est passé est la bienvenue.
+Zoba est jeune. Le déverrouillage par empreinte fonctionne sur un vrai téléphone et Windows 11 avec un compte local. Pas encore confirmé sur de vrais appareils : l’allumage de l’ordinateur, sa mise en veille, Zoba Host par VPN, Windows 10 et les comptes Microsoft. Si vous essayez l’un d’eux, une issue qui raconte comment cela s’est passé est la bienvenue.
 
 Zoba a été écrit en anglais et en arabe. Les dix autres langues n’ont encore été relues par aucune personne dont c’est la langue maternelle, ni dans les applications ni ici. Les corrections sont donc aussi les bienvenues.
 
@@ -156,3 +162,7 @@ GitHub fait tout cela après chaque push, puis installe Zoba PC, l’essaie et l
 [.NET](https://github.com/dotnet/runtime) et [QRCoder](https://github.com/Shane32/QRCoder) (MIT), [Kotlin](https://kotlinlang.org), [Jetpack Compose](https://developer.android.com/compose) et [ZXing](https://github.com/zxing/zxing) (Apache 2.0), le lecteur de codes de Google et [WiX Toolset](https://wixtoolset.org) (MS-RL).
 
 Conçu par [Azab](https://github.com/Azab28).
+
+## Licence
+
+[MIT](../LICENSE). Vous pouvez utiliser Zoba, le modifier et le partager, tant que sa licence l’accompagne.

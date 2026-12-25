@@ -14,10 +14,12 @@ Schalte deinen Windows-PC vom Android-Handy aus ein und entsperre ihn mit deinem
 </p>
 
 - **Einmal tippen.** Das Handy schaltet den Computer ein, wartet auf den Sperrbildschirm, fragt nach deinem Fingerabdruck, und Windows meldet dich an.
+- **Sperren, Energie sparen, Herunterfahren.** Auch das macht das Handy, zu Hause oder von überall.
 - **Widgets.** Jeder Computer hat seine eigenen: einschalten und entsperren, nur einschalten oder nur entsperren. So klein wie ein App-Symbol oder größer, in der Form, der Farbe und dem Stil, die dir gefallen.
+- **Neben der WLAN-Taste.** Eine Taste in den Schnelleinstellungen des Handys schaltet einen Computer ein und entsperrt ihn, sogar vom Sperrbildschirm aus.
 - **Mehrere Computer.** Kopple einen, indem du einen Code scannst, oder durchsuche das Netzwerk und füge einen hinzu, den das Handy nur einschalten soll.
-- **Von überall.** Ein altes Handy, das zu Hause bleibt, gibt deine Anfragen weiter: über Tailscale, ein anderes VPN oder einen Port an deinem Router.
-- **Hilfe bei Wake-on-LAN.** Zoba nennt dein Mainboard, zeigt seine BIOS-Einstellungen und sagt dir, wenn der Schnellstart im Weg ist.
+- **Von überall.** Ein altes Handy, das zu Hause bleibt, gibt deine Anfragen weiter: über Tailscale, ein anderes VPN oder einen Port an deinem Router. Die App, mit der du den Computer steuerst, kann sich danach von selbst öffnen.
+- **Hilfe bei Wake-on-LAN.** Zoba testet, ob das Signal beim Computer ankommt, nennt dein Mainboard, zeigt seine BIOS-Einstellungen und sagt dir, wenn der Schnellstart im Weg ist.
 - **Dein Aussehen.** Hell, dunkel oder schwarz, in der Farbe deiner Wahl oder in den Farben deines Hintergrundbilds.
 - **12 Sprachen.** Arabisch, Chinesisch, Deutsch, Englisch, Französisch, Hindi, Italienisch, Japanisch, Portugiesisch, Russisch, Spanisch und Türkisch.
 - **Kein Konto und keine Cloud.** Dein Handy spricht nur mit deinen eigenen Geräten. Allein die Suche nach Updates fragt im Internet nach, und die kannst du abschalten.
@@ -63,6 +65,8 @@ Für Wake-on-LAN müssen Windows und das BIOS mitspielen. Zoba Remote erklärt e
 
 Ob der Computer auf das Signal wartet, siehst du so: Fahr ihn herunter und warte eine halbe Minute. Leuchtet dann ein Lämpchen am Netzwerkanschluss, ist das ein gutes Zeichen.
 
+Er startet nicht? Schalte den Computer von Hand ein und tippe auf derselben Seite von Zoba Remote auf **Signal testen**. Dann siehst du, ob das Signal ankommt. **Aus dem Standby** und **Ausgeschaltet** probieren danach von selbst den ganzen Weg aus.
+
 ### Von unterwegs benutzen
 
 <img src="images/de/host.webp" width="200" align="right" alt="Zoba Host auf einem zweiten Handy, mit einem Kopplungscode">
@@ -71,7 +75,9 @@ Ob der Computer auf das Signal wartet, siehst du so: Fahr ihn herunter und warte
 2. Tippe dort auf **Handy koppeln**. Geh auf deinem eigenen Handy zu **Einstellungen > Host-Handy** und scanne den Code.
 3. Installiere [Tailscale](https://tailscale.com/download) auf beiden Handys und melde dich mit demselben Konto an. Jedes andere VPN geht auch, ebenso ein Port, den dein Router an Port 47830 des Hosts weiterleitet.
 
-Zu Hause ändert sich nichts. Unterwegs nimmt Zoba Remote von selbst den Weg über den Host, und das Entsperren verlangt immer deinen Fingerabdruck.
+Zu Hause ändert sich nichts. Unterwegs nimmt Zoba Remote von selbst den Weg über den Host. Entsperren, Energiesparen und Herunterfahren verlangen dann immer deinen Fingerabdruck.
+
+Willst du den Computer unterwegs auch benutzen, wähle unter **Einstellungen > Host-Handy** eine App wie AnyDesk aus. Sie öffnet sich nach dem Entsperren von selbst.
 
 Zwei Tipps für das zweite Handy: Ohne Displaysperre ist es nach einem Neustart von selbst wieder bereit. Und manche Hersteller beenden Apps im Hintergrund, dabei hilft [dontkillmyapp.com](https://dontkillmyapp.com).
 
@@ -86,7 +92,7 @@ Abschalten kannst du das in Zoba Remote unter **Einstellungen > Info und Updates
 ## Ist das sicher?
 
 - **Dein Kennwort** verlässt den Computer nie. Es ist mit einem Schlüssel des Windows-Dienstes verschlüsselt und liegt an einem Ort, den nur das Konto SYSTEM öffnet. Wer auf dem Computer Administrator ist, kann trotzdem herankommen.
-- **Jedes Entsperren ist signiert**, mit einem Schlüssel, der das Handy nicht verlassen kann. Der Schlüssel für den Finger signiert erst nach deinem Fingerabdruck, und eine aufgezeichnete Anfrage ist später nichts mehr wert.
+- **Jede Anfrage ist signiert**, mit einem Schlüssel, der das Handy nicht verlassen kann. Der Schlüssel für den Finger signiert erst nach deinem Fingerabdruck, und eine aufgezeichnete Anfrage ist später nichts mehr wert.
 - **Handy und Computer erkennen einander** an den Schlüsseln, die sie über den Kopplungscode getauscht haben. Alles zwischen ihnen ist verschlüsselt.
 - **Zoba PC lauscht nur im lokalen Netzwerk**, auf Port 47820.
 - **Zoba Host kann nichts entsperren.** Er gibt weiter, was er nicht lesen kann. Wie das gedacht ist, steht in [host.md](host.md).
@@ -94,7 +100,7 @@ Abschalten kannst du das in Zoba Remote unter **Einstellungen > Info und Updates
 - **Nichts geschieht heimlich.** Zoba PC zeigt die letzten Anfragen, und die Ereignisanzeige bewahrt sie unter `ZobaPc` auf.
 - **Die Suche nach Updates** öffnet die Seite der neuesten Version auf GitHub, so wie ein Browser. Über dich oder deine Computer wird nichts mitgeschickt.
 
-Für zu Hause kannst du den Fingerabdruck abschalten. Dann kann jeder, der dein entsperrtes Handy in der Hand hat, den Computer entsperren.
+Zu Hause genügt zum Sperren, Energiesparen und Herunterfahren ein Tippen, ohne Fingerabdruck. Auch für das Entsperren kannst du ihn dort abschalten. Dann kann jeder, der dein entsperrtes Handy in der Hand hat, den Computer entsperren.
 
 ## Wenn etwas nicht klappt
 
@@ -111,7 +117,7 @@ Für zu Hause kannst du den Fingerabdruck abschalten. Dann kann jeder, der dein 
 
 ## Wie weit es ist
 
-Zoba ist jung. Das Entsperren mit dem Fingerabdruck funktioniert auf einem echten Handy und Windows 11 mit einem lokalen Konto. Noch nicht auf echten Geräten bestätigt sind das Einschalten des Computers, Zoba Host über ein VPN, Windows 10 und Microsoft-Konten. Wenn du etwas davon ausprobierst, ist ein Issue darüber willkommen, wie es lief.
+Zoba ist jung. Das Entsperren mit dem Fingerabdruck funktioniert auf einem echten Handy und Windows 11 mit einem lokalen Konto. Noch nicht auf echten Geräten bestätigt sind das Einschalten des Computers, der Energiesparmodus, Zoba Host über ein VPN, Windows 10 und Microsoft-Konten. Wenn du etwas davon ausprobierst, ist ein Issue darüber willkommen, wie es lief.
 
 Zoba wurde auf Englisch und Arabisch geschrieben. Die anderen zehn Sprachen hat noch kein Muttersprachler geprüft, weder in den Apps noch hier. Auch Korrekturen sind also willkommen.
 
@@ -156,3 +162,7 @@ GitHub macht das alles nach jedem Push, installiert danach Zoba PC, probiert es 
 [.NET](https://github.com/dotnet/runtime) und [QRCoder](https://github.com/Shane32/QRCoder) (MIT), [Kotlin](https://kotlinlang.org), [Jetpack Compose](https://developer.android.com/compose) und [ZXing](https://github.com/zxing/zxing) (Apache 2.0), dem Code-Scanner von Google und dem [WiX Toolset](https://wixtoolset.org) (MS-RL).
 
 Gestaltet von [Azab](https://github.com/Azab28).
+
+## Lizenz
+
+[MIT](../LICENSE). Du darfst Zoba benutzen, ändern und weitergeben, solange die Lizenz dabei bleibt.

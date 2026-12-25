@@ -14,10 +14,12 @@ Accendi e sblocca il tuo PC Windows dal telefono Android, con la tua impronta.
 </p>
 
 - **Un tocco.** Il telefono accende il computer, aspetta la schermata di blocco, chiede la tua impronta, e Windows esegue l’accesso.
+- **Bloccare, sospendere e spegnere.** Lo fa lo stesso telefono, a casa o da ovunque.
 - **Widget.** Ogni computer ha i suoi: accendere e sbloccare, solo accendere o solo sbloccare. Piccoli come l’icona di un’app o più grandi, con la forma, il colore e lo stile che preferisci.
+- **Accanto al pulsante Wi-Fi.** Un pulsante nelle impostazioni rapide del telefono accende un computer e lo sblocca, anche dalla schermata di blocco.
 - **Più computer.** Associane uno scansionando un codice, oppure cerca nella rete per aggiungerne uno che il telefono deve solo accendere.
-- **Da ovunque.** Un vecchio telefono che resta a casa inoltra le tue richieste, con Tailscale, un’altra VPN o una porta del router.
-- **Aiuto con Wake-on-LAN.** Zoba riconosce la tua scheda madre, mostra le sue impostazioni del BIOS e avvisa quando l’Avvio rapido è d’intralcio.
+- **Da ovunque.** Un vecchio telefono che resta a casa inoltra le tue richieste, con Tailscale, un’altra VPN o una porta del router. Poi può aprirsi da sola l’app con cui controlli il computer.
+- **Aiuto con Wake-on-LAN.** Zoba prova se il segnale arriva al computer, riconosce la tua scheda madre, mostra le sue impostazioni del BIOS e avvisa quando l’Avvio rapido è d’intralcio.
 - **Come piace a te.** Chiaro, scuro o nero, nel colore che scegli o nei colori del tuo sfondo.
 - **12 lingue.** Arabo, cinese, francese, giapponese, hindi, inglese, italiano, portoghese, russo, spagnolo, tedesco e turco.
 - **Niente account e niente cloud.** Il telefono parla solo con i tuoi dispositivi. L’unica cosa che interroga internet è la ricerca di aggiornamenti, e puoi disattivarla.
@@ -63,6 +65,8 @@ Per Wake-on-LAN, Windows e il BIOS devono essere d’accordo. Zoba Remote lo spi
 
 Per capire se il computer è in ascolto, spegnilo e aspetta mezzo minuto. Una luce accanto alla porta di rete è un buon segno.
 
+Non si avvia? Accendi il computer a mano e tocca **Prova il segnale** nella stessa pagina di Zoba Remote. Ti dice se il segnale arriva. **Da sospeso** e **Da spento** provano poi da soli tutto il percorso.
+
 ### Usarlo fuori casa
 
 <img src="images/it/host.webp" width="200" align="right" alt="Zoba Host su un secondo telefono, con un codice di associazione">
@@ -71,7 +75,9 @@ Per capire se il computer è in ascolto, spegnilo e aspetta mezzo minuto. Una lu
 2. Lì tocca **Associa un telefono**. Sul tuo telefono, vai in **Impostazioni > Telefono host** e scansiona il codice.
 3. Installa [Tailscale](https://tailscale.com/download) su entrambi i telefoni e accedi con lo stesso account. Va bene anche qualsiasi altra VPN, oppure una porta che il router inoltra alla porta 47830 dell’host.
 
-A casa non cambia nulla. Fuori, Zoba Remote passa dall’host da solo, e per sbloccare chiede sempre la tua impronta.
+A casa non cambia nulla. Fuori, Zoba Remote passa dall’host da solo. Per sbloccare, sospendere e spegnere chiede allora sempre la tua impronta.
+
+Per usare il computer anche da fuori, scegli un’app come AnyDesk in **Impostazioni > Telefono host**. Si apre da sola dopo lo sblocco.
 
 Due consigli per il secondo telefono: senza blocco schermo torna a funzionare da solo dopo un riavvio, e alcuni produttori fermano le app in background, un problema per cui aiuta [dontkillmyapp.com](https://dontkillmyapp.com).
 
@@ -86,7 +92,7 @@ Per disattivare questa ricerca, apri **Impostazioni > Informazioni e aggiornamen
 ## È sicuro?
 
 - **La tua password** non lascia mai il computer. È cifrata con una chiave del servizio di Windows, in un posto che solo l’account SYSTEM apre. Chi è amministratore del computer può arrivarci.
-- **Ogni sblocco è firmato** da una chiave che non può lasciare il telefono. La chiave dell’impronta firma solo dopo la tua impronta, e una richiesta registrata in seguito non vale più nulla.
+- **Ogni richiesta è firmata** da una chiave che non può lasciare il telefono. La chiave dell’impronta firma solo dopo la tua impronta, e una richiesta registrata in seguito non vale più nulla.
 - **Telefono e computer si riconoscono** dalle chiavi che si sono scambiati con il codice di associazione. Tutto ciò che passa tra loro è cifrato.
 - **Zoba PC ascolta solo sulla rete locale**, sulla porta 47820.
 - **Zoba Host non può sbloccare nulla.** Inoltra ciò che non può leggere. Il progetto è descritto in [host.md](host.md).
@@ -94,7 +100,7 @@ Per disattivare questa ricerca, apri **Impostazioni > Informazioni e aggiornamen
 - **Niente avviene di nascosto.** Zoba PC mostra le ultime richieste, e il Visualizzatore eventi le conserva sotto `ZobaPc`.
 - **La ricerca di aggiornamenti** apre la pagina dell’ultima versione su GitHub, come farebbe un browser. Non invia nulla su di te o sui tuoi computer.
 
-Puoi disattivare l’impronta per l’uso in casa. In quel caso chiunque abbia in mano il tuo telefono sbloccato può sbloccare il computer.
+A casa, per bloccare, sospendere e spegnere basta un tocco, senza impronta. Lì puoi disattivare l’impronta anche per lo sblocco. In quel caso chiunque abbia in mano il tuo telefono sbloccato può sbloccare il computer.
 
 ## Se qualcosa va storto
 
@@ -111,7 +117,7 @@ Puoi disattivare l’impronta per l’uso in casa. In quel caso chiunque abbia i
 
 ## A che punto è
 
-Zoba è giovane. Lo sblocco con l’impronta funziona su un telefono vero e Windows 11 con un account locale. Non ancora confermati su dispositivi veri: l’accensione del computer, Zoba Host tramite VPN, Windows 10 e gli account Microsoft. Se provi una di queste cose, è gradita una issue che racconti com’è andata.
+Zoba è giovane. Lo sblocco con l’impronta funziona su un telefono vero e Windows 11 con un account locale. Non ancora confermati su dispositivi veri: l’accensione del computer, la sospensione, Zoba Host tramite VPN, Windows 10 e gli account Microsoft. Se provi una di queste cose, è gradita una issue che racconti com’è andata.
 
 Zoba è stato scritto in inglese e arabo. Nessun madrelingua ha ancora controllato le altre dieci lingue, né nelle app né qui, quindi anche le correzioni sono benvenute.
 
@@ -156,3 +162,7 @@ GitHub fa tutto questo dopo ogni push, poi installa Zoba PC, lo prova e lo rimuo
 [.NET](https://github.com/dotnet/runtime) e [QRCoder](https://github.com/Shane32/QRCoder) (MIT), [Kotlin](https://kotlinlang.org), [Jetpack Compose](https://developer.android.com/compose) e [ZXing](https://github.com/zxing/zxing) (Apache 2.0), lo scanner di codici di Google e [WiX Toolset](https://wixtoolset.org) (MS-RL).
 
 Progettato da [Azab](https://github.com/Azab28).
+
+## Licenza
+
+[MIT](../LICENSE). Puoi usare Zoba, modificarlo e condividerlo, purché la licenza resti con lui.
