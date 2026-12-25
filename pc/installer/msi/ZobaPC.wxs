@@ -43,6 +43,8 @@
       <!-- Left by install.ps1. -->
       <RemoveFile Name="uninstall.ps1" On="both" />
       <RemoveFile Name="*.pdb" On="both" />
+      <!-- Windows only removes a folder by itself when the installer made it, and not install.ps1. -->
+      <RemoveFolder Id="INSTALLFOLDER" On="uninstall" />
     </Component>
 
     <Component Directory="INSTALLFOLDER">

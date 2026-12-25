@@ -11,8 +11,7 @@ namespace Zoba.Windows.Tests;
 
 /// <summary>
 /// The Windows-only parts, as far as an ordinary user can check them: nothing here is installed,
-/// saved or signed in to. What needs SYSTEM is checked in the virtual machine instead. Run it
-/// without administrator rights: with them, two of these pipes would be trusted.
+/// saved or signed in to. What needs SYSTEM is checked in the virtual machine instead.
 /// </summary>
 public class WindowsTests
 {
@@ -76,12 +75,17 @@ public class WindowsTests
     [Fact]
     public async Task The_tool_will_not_give_a_password_to_a_pipe_of_an_ordinary_program()
     {
-        using var pipe = new EchoPipe(_pipeName, NullLogger.Instance, WellKnownSidType.AuthenticatedUserSid);
-        await pipe.StartAsync(default);
+        // It says whose it is, because GitHub runs this as administrator, and what such a program makes belongs to
+        // the administrators.
+        var me = WindowsIdentity.GetCurrent().User!;
+        var security = new PipeSecurity();
+        security.SetOwner(me);
+        security.AddAccessRule(new PipeAccessRule(me, PipeAccessRights.FullControl, AccessControlType.Allow));
+        await using var pipe = NamedPipeServerStreamAcl.Create(
+            _pipeName, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 0, 0, security);
         await using var client = Client();
         await client.ConnectAsync(5000);
         Assert.Throws<UnauthorizedAccessException>(() => ControlClient.ThrowUnlessTrusted(client));
-        await pipe.StopAsync(default);
     }
 
     [Fact]
